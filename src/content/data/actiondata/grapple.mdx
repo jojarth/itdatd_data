@@ -1,0 +1,25 @@
+---
+datatype: action
+title: Grapple
+shortDescription: You seize a foe and hold it. Once you have hold, you can drag it or pin it.
+type: Combat Maneuver
+cost: 2 Actions · Master · Phase 8
+requirements: A free hand, or a weapon with the Grappling feature. The target is within your reach and no more than 1 Size category larger than you.
+sortOrder: 20
+tags:
+- maneuver
+---
+
+import ConditionLink from '../../../components/conditions/ConditionLink.astro';
+
+You seize a foe. You test Brawn; the target tests Brawn or Agility. If you win, the target becomes <ConditionLink id="grappled" /> and you become <ConditionLink id="grappling" />.
+
+**Grappling Weapons.** When you use a weapon with the Grappling feature, you test Brawn, or Precision if the weapon has the Finesse property.
+
+*While you are Grappling, you can also:*
+
+**Drag.** *1 Action · Phase 3.* You move, bringing the Grappled creature with you. Make the Grapple test again. If you win, you both move, and your movement is Hindered. If you lose, neither of you moves this round. No test is needed if the creature cannot act.
+
+**Pin.** *2 Actions · Master · Phase 8.* You bear down on the creature you are holding. Make the Grapple test again. If you win, it is also <ConditionLink id="restrained" /> for as long as you hold it. While pinning, you cannot move or React. The pin ends when you stop Grappling.
+
+**Let Go.** *No Action.* You release the creature at any time.

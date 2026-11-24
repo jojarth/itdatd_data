@@ -304,6 +304,28 @@ const injuryTables = defineCollection({
   }),
 });
 
+const actions = defineCollection({
+  schema: z.object({
+    datatype: z.literal("action"),
+    title: z.string(),
+    shortDescription: z.string(),
+    // What kind of activity this is; shown as the card's tag.
+    type: z.enum(["Activity", "Combat Maneuver", "Reaction"]),
+    // Cost line, e.g. "2 Actions · Master · Phase 8".
+    cost: z.string(),
+    requirements: z.string().optional(),
+    // Cards sort by this, then alphabetically. Use multiples of 10 so new
+    // cards can slot in between (e.g. 25 between 20 and 30).
+    sortOrder: z.number().optional(),
+    tags: z.array(z.string()).optional(),
+  }),
+  loader: glob({
+    base: "./src/content/data/actiondata",
+    pattern: "**/*.mdx",
+    generateId: preserveMdxId,
+  }),
+});
+
 export const collections = {
   docs: defineCollection({
     loader: docsLoader(),
@@ -333,4 +355,5 @@ export const collections = {
   downtimeEvents,
   injuries,
   injuryTables,
+  actions,
 };

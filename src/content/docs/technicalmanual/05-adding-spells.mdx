@@ -17,7 +17,7 @@ Spells are grouped into folders by level (`Level 1 Spells`, `Level 2 Spells`, et
 datatype: spell
 title: Magic Missile
 level: 1
-casting: Special; see spell description
+casting: 1 Action · Phase 4
 range: 60 feet
 duration: 1 hour
 shortDescription: Fires magical force missiles at targets.
@@ -30,10 +30,12 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 
 <SpellEntry title="Magic Missile">
     <FeatureSection title="Spell Effect">
-        To cast this spell, spend 1 Master Action beginning on Phase 4. You conjure 2 magical bolts of force that hover above your head for 1 hour.
+        When you cast this spell, you conjure 2 magical bolts of force that hover above your head for 1 hour.
 
         <FeatureSubsection title="Launching Bolts">
-        By spending 1 Action beginning on Phase 2, you may launch one of your remaining bolts at creatures you can see within the spell's range.
+        **1 Action · Master · Phase 2**
+
+        You may launch one of your remaining bolts at creatures you can see within the spell's range.
         </FeatureSubsection>
     </FeatureSection>
 
@@ -63,7 +65,7 @@ Count the `../` in the import paths carefully — it depends on how deep your sp
 | `datatype` | Yes | Always `spell` |
 | `title` | Yes | |
 | `level` | Yes | `0` for a cantrip |
-| `casting` | Yes | Free text, e.g. `"1 Master Action; Phase 3"` |
+| `casting` | Yes | Free text, written as Actions · Master · Phase, e.g. `"1 Action · Master · Phase 3"`. Leave out Master if the casting doesn't use your Master Action; use `"Reaction · Master"` for Master Reactions. Never put a number before "Master Action". |
 | `range` | No | Free text |
 | `duration` | No | Free text |
 | `classes` | No | List of class names that can cast it, e.g. `["Cleric", "Theurge"]` |
@@ -88,7 +90,7 @@ shortDescription: Bolsters allies with divine favor.
 reverseTitle: Bane
 reverseShortDescription: Afflicts foes with divine condemnation.
 level: 1
-casting: 1 Master Action; Phase 4
+casting: 1 Action · Master · Phase 4
 range: 30 feet
 duration: 1 minute
 classes:

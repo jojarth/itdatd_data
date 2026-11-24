@@ -24,6 +24,11 @@ const DATA_CARDS = {
     card: 'InjuryCard',
     list: 'InjuryList',
   },
+  actions: {
+    dir: path.resolve(process.cwd(), 'src/content/data/actiondata'),
+    card: 'ActionCard',
+    list: 'ActionList',
+  },
 };
 
 function dataCardFor(name) {

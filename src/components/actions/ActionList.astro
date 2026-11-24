@@ -1,0 +1,29 @@
+---
+// Shows every action card, by sortOrder then alphabetically, or only those with a given tag.
+// Usage: <ActionList />  or  <ActionList tag="maneuver" />
+// Add toc to list each action in the page's table of contents: <ActionList tag="maneuver" toc />
+// (The id prop shows a single action; the table-of-contents plugin uses it.)
+import { getCollection } from "astro:content";
+import ActionCard from "./ActionCard.astro";
+
+interface Props {
+  tag?: string;
+  id?: string;
+  anchor?: boolean | string;
+}
+
+const { tag, id, anchor = true } = Astro.props as Props;
+const all = await getCollection("actions");
+const entries = all
+  .filter((e) => !id || e.id === id)
+  .filter((e) => !tag || (e.data.tags ?? []).includes(tag))
+  .sort((a, b) =>
+    (a.data.sortOrder ?? Infinity) - (b.data.sortOrder ?? Infinity) ||
+    a.data.title.localeCompare(b.data.title));
+
+if (entries.length === 0) {
+  throw new Error(`ActionList: no actions found${id ? ` with id "${id}"` : ""}${tag ? ` with tag "${tag}"` : ""}.`);
+}
+---
+
+{entries.map((entry) => <ActionCard entry={entry} anchor={anchor} />)}

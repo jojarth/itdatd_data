@@ -5,6 +5,7 @@ description: Rules for rounds, phases, actions, reactions, and channeling in com
 import ConditionCard from '../../../../components/conditions/ConditionCard.astro';
 import ConditionLink from '../../../../components/conditions/ConditionLink.astro';
 import GameplayCard from '../../../../components/GameplayCard.astro';
+import ActionList from '../../../../components/actions/ActionList.astro';
 
 
 Combat is chaotic, fast-paced, and dangerous. Characters are in constant danger while fighting. A stray dagger can be the end of the line for your character.
@@ -35,7 +36,7 @@ Phases are always handled in order, from 1 to 9. Anything adjudicated in an earl
 Unless an activity states otherwise (see Phase Lock below), an activity with a listed phase can be performed in that phase or a later phase, but never in an earlier phase. For example, moving is listed as *Phase 3.* Thus, you cannot move in *Phase 1* or *Phase 2,* but you can move in *Phase 3, 4, 5, 6, 7, 8,* or *9.*
 
 ### No Phase Listed
-Some features may simply say they require an *Action* or *Master Action* without listing a phase. When this is the case, that activity can be performed in any phase.
+Some features give an Action cost, with or without the Master tag, but no phase. When this is the case, that activity can be performed in any phase.
 
 ### Phase listed as “Weapon”
 If an activity has its phase listed as *Weapon*, use the Speed Factor of the weapon used for the activity to determine its earliest phase. If you are engaging in two-weapon fighting, use the Speed Factor of the weapon you are attacking with.
@@ -379,7 +380,7 @@ GMs, you can use the Action List to help you understand and determine how to adj
 
 ### Phase List
 
-There is no set phase list for actions and master actions. Because of this, a GM may have a hard time adjudicating which phase you can do something in. Below is a common list of Phases that actions might take place in, to allow you to better come up with ideas:
+There is no set phase list for activities. Because of this, a GM may have a hard time adjudicating which phase you can do something in. Below is a common list of Phases that actions might take place in, to allow you to better come up with ideas:
 
 **Phases 1 - 3:** Although Phase 1 is usually the realm of system mechanics, or characters enchanted to be quicker, these 3 phases are usually reserved for volley combat and movement.
 
@@ -391,9 +392,19 @@ There is no set phase list for actions and master actions. Because of this, a GM
 
 Master Actions are usually the most impactful activities you can perform in a round. Attacking with a weapon or casting a spell are almost always Master Actions.
 
-You can perform only **one Master Action per round**. A Master Action still costs the listed number of Actions. Performing one does not prevent you from spending your remaining Actions in later phases, and it does not use your Reaction.
+A Master Action is not an extra Action. It is an activity you pay for with your normal Actions, marked as your one big effort for the round. You still have only **3 Actions and 1 Reaction**. A Master Action costs the number of Actions it lists, and you can then spend any remaining Actions on other activities in later phases. It does not use your Reaction.
 
-If a Master Action is interrupted, fails, or otherwise has no effect after you attempt it, it still counts as your Master Action for the round.
+You can perform only **one Master Action or Master Reaction per round**. If a Master Action is interrupted, fails, or otherwise has no effect after you attempt it, it still counts as your Master Action for the round.
+
+### Reading an Activity
+
+Activities, spells, and features list their cost on a single line: the Actions spent, then **Master** if the activity is a Master Action, then the earliest phase.
+
+**2 Actions · Master · Phase 2**
+
+An activity without the Master tag is not a Master Action. If no phase is listed, the activity can be performed in any phase. Reactions list Reaction in place of an Action cost, as in **Reaction · Master**.
+
+When the rules describe a cost in a sentence instead, the number always belongs to the Actions: "you can spend 1 Action, as your Master Action, to…" A Master Action is never counted, as there is only ever one.
 
 ## Reactions
 
@@ -451,23 +462,9 @@ Multiple sources of Combat Supremacy do not increase these bonuses or penalties.
 
 ## Combat Maneuvers
 
-A Combat Maneuver is a Master Action used to Grapple, Disarm, or Trip a creature within your reach. Combat Maneuvers deal no damage. You normally need at least one free hand to attempt one, although certain Weapon Features allow a maneuver to be performed with a weapon.
+A Combat Maneuver is an attempt to seize, unbalance, or disarm a foe within your reach rather than wound it. Combat Maneuvers deal no damage. Unless a maneuver says otherwise, each costs **2 Actions · Master · Phase 8**, and you need at least one free hand to attempt it, although certain Weapon Features allow a maneuver to be performed with a weapon.
 
-Combat Maneuvers are resolved as Opposed Attribute Tests rather than attacks against Armor Class. Apply modifiers to the tested Attribute Scores before either participant rolls.
-
-### Grapple
-
-The attacker tests Brawn. The defender tests either Brawn or Agility. If the attacker wins, the defender becomes <ConditionLink id="grappled" />, and the attacker becomes <ConditionLink id="grappling" />.
-
-You cannot Grapple a creature that is 2 or more Size categories larger than you.
-
-### Disarm
-
-The attacker tests either Brawn or Precision. The defender tests either Brawn or Precision. If the attacker wins, the defender drops one held object selected by the attacker.
-
-### Trip
-
-The attacker tests either Brawn or Precision. The defender tests either Brawn or Agility. If the attacker wins, the defender falls Prone.
+Combat Maneuvers are resolved as Opposed Attribute Tests rather than attacks against Armor Class. Each maneuver's card says which Attributes each side tests. Apply modifiers to the tested Attribute Scores before either participant rolls.
 
 ### Common Combat Maneuver Modifiers
 
@@ -485,6 +482,8 @@ The attacker tests either Brawn or Precision. The defender tests either Brawn or
 The GM may apply other modifiers for unstable ground, unusual anatomy, restraints, leverage, or similarly important circumstances. If a creature cannot meaningfully resist, the maneuver succeeds without a roll. If the maneuver is physically impossible, it fails without a roll.
 
 Save vs Binding remains appropriate for magical bindings, animated restraints, environmental entanglements, and other effects that do not involve an active contest between creatures.
+
+<ActionList tag="maneuver" toc tocDepth={3} />
 
 ## Size
 
