@@ -1,7 +1,7 @@
 ---
 datatype: condition
 title: Dazzled
-shortDescription: Bright light has overwhelmed your eyes. You see only through glare and spots.
+shortDescription: You are briefly half-blinded by glare, grit, or a blow to the eyes. You see only through spots and tears.
 polarity: negative
 tags:
 - combat
@@ -12,11 +12,11 @@ import ConditionLink from '../../../components/conditions/ConditionLink.astro';
 import EffectTable from '../../../components/conditions/EffectTable.astro';
 import EffectRow from '../../../components/conditions/EffectRow.astro';
 
-A **Dazzled** creature's eyes are overwhelmed by bright light. It can still see, but only through glare and spots.
+A **Dazzled** creature is briefly half-blinded, whether by a flash of light, a fistful of sand, or a thumb to the eye. It can still see, but only through spots and tears.
 
 <EffectTable>
-<EffectRow title="Glare">You suffer a -2 Condition penalty to attack rolls and Attribute Tests that rely on sight.</EffectRow>
+<EffectRow title="Blurred Sight">You suffer a -2 Condition penalty to attack rolls and Attribute Tests that rely on sight.</EffectRow>
 <EffectRow title="Exposed" href="/playersguide/08-combat/#exposed">Foes adjacent to you hold Combat Supremacy against you.</EffectRow>
 </EffectTable>
 
-A brighter or longer exposure makes the condition last longer, not hit harder. If you become <ConditionLink id="blinded" />, the Dazzled condition ends.
+A worse source, such as a brighter flash, makes the condition last longer, not hit harder. If you become <ConditionLink id="blinded" />, the Dazzled condition ends.

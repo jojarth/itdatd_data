@@ -1,0 +1,88 @@
+---
+title: Attacking
+description: Attack rolls, reach and threatening, ranged attacks, unseen targets, cover, and Combat Supremacy.
+sidebar:
+  order: 20
+---
+import ConditionCard from '../../../../components/conditions/ConditionCard.astro';
+import ConditionLink from '../../../../components/conditions/ConditionLink.astro';
+import GameplayCard from '../../../../components/GameplayCard.astro';
+import ActionList from '../../../../components/actions/ActionList.astro';
+
+
+
+Attacking with a weapon is the most common thing you will do in combat. Most people are not monsters and cannot cast spells; they rely on blades, bows, and fists to defend themselves.
+
+Attack rolls are abstract. A miss is not always a clean miss: the blow may have been parried, glanced off armor or scales, or landed too weakly to matter. A hit is a blow that costs the target something, usually Grit before Hit Points. Describe both however suits the moment.
+
+To make an attack:
+
+1. **Choose a target** within your weapon's reach or range.
+2. **Total your modifiers**, including those below and any from spells, conditions, or features.
+3. **Roll.** Make an attack roll. If you hit, deal damage.
+
+### Attack Rolls
+
+Roll a d20 and add your Combat Bonus, if you are at least Familiar or Cross-Trained with the weapon. Add your Brawn modifier for melee and thrown weapons, or your Precision modifier for ranged weapons and weapons with the Finesse property. See [Attack Rolls](/playersguide/02-character_creation/04-math/#attack-rolls) in Character Creation for the details. If your total equals or beats the target's Armor Class, you hit.
+
+**Natural 1 and 20.** A natural 1 always misses. A natural 20 always hits and is a [critical hit](/playersguide/08-combat/02-damage/#critical-hits).
+
+### Reach and Threatening
+
+Your **reach** is the distance at which you can make melee attacks: 5 feet for most creatures, or 10 feet with a weapon that has the Reach property. Some large creatures have a longer reach.
+
+You **threaten** every space within your reach while you wield a melee weapon, including a Brawling weapon, with which you are at least Familiar or Cross-Trained. A foe that leaves a space you threaten provokes an [Opportunity Attack](/playersguide/08-combat/03-combat-actions/#opportunity-attack). Ranged weapons never threaten.
+
+### Ranged Attacks
+
+**Range.** A ranged weapon lists its normal range and its long range. Attacks against a target beyond normal range, out to long range, suffer a −2 Situation penalty. You cannot attack beyond long range. A weapon with only one range cannot attack beyond it.
+
+**Into Melee.** A ranged attack against a creature that is adjacent to one of your allies suffers a −2 Situation penalty. You must shoot carefully, but you never hit your ally by mistake.
+
+**Long Shot into Melee.** A ranged attack that is both at long range and into melee suffers a −4 Situation penalty instead.
+
+### Splash Weapons
+
+Flasks of oil, phials of holy water, and other fragile containers can be thrown so that they shatter and drench whatever they hit. Throwing one is an [Attack](/playersguide/08-combat/03-combat-actions/#attack) with the **Throwing Flasks** exotic weapon (Speed 3, range 15/30).
+
+Choose a space within range and make a ranged attack against AC 12, even if a creature stands there. The long range penalty applies as normal, and cover around the space raises its AC. The Into Melee penalty does not apply; the splash is meant to spread.
+
+**Hit.** The flask shatters in that space. A creature in the space is **drenched**. Each creature adjacent to that space makes an evadable Save vs Breath or is drenched as well.
+
+**Miss.** Roll a d8 to see which way the flask flies, counting clockwise from straight past the space you aimed at (1 is long, 5 is short). It shatters in the next space in that direction, with the same effect as a hit there.
+
+What being drenched does depends on what was in the flask; see the item.
+
+### Unseen Targets
+
+To attack a creature you cannot see, such as one that is hidden, invisible, or beyond your light, choose the space you think it is in and attack with a −4 Situation penalty. If it is not there, the attack misses. The GM tells you only that you missed, not whether you guessed the right space.
+
+Attacking gives away your location, whether you hit or miss.
+
+### Cover
+
+Walls, trees, overturned tables, and arrow slits make you harder to hit. When damage is high and Hit Points are few, not being hit matters enormously. Only the best cover you have applies.
+
+**Half Cover.** You gain a +2 Situation bonus to AC and to [evadable saves](/playersguide/05-classes/#evadable-saves).
+
+**Three-Quarters Cover.** You gain a +4 Situation bonus to AC and to evadable saves.
+
+**Total Cover.** You cannot be targeted directly. An effect that covers an area can still reach you if it can get around the cover.
+
+Cover helps against an evadable save only when it lies between you and where the effect comes from. Creatures do not provide cover; shooting past them is covered by the Into Melee penalty.
+
+
+## Combat Supremacy
+
+Combat Supremacy represents a tactical advantage one creature holds over another when the disadvantaged creature cannot devote its full attention to defending against that attacker.
+
+Combat Supremacy is not a Condition. Instead, Conditions, Actions, positioning, and other effects may state that one creature **holds Combat Supremacy** against another. A Condition that causes foes to hold Combat Supremacy remains a Condition even though Combat Supremacy itself is not one.
+
+Combat Supremacy is relative between individual creatures. Holding Combat Supremacy against one creature does not cause you to hold it against any other creature. Two creatures can even hold Combat Supremacy against one another simultaneously.
+
+When you hold Combat Supremacy against a creature:
+
+- You gain a +1 situation bonus to attack rolls against that creature.
+- That creature suffers a -1 situation penalty to [evadable saves](/playersguide/05-classes/#evadable-saves) against effects you create.
+
+Multiple sources of Combat Supremacy do not increase these bonuses or penalties. The effect that allows you to hold Combat Supremacy determines when it ends. If its requirements are no longer satisfied, you immediately cease holding Combat Supremacy.

@@ -1,0 +1,42 @@
+---
+title: Combat Actions
+description: Action cards for common combat activities, and Combat Maneuvers.
+sidebar:
+  order: 40
+---
+import ConditionCard from '../../../../components/conditions/ConditionCard.astro';
+import ConditionLink from '../../../../components/conditions/ConditionLink.astro';
+import GameplayCard from '../../../../components/GameplayCard.astro';
+import ActionList from '../../../../components/actions/ActionList.astro';
+
+These cards show how to adjudicate the most common things characters do in combat. The list is not exhaustive: you can attempt anything, and the GM can use these cards as a guide for activities that are not listed. Costs and phases follow the rules in [Combat](/playersguide/08-combat/#reading-an-activity).
+
+## Action List
+
+<ActionList tag="basic" toc tocDepth={3} />
+
+## Combat Maneuvers
+
+A Combat Maneuver is an attempt to seize, unbalance, or disarm a foe within your reach rather than wound it. Combat Maneuvers deal no damage. Unless a maneuver says otherwise, each costs **2 Actions · Master · Phase 8**. Each maneuver's card lists what you need to attempt it, such as a free hand.
+
+Combat Maneuvers are resolved as Opposed Attribute Tests rather than attacks against Armor Class. Each maneuver's card says which Attributes each side tests. Apply modifiers to the tested Attribute Scores before either participant rolls.
+
+**Stable Footing.** Legs make a creature hard to move or knock down. When a maneuver would force a creature to move or fall, such as Bull Rush, Trip, or dragging a Grappled creature, that creature adds 1 to the Attribute it tests for each leg it has on the ground beyond 2, to a maximum of +4. A creature that is flying, climbing, or otherwise not standing on its legs gains nothing.
+
+### Common Combat Maneuver Modifiers
+
+<div class="green-table compact-table">
+
+| Circumstance | Modifier |
+| --- | ---: |
+| Each Size category larger than the opposing creature | +2 to the tested Attribute |
+| Each Size category smaller than the opposing creature | -2 to the tested Attribute |
+| Defending against Disarm while holding the selected object in two hands | +2 to the tested Attribute |
+
+</div>
+
+The GM may apply other modifiers for unstable ground, unusual anatomy, restraints, leverage, or similarly important circumstances. If a creature cannot meaningfully resist, the maneuver succeeds without a roll. If the maneuver is physically impossible, it fails without a roll.
+
+Save vs Binding remains appropriate for magical bindings, animated restraints, environmental entanglements, and other effects that do not involve an active contest between creatures.
+
+<ActionList tag="maneuver" toc tocDepth={3} />

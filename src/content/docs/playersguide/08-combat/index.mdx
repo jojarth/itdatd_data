@@ -1,11 +1,14 @@
 ---
 title: Combat
-description: Rules for rounds, phases, actions, reactions, and channeling in combat.
+description: Rules for rounds, phases, actions, and reactions in combat.
+sidebar:
+  order: 10
 ---
 import ConditionCard from '../../../../components/conditions/ConditionCard.astro';
 import ConditionLink from '../../../../components/conditions/ConditionLink.astro';
 import GameplayCard from '../../../../components/GameplayCard.astro';
 import ActionList from '../../../../components/actions/ActionList.astro';
+
 
 
 Combat is chaotic, fast-paced, and dangerous. Characters are in constant danger while fighting. A stray dagger can be the end of the line for your character.
@@ -33,7 +36,7 @@ All creatures who act in a given phase have their activities ***Adjudicated at t
 
 Phases are always handled in order, from 1 to 9. Anything adjudicated in an earlier phase can affect a later phase. For example, if you kill a charging orc in Phase 2, it cannot act in Phase 3. However, if both you and the Orc fire your bows in Phase 2, both of you have the chance to hit and deal damage, even if you rolled first, and killed the orc with your damage roll.
 
-Unless an activity states otherwise (see Phase Lock below), an activity with a listed phase can be performed in that phase or a later phase, but never in an earlier phase. For example, moving is listed as *Phase 3.* Thus, you cannot move in *Phase 1* or *Phase 2,* but you can move in *Phase 3, 4, 5, 6, 7, 8,* or *9.*
+Unless an activity states otherwise, an activity with a listed phase can be performed in that phase or a later phase, but never in an earlier phase. For example, moving is listed as *Phase 3.* Thus, you cannot move in *Phase 1* or *Phase 2,* but you can move in *Phase 3, 4, 5, 6, 7, 8,* or *9.*
 
 ### No Phase Listed
 Some features give an Action cost, with or without the Master tag, but no phase. When this is the case, that activity can be performed in any phase.
@@ -44,230 +47,7 @@ If an activity has its phase listed as *Weapon*, use the Speed Factor of the wea
 ### Spells
 Spells have the number of actions required, as well as the phase you can perform them on, listed in the "casting" section of each spell.
 
-## Grit and Hit Points
-
-Every character has two measures of how much punishment they can take: **Grit** and **Hit Points**. They are not the same thing, and the difference matters to how you play and how the game is described.
-
-### Grit
-
-Grit is cinematic. It is not flesh and blood. It is part skill, part luck, part willpower, and part toughness: everything that keeps a blow from landing true. When you lose Grit, you have not been badly wounded. You turned the blade at the last instant, caught the blow on your shield and felt it in your bones, or threw yourself clear with a heartbeat to spare. Each time, it costs you a little more of your strength, your nerve, and your luck.
-
-This is why **Presence** adds to your Grit. A character with commanding presence refuses to fall. They hold the line through sheer force of will and keep fighting when others would break. It is also why Grit is rolled rather than chosen. Some adventurers are simply luckier than others, and the dice decide who fortune favors.
-
-Grit can include minor hurts, such as a scrape, a bruise, or a shallow nick, but nothing that truly impairs you. Grit returns quickly with rest, and most healing magic restores it.
-
-### Hit Points
-
-Hit Points are real wounds. When your Grit is gone, your luck has run out, and the next blow lands. Every Hit Point lost is a true wound: a deep cut, a puncture, a blow that breaks the skin and leaves a scar.
-
-Hit Points are few, they heal slowly (see [Rest and Recovery](/playersguide/07-adventuring/03-rest-and-recovery/)), and very little magic can restore them. If your Hit Points reach 0, you die. A character with no Grit left is in mortal danger, and everyone at the table should feel it.
-
-### Taking Damage
-
-Unless an effect says otherwise, damage you take is subtracted from your Grit first. Once your Grit reaches 0, any remaining damage is subtracted from your Hit Points. For example, if you have 7 Grit and 4 Hit Points and take 9 damage, you are left with 0 Grit and 2 Hit Points.
-
-If you have [Fervor](#fervor), it takes damage before your Grit does.
-
-Some effects deal **Hit Point damage** instead. Hit Point damage ignores your Grit entirely and is subtracted directly from your Hit Points. These effects are rare and deadly, and they always say so.
-
-### Describing Damage
-
-The GM, and players describing their own characters, should narrate damage to match what was lost. Grit damage is near misses, jarring impacts, and fading strength. Hit Point damage is a wound, described plainly.
-
-<div class="green-table wrap-table">
-
-| Attack | Grit damage | Hit Point damage |
-|:--|:--|:--|
-| An orc's axe | The axe bites deep into your shield, and the shock jolts up your arm. You stagger back, breathing hard. | The axe slips past your shield and opens a gash across your forearm. Blood runs into your glove. |
-| An archer's arrow | The arrow hisses past your ear, so close you feel the fletching. You duck behind the pillar, heart pounding. | The arrow punches into your thigh. Your leg buckles beneath you. |
-| A gout of flame | You throw yourself clear of the fire and roll through the dust, singed and smoking. | The flames catch your cloak and sear the skin across your back. |
-
-</div>
-
-## Damage
-
-When an attack hits or a spell strikes home, roll its damage and apply it to the target. Most of the time that is all there is to it. This section covers the rest: what kind of harm you deal, what makes it worse or lessens it, and what to do when you'd rather not kill.
-
-### Damage Rolls
-
-A weapon attack deals **weapon damage**: your weapon's damage dice plus your damage roll bonus. How many dice you roll depends on your Combat Bonus (see [Weapon Damage and Damage Dice](/playersguide/02-character_creation/04-math/#weapon-damage-and-damage-dice)). Spells and other effects state their damage in their own text.
-
-Some attacks deal more than their weapon damage. All damage falls into one of three categories:
-
-- **Weapon damage.** The weapon's damage dice and your damage roll bonus. It deals the weapon's damage type.
-- **Ambush damage.** Extra dice from features that reward catching a foe off guard, such as the Thief's Ambush. Ambush damage is part of the attack that delivers it and deals the same damage type. A dagger in the kidney is still piercing.
-- **Added damage.** Extra damage with its own type, such as the 1d6 fire of a flaming sword or the cold of a frost-touched arrow. Added damage is rolled once, deals its own type, and is never changed by rules that change weapon damage.
-
-### Damage Dice Steps
-
-Many features and weapon properties increase or reduce a weapon's damage dice by a number of **steps**. Each step moves every weapon damage die one place along this line:
-
-**1 → d2 → d4 → d6 → d8 → d10 → d12**
-
-A d8 reduced by 1 step becomes a d6. A d4 reduced by 2 steps deals a flat 1 per die. Add all step changes together before moving along the line, so a weapon that gains 1 step and loses 2 loses 1 overall. A die can never rise above d12 or fall below 1; any steps beyond either end are lost.
-
-Steps change weapon damage dice only. They never change Ambush dice or added damage unless an effect says so.
-
-### Damage Types
-
-Every point of damage has a type. Types matter in three places: resistance, immunity, and vulnerability; which [lasting injury table](/playersguide/07-adventuring/lasting-injuries/) the GM rolls on; and the effects that call for a particular type.
-
-<div class="green-table wrap-table">
-
-| Type | Harm from |
-|:--|:--|
-| Acid | Corrosive liquids, digestive juices, caustic vapors |
-| Bludgeoning | Clubs, hammers, fists, falls, and other blunt force |
-| Cold | Freezing air, ice, and unnatural chill |
-| Electrical | Lightning and other crackling energy |
-| Fire | Flames and searing heat |
-| Force | Raw magical energy that strikes like a physical blow |
-| Piercing | Arrows, spears, bites, and other punctures |
-| Poison | Venoms and toxins that harm the body directly |
-| Profane | Unholy power that withers living flesh |
-| Psychic | Assaults on the mind |
-| Sacred | Holy power that sears the unclean |
-| Slashing | Blades, claws, and other cutting edges |
-| Sonic | Thunderous sound and shattering vibration |
-
-</div>
-
-Weapons list their type as **B** (bludgeoning), **P** (piercing), or **S** (slashing). A weapon that lists two types with **or**, such as *P or S*, deals whichever one you choose for each attack. Choose before you roll.
-
-**Two types at once.** A weapon or effect that deals one amount of damage of two types, such as a morning star's *B & P*, deals both types with every blow. A creature's immunity, resistance, or Soak against a type applies only if it covers both types. Its vulnerability to either type applies.
-
-<GameplayCard
-  colorSet="example"
-  title="Two Types Example"
->
-A skeleton resists piercing damage but is vulnerable to bludgeoning damage. A morning star's spiked ball strikes it for 7. Its resistance doesn't cover bludgeoning, so it doesn't apply, but its vulnerability does: the skeleton takes 14.
-</GameplayCard>
-
-**Separate amounts.** When an attack or effect deals separate amounts of different types, such as a flaming sword's weapon damage plus 1d6 fire, apply each creature's defenses to each amount separately, then add them together. A Soak against all damage applies to the total only once. Apply any resisted amount last.
-
-### Critical Hits
-
-A natural 20 on an attack roll is a **critical hit**. Some weapon features widen this range, such as one that makes a natural 19 or 20 a critical hit.
-
-On a critical hit, roll your **weapon damage dice and Ambush dice twice** and add them all together. Add your damage roll bonus only once. Added damage is never doubled: a flaming sword's 1d6 fire is rolled once, critical hit or not.
-
-<GameplayCard
-  colorSet="example"
-  title="Critical Hit Example"
->
-Brannoc has a Combat Bonus of +4 and swings a flaming arming sword (d6 S, plus 1d6 fire). He rolls a natural 20. He rolls 4d6 slashing (his two weapon dice, twice) and adds +4, then rolls 1d6 fire once.
-</GameplayCard>
-
-#### Critical Protection and Critical Threats
-
-Some defenders are hard to catch with a clean blow. A creature with **Critical Protection**, such as one wielding a shield it is proficient with, turns a would-be critical hit into a **Critical Threat**.
-
-When you score a Critical Threat, make a **confirmation roll**: roll the attack again, with the same bonuses and penalties, against the same Armor Class. If the confirmation roll hits, the attack is a critical hit. If it misses, the attack is a normal hit. Either way, the original attack hits.
-
-Critical Protection from more than one source has no further effect.
-
-### Reducing Damage
-
-When something lessens or worsens damage, apply it in this order:
-
-1. **Immunity.** A creature immune to the damage's type takes none of it.
-2. **Soak.** Subtract your [Soak](#soak).
-3. **Resistance or vulnerability.** Halve or double what remains.
-
-Then apply what's left as described in [Taking Damage](#taking-damage).
-
-<GameplayCard
-  colorSet="example"
-  title="Damage Order Example"
->
-A dwarf with resistance to fire raises his shield against a fire-blooded hound's bite: 13 fire damage. His Shield Block soaks 5, leaving 8. His resistance halves that to 4.
-</GameplayCard>
-
-#### Resistance, Immunity, and Vulnerability
-
-Some creatures shrug off certain kinds of harm, and others are especially vulnerable to it. Each of these defenses names the damage type it applies to, such as *resistance to fire* or *vulnerability to bludgeoning*.
-
-- **Immunity.** You take no damage of that type.
-- **Vulnerability.** You take double damage of that type.
-- **Resistance.** Halve the damage of that type (round down) before it reduces your Grit. If any of the halved damage carries past your Grit into your Hit Points, round that remainder to the nearest 10 and lose only the tens digit in Hit Points. A remainder of 4 or less costs no Hit Points at all; a remainder of 5 to 14 costs 1; 15 to 24 costs 2; and so on.
-
-Resistance reflects a body that the harm cannot truly reach. Your luck and stamina still suffer, but real wounds come slowly.
-
-**They don't stack.** You either have resistance, immunity, or vulnerability to a damage type or you don't. Gaining the same defense from a second source has no further effect. If you have both resistance and vulnerability to the same type, they cancel out and you take normal damage. Immunity overrides both.
-
-<GameplayCard
-  colorSet="example"
-  title="Resistance Example"
->
-A dwarf with 6 Grit and 4 Hit Points has resistance to fire. A fire spell deals 22 fire damage to him. His resistance halves it to 11. The first 6 points reduce his Grit to 0, and 5 points carry over into his Hit Points. Rounded to the nearest 10, that is 10, so he loses 1 Hit Point. He is left with 0 Grit and 3 Hit Points.
-
-Had the spell dealt 60 fire damage instead, his resistance would halve it to 30. After his 6 Grit, 24 points would carry over, rounding to 20, and he would lose 2 Hit Points.
-</GameplayCard>
-
-#### Soak
-
-Some things blunt every blow you take. A raised shield, a ring that guards against flame, or a hide like old leather each grant **Soak**: a set amount subtracted from damage each time you are hit.
-
-Soak always says how much it reduces, what kind of damage it applies to, and its type, just like a modifier. Most Soak is Magic or Situation. For example, [Shield Block](#shield-block) grants Situation Soak against all damage except psychic, and a ring of fire protection might grant 5 Magic Soak against fire damage.
-
-- **Soak stacks like modifiers.** Soak of different types adds together. If two Soaks of the same type apply to the same hit, use only the higher, even if one guards against a single damage type and the other against all damage.
-- **Soak applies to each hit separately,** and can reduce a hit's damage to 0.
-
-<GameplayCard
-  colorSet="example"
-  title="Soak Example"
->
-A knight wears a ring that grants 5 Magic Soak against fire damage and a blessing that grants 2 Magic Soak against all damage. A dragon's flame deals 20 fire damage. Both Soaks are Magic, so only the higher, 5, applies. She also Shield Blocks for 4 Situation Soak, which is a different type and adds. She takes 11.
-</GameplayCard>
-
-### Riders
-
-Many attacks carry an extra effect, such as poison on a blade, a shove, or a trip. These **riders** say when they happen:
-
-- **On a hit.** The effect happens whenever the attack hits, even if Shield Block or another effect reduces its damage to 0.
-- **If it deals damage.** The effect happens only if at least 1 point of damage reduces the target's Fervor, Grit, or Hit Points.
-
-### Fervor
-
-In the heat of battle, fury, faith, or a captain's rallying cry can carry you past your limits. **Fervor** is a reserve of strength beyond your normal Grit. An effect that grants Fervor says how much, such as "you gain 6 Fervor."
-
-- Damage reduces your Fervor before your Grit. Once your Fervor is gone, any remaining damage carries over to your Grit as normal.
-- Fervor doesn't stack. If you gain Fervor while you already have some, keep whichever amount is higher.
-- Healing does not restore Fervor, and rest does not recover it.
-- Fervor lasts until it is used up or the effect that granted it ends.
-- Hit Point damage ignores Fervor, just as it ignores Grit.
-
-### Subduing
-
-Sometimes you'd rather take a foe alive. A **subduing attack** is meant to knock a creature senseless rather than kill it.
-
-**Fighting to subdue.** You can subdue only with bludgeoning damage. A weapon that deals only bludgeoning damage can make a subduing attack at a −2 Situation penalty to the attack roll. Weapons with the Non-Lethal property suffer no penalty.
-
-**Hilt-strikes.** Any other weapon, including one that deals bludgeoning and another type at once, can subdue only with a **hilt-strike**: a blow with the pommel, haft, or flat. A hilt-strike suffers a −3 Situation penalty to the attack roll, and the weapon's damage dice are reduced by 2 steps. A hilt-strike deals bludgeoning damage.
-
-**Subduing damage.** A subduing attack that hits deals subduing damage. Its weapon damage and any Ambush damage are subduing damage. Added damage is not: a flaming club still burns, and that fire is as deadly as ever. Apply the added damage first. If the creature survives it, then apply the subduing damage.
-
-Subduing damage reduces Grit as normal. If it would carry past the target's Grit, the target takes no Hit Point damage from it and is **knocked out** instead.
-
-**Pulling your punches.** When you deal subduing damage, you can choose to deal any amount less than the total you rolled, to a minimum of 1. You can't reduce added damage this way.
-
-**Unaware targets.** A creature that doesn't know the blow is coming is far easier to drop. Against an unaware creature, ignore its Grit: if the subduing damage is greater than its current Hit Points, it is knocked out. If not, the damage reduces its Grit as normal, and it is no longer unaware.
-
-#### Knocked Out
-
-A creature that is knocked out becomes <ConditionLink id="unconscious" /> for 1 hour and loses 1 Hit Point. A creature with only 1 Hit Point left doesn't lose it; it suffers a **Concussion** lasting injury instead. A creature that can't survive the Concussion's loss of maximum Hit Points dies from the blow.
-
-If the blow would have killed the creature had it been lethal, it also suffers a **Concussion** lasting injury. A single blow never causes more than one Concussion. A blow would have killed if the damage carried past Grit is greater than the creature's current Hit Points, or, against an unaware creature, if the subduing damage is more than twice its current Hit Points.
-
-<GameplayCard
-  colorSet="example"
-  title="Subduing Example"
->
-Wenna wants the smuggler alive. He has 4 Grit and 3 Hit Points left. She swings her club, which deals only bludgeoning damage, and makes a subduing attack at −2. She hits for 6. The first 4 points take his Grit, and the remaining 2 would carry into his Hit Points, so he is knocked out instead. He drops, Unconscious for an hour, and loses 1 Hit Point.
-
-Had she hit for 9, the 5 points past his Grit would have been more than his 3 Hit Points, and he'd wake with a Concussion as well. She could have pulled her punch to avoid it.
-</GameplayCard>
-
+This chapter is split into four parts. This page covers how a round works. [Attacking](/playersguide/08-combat/01-attacking/) covers attack rolls, reach, range, and cover. [Damage](/playersguide/08-combat/02-damage/) covers Grit, Hit Points, and everything that makes harm worse or lighter. [Combat Actions](/playersguide/08-combat/03-combat-actions/) lists the activities you can perform, including Combat Maneuvers.
 
 ## Adjudicating at the Same Time
 Adjudicating at the same time means that all activities in a phase happen at the same time, regardless of who rolls first. If you are attempting to act in a phase, you get to do so unless a ***Reaction*** stops you.
@@ -287,14 +67,15 @@ Because of this open, and broad terms of movement, it is very possible that char
 
 Effectively, when performing actions, intent of the action should be known, and players and GMs should work together in understanding the intent of the action.
 
+### Moving Through Creatures
 
-### Struggle Forward
+You can move through an ally's space, but you cannot end your movement there.
 
-**2 Actions · Phase 3**
+You cannot move through a foe's space unless it is at least 2 Size categories larger than you. Its space [hinders](#hindered) your movement, and you cannot end your movement there.
 
-When mud, rubble, crawling, or a heavy load leaves you barely able to move, you can still fight your way forward. You move up to 5 feet, ignoring anything that hinders your movement. You cannot use this activity while an effect says you cannot move, such as being Paralyzed, Restrained, or Grappled. It provokes Opportunity Attacks as normal movement does.
+A Small or larger creature can end its movement in the space of a Tiny or smaller creature.
 
-*This activity will move to the Action Cards once they exist.*
+
 
 ## When can a character Act?
 Your character can announce their intention to act during a phase at any time before the GM moves to the next phase. For example, if a stalwart warrior was planning on moving and fighting in melee, but a goblin archer fires an arrow at him, he can announce that he is going to throw his axe at the goblin during the same phase. Throwing the axe spends 1 Action and uses his *Master Action* for the round, but he may still spend his remaining Actions in later phases.
@@ -324,7 +105,7 @@ An effect lasts as long as the condition, spell, or other thing that caused it. 
 
 #### Action Delay
 
-When an effect delays your actions, the earliest phase in which you can perform any activity is that many phases later. An activity with no phase listed starts from Phase 1, and one listed as *Weapon* starts from the weapon's Speed Factor. A Phase-Locked activity stays locked, at the later phase. You never act later than Phase 9, and Reactions are never delayed.
+When an effect delays your actions, the earliest phase in which you can perform any activity is that many phases later. An activity with no phase listed starts from Phase 1, and one listed as *Weapon* starts from the weapon's Speed Factor. An activity that can be performed only in a specific phase moves that many phases later. You never act later than Phase 9, and Reactions are never delayed.
 
 If more than one effect delays you, use only the longest delay. If an effect lets you act earlier, subtract it from the delay.
 
@@ -348,11 +129,11 @@ When an effect reduces your speed, subtract that many feet from your Move Speed.
 
 When your movement is hindered, every 5 feet you move costs 10 feet of movement. Difficult terrain hinders your movement while you move through it, as does crawling.
 
-Being hindered by more than one source has no further effect: your movement costs are doubled only once. If being hindered would leave you unable to move at all, you can still [Struggle Forward](#struggle-forward).
+Being hindered by more than one source has no further effect: your movement costs are doubled only once. If being hindered would leave you unable to move at all, you can still [Struggle Forward](/playersguide/08-combat/03-combat-actions/#struggle-forward).
 
 #### Exposed
 
-A creature that is **Exposed** lets foes hold [Combat Supremacy](#combat-supremacy) against it, as its condition describes: every foe, or only adjacent ones. An effect that prevents creatures from holding Combat Supremacy against you overrides being Exposed.
+A creature that is **Exposed** lets foes hold [Combat Supremacy](/playersguide/08-combat/01-attacking/#combat-supremacy) against it, as its condition describes: every foe, or only adjacent ones. An effect that prevents creatures from holding Combat Supremacy against you overrides being Exposed.
 
 Battle Trances also change how you use your round. The full rules for conditions are in [Chapter 07: Adventuring](/playersguide/07-adventuring/05-afflictions-and-conditions/).
 
@@ -366,17 +147,15 @@ An **activity** is something you attempt to do, while **Actions** are the resour
 
 When you Act, choose one activity and spend its entire Action cost. You cannot begin an activity unless you have enough Actions remaining to pay its cost.
 
-An activity that costs 2 or 3 Actions is still only one activity. Unless it is channeled, you pay the full cost and resolve the entire activity during the phase in which you Act. Paying more than 1 Action does not allow you to Act more than once during that phase.
+An activity that costs 2 or 3 Actions is still only one activity. You pay the full cost and resolve the entire activity during the phase in which you Act. Paying more than 1 Action does not allow you to Act more than once during that phase.
 
 An activity that costs 0 Actions, if a feature grants one, still counts as Acting for that phase. A GM may allow some 0 Action activities to be performed at the same time (such as shouting a command while moving or attacking).
 
-Unless otherwise noted, you can attempt a specific activity only once per round. Spending Actions does not prevent you from Acting in a later phase, provided you have Actions remaining.
+You can perform the same activity more than once in a round, in different phases, as long as you have the Actions to pay for it. Your Actions, and your one Master Action, are the only limit unless an activity says otherwise.
 
 ### Action List
 
-In the next few pages is a list of common actions you can perform in combat. They are listed out in “Action Cards”, which simply show how to adjudicate the action. This list is not exhaustive, and you can attempt anything in combat. When possible, use the provided rules to adjudicate certain actions. However, if an action you wish to perform isn’t on this list, work with your GM to find out how you can do it.
-
-GMs, you can use the Action List to help you understand and determine how to adjudicate actions your players might perform.
+The common activities you can perform in combat, such as attacking, moving, and grappling, are listed as Action Cards in [Combat Actions](/playersguide/08-combat/03-combat-actions/). The list is not exhaustive: you can attempt anything in combat, and the GM can use the cards as a guide for activities that are not listed.
 
 ### Phase List
 
@@ -384,9 +163,9 @@ There is no set phase list for activities. Because of this, a GM may have a hard
 
 **Phases 1 - 3:** Although Phase 1 is usually the realm of system mechanics, or characters enchanted to be quicker, these 3 phases are usually reserved for volley combat and movement.
 
-**Phases 4 - 6:** Many activities take place during these phases, and the most common are movement, melee attacks with lower Speed Factor weapons, and some spells. Many channeled spells start in these Phases, and finish in later phases.
+**Phases 4 - 6:** Many activities take place during these phases, and the most common are movement, melee attacks with lower Speed Factor weapons, and some spells.
 
-**Phases 7 - 9:** Although Phase 9 is usually the realm of characters who are debilitated in some way, these three phases are usually reserved for slower, heavy weapon attacks, finishing channeled spells, some combat maneuvers, and even some slower spells.
+**Phases 7 - 9:** Although Phase 9 is usually the realm of characters who are debilitated in some way, these three phases are usually reserved for slower, heavy weapon attacks, some combat maneuvers, and even some slower spells.
 
 ## Master Actions
 
@@ -414,76 +193,9 @@ Reactions are instant responses to their triggers and interrupt the flow of comb
 
 Using a Master Action does not prevent you from using your Reaction later in the round, provided you have not already used it and its trigger occurs in a later phase.
 
-### Shield Block
-
-**Trigger:** You are hit by an attack you can perceive, or take damage from an effect that calls for a Saving Throw vs Breath, while wielding a shield with which you are proficient.
-
-Use your Reaction to gain Situation [Soak](#soak) equal to your shield's **Block Value + your Combat Bonus** against all damage except psychic, for the triggering hit or effect only. This includes the increased damage of a critical hit.
-
-After soaking the damage, make the shield's **Break Roll**, even if the damage was reduced to 0. Roll its Break Die. If the result is equal to or below its Break Chance, its condition worsens by one step: Good becomes Damaged, Damaged becomes Broken, and Broken becomes Destroyed. A Break Roll cannot worsen a shield by more than one step unless an effect explicitly says otherwise.
-
-Effects can modify a shield's Break Chance. If its final Break Chance is 0 or lower, roll the Break Die twice; its condition worsens only if both dice roll a 1.
-
-Shield statistics, condition effects, materials, and repair rules appear in Chapter 06: Equipment.
-
-<GameplayCard
-  colorSet="example"
-  title="Shield Block Example"
->
-A character with Combat Bonus +2 uses a shield with Block Value 3 and is hit for 9 damage. They use Shield Block and soak 5, taking 4 damage. They then roll the shield's Break Die and compare the result to its current Break Chance.
-</GameplayCard>
-
-### Cinematic Shield Block
-
-**Trigger:** The same as [Shield Block](#shield-block).
-
-You throw your shield fully into harm's way. Use your Reaction to gain Situation Soak equal to **twice your Shield Block Soak** (your shield's Block Value + your Combat Bonus, doubled) against all damage except psychic, for the triggering hit or effect only. You do not make a Break Roll. Instead, your shield's condition automatically worsens by one step. If the attacking weapon would increase your shield's Break Chance, such as an axe against a wooden shield, it worsens by two steps instead.
-
-You can use this even with a Broken shield. The shield is Destroyed, but it takes the blow first.
-
 ### Master Reactions
 
 A Master Reaction uses your Reaction and counts as your one Master Action for the round. You cannot use a Master Reaction if you have already used a Master Action that round, and using a Master Reaction prevents you from using a Master Action later in the round. It does not spend any of your 3 Actions or prevent you from spending them in later phases unless its rules say otherwise.
-
-## Combat Supremacy
-
-Combat Supremacy represents a tactical advantage one creature holds over another when the disadvantaged creature cannot devote its full attention to defending against that attacker.
-
-Combat Supremacy is not a Condition. Instead, Conditions, Actions, positioning, and other effects may state that one creature **holds Combat Supremacy** against another. A Condition that causes foes to hold Combat Supremacy remains a Condition even though Combat Supremacy itself is not one.
-
-Combat Supremacy is relative between individual creatures. Holding Combat Supremacy against one creature does not cause you to hold it against any other creature. Two creatures can even hold Combat Supremacy against one another simultaneously.
-
-When you hold Combat Supremacy against a creature:
-
-- You gain a +1 situation bonus to attack rolls against that creature.
-- That creature suffers a -1 situation penalty to Saving Throws vs Breath against effects you create.
-
-Multiple sources of Combat Supremacy do not increase these bonuses or penalties. The effect that allows you to hold Combat Supremacy determines when it ends. If its requirements are no longer satisfied, you immediately cease holding Combat Supremacy.
-
-## Combat Maneuvers
-
-A Combat Maneuver is an attempt to seize, unbalance, or disarm a foe within your reach rather than wound it. Combat Maneuvers deal no damage. Unless a maneuver says otherwise, each costs **2 Actions · Master · Phase 8**, and you need at least one free hand to attempt it, although certain Weapon Features allow a maneuver to be performed with a weapon.
-
-Combat Maneuvers are resolved as Opposed Attribute Tests rather than attacks against Armor Class. Each maneuver's card says which Attributes each side tests. Apply modifiers to the tested Attribute Scores before either participant rolls.
-
-### Common Combat Maneuver Modifiers
-
-<div class="green-table compact-table">
-
-| Circumstance | Modifier |
-| --- | ---: |
-| Each Size category larger than the opposing creature | +2 to the tested Attribute |
-| Each Size category smaller than the opposing creature | -2 to the tested Attribute |
-| Defending against Disarm while holding the selected object in two hands | +2 to the tested Attribute |
-| Defending against Trip with four or more grounded legs | +2 to the tested Attribute |
-
-</div>
-
-The GM may apply other modifiers for unstable ground, unusual anatomy, restraints, leverage, or similarly important circumstances. If a creature cannot meaningfully resist, the maneuver succeeds without a roll. If the maneuver is physically impossible, it fails without a roll.
-
-Save vs Binding remains appropriate for magical bindings, animated restraints, environmental entanglements, and other effects that do not involve an active contest between creatures.
-
-<ActionList tag="maneuver" toc tocDepth={3} />
 
 ## Size
 
@@ -509,7 +221,7 @@ Tiny and smaller creatures take up less room, so several can share a square. The
 
 **Comparing sizes.** When a rule refers to a creature being one or more sizes larger or smaller, count the categories between them on this table. A Medium human is one size smaller than a Large ogre and two sizes smaller than a Huge giant.
 
-Rules that use size include [Combat Maneuvers](#combat-maneuvers), [crushing blows](/playersguide/07-adventuring/lasting-injuries/#damage-types), and [encumbrance](/playersguide/06-equipment/02-encumbrance/#size-adjustments).
+Rules that use size include [Combat Maneuvers](/playersguide/08-combat/03-combat-actions/#combat-maneuvers), [crushing blows](/playersguide/07-adventuring/lasting-injuries/#damage-types), and [encumbrance](/playersguide/06-equipment/02-encumbrance/#size-adjustments).
 
 ## Tracking Durations
 

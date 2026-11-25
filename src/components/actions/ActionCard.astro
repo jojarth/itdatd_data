@@ -38,6 +38,7 @@ const data = entry.data;
   </div>
   <div class="action-card__meta">
     <div class="action-card__cost">{data.cost}</div>
+    {data.trigger && <div class="action-card__req"><strong>Trigger:</strong> {data.trigger}</div>}
     {data.requirements && <div class="action-card__req"><strong>Requirements:</strong> {data.requirements}</div>}
   </div>
   <div class="action-card__body">

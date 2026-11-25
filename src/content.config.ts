@@ -314,6 +314,8 @@ const actions = defineCollection({
     // Cost line, e.g. "2 Actions · Master · Phase 8".
     cost: z.string(),
     requirements: z.string().optional(),
+    // For Reactions: what lets you take it.
+    trigger: z.string().optional(),
     // Cards sort by this, then alphabetically. Use multiples of 10 so new
     // cards can slot in between (e.g. 25 between 20 and 30).
     sortOrder: z.number().optional(),
