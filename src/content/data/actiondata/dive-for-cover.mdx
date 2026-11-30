@@ -1,0 +1,17 @@
+---
+datatype: action
+title: Dive for Cover
+shortDescription: You throw yourself aside from an arrow or a blast, landing on the ground.
+type: Reaction
+cost: Reaction · Master
+trigger: You are targeted by a ranged attack, or an effect calls for you to make an evadable save.
+sortOrder: 42
+tags:
+- basic
+---
+
+import ConditionLink from '../../../components/conditions/ConditionLink.astro';
+
+You throw yourself aside. You move 5 feet and fall <ConditionLink id="prone" />. This movement does not provoke Opportunity Attacks.
+
+You gain a +2 Situation bonus to Armor Class against the triggering attack, or to the triggering [evadable save](/playersguide/05-classes/#evadable-saves). If this movement takes you out of the effect's area, it doesn't affect you. If you end behind total cover from its source, it doesn't affect you.
