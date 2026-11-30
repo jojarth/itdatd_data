@@ -1,0 +1,17 @@
+---
+datatype: action
+title: Stand Up
+shortDescription: You get to your feet, ending the Prone condition.
+type: Activity
+cost: 1 Action
+requirements: You are Prone.
+sortOrder: 30
+tags:
+- movement
+---
+
+import ConditionLink from '../../../components/conditions/ConditionLink.astro';
+
+You get to your feet, ending the <ConditionLink id="prone" /> condition. Standing up provokes Opportunity Attacks.
+
+**Rise Carefully.** *1 Action · Master.* Instead of standing normally, you rise with your guard up. This does not provoke Opportunity Attacks.
