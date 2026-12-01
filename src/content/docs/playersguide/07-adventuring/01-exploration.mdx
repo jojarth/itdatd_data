@@ -5,11 +5,15 @@ sidebar:
   order: 20
 ---
 
+import ConditionLink from '../../../../components/conditions/ConditionLink.astro';
+
 :::caution[Placeholder]
 Short introduction: exploration is the careful, turn-by-turn advance into dangerous places, where every choice costs time.
 :::
 
 ## The Turn
+
+A Turn is about 10 minutes of careful exploration.
 
 :::caution[Placeholder]
 What a character can accomplish in a single turn: move, search, examine, map, rest, or work at an obstacle.
@@ -65,9 +69,19 @@ Required rest during exploration (ratio TBD) and the consequences of pushing on 
 
 ## Encounters
 
-:::caution[Placeholder]
-The player-facing basics: surprise, reactions, parley, and fleeing. Encounter procedures for the GM belong in the Game Master's Guide.
-:::
+Time spent in a dangerous place draws trouble. In a dungeon, the GM makes an **Event Check** every 2 Turns: a 1-in-6 chance that something happens. A result is a **Dungeon Event**. It might be a wandering creature, signs of something nearby, a hazard, or a change in the place itself. Each dungeon, and often each level of one, has its own events. Travel in the wilds uses **Wilderness Events** instead (see [Wilderness Travel](/playersguide/07-adventuring/02-wilderness-travel/)).
+
+**Noise.** Loud activity can call for an extra Event Check right away: fighting, forcing a door, shouting, or anything else the GM judges loud enough to carry.
+
+### Surprise
+
+When an event brings creatures, either side may be caught off guard. Creatures on a surprised side are <ConditionLink id="surprised" /> for the first round of combat.
+
+**Surprise Checks.** For a chance meeting, the GM makes a surprise check for each side: a 2-in-6 chance that side is surprised. The surprise check is the one X-in-Y check where rolling X or lower is bad. Anything that helps you against surprise lowers X, and anything that hinders you raises it. Your attributes never change these odds. Only certain class features and conditions do.
+
+**Ambushes.** When one side lies in wait, or the meeting is otherwise not a matter of chance, the GM decides who is surprised. A party that lays a careful ambush may surprise its foes, and one that walks into an ambush may be surprised.
+
+**Both Sides Surprised.** If both sides are surprised, no one is Surprised, not even a creature that would be Surprised regardless of the roll (such as a <ConditionLink id="deafened" /> one), and combat (if any) proceeds normally. If neither side is surprised, combat proceeds normally too.
 
 ## Attribute Tests in Play
 
