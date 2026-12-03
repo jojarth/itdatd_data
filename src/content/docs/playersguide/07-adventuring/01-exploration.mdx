@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import ConditionLink from '../../../../components/conditions/ConditionLink.astro';
+import GameplayCard from '../../../../components/GameplayCard.astro';
 
 :::caution[Placeholder]
 Short introduction: exploration is the careful, turn-by-turn advance into dangerous places, where every choice costs time.
@@ -13,17 +14,57 @@ Short introduction: exploration is the careful, turn-by-turn advance into danger
 
 ## The Turn
 
-A Turn is about 10 minutes of careful exploration.
+Time in a dungeon is measured in ***Turns***. A Turn is about 10 minutes of careful exploration: creeping forward, checking for danger, and making a map as you go. Each Turn, the party works together at one task.
 
-:::caution[Placeholder]
-What a character can accomplish in a single turn: move, search, examine, map, rest, or work at an obstacle.
-:::
+- **Explore an Area.** You move into a room or along a stretch of passage, look it over, and map it. You see what is in plain sight, but nothing hidden, and you might set off a trap along the way.
+- **Search an Area.** You go over an area carefully for traps, secret doors, and other hidden things (see [Searching](#searching), later in this chapter).
+- **Work at an Obstacle.** You force a stuck door, pick a lock, climb a shaft, or clear a collapse. Some obstacles take more than one Turn.
+- **Rest.** You stop to catch your breath. The party must rest regularly or wear down (see [Fatigue in the Delve](#fatigue-in-the-delve), later in this chapter).
+- **Travel.** You move back through areas you've already explored. Because you aren't stopping to map or check every stone, travel covers ground faster (see [Movement](#movement), later in this chapter).
+
+**How Long It Takes.** Most areas take 1 Turn to explore and 1 Turn to search. Some take longer: a sprawling hall, a cavern full of pillars, or a library stacked with shelves. The GM tells you when an area takes more than 1 Turn.
+
+**Quick Actions.** Brief actions don't take a Turn of their own: opening an unlocked door, listening at a door once, picking up an item, or talking for a moment. They happen as part of the Turn you're already spending.
+
+**Combat Takes a Turn.** A fight, along with catching your breath, binding wounds, and gathering what the fallen left behind, uses up the current Turn, however few rounds it lasted.
+
+**The Clock Is Always Running.** Every Turn burns your light, brings you closer to needing rest, and gives the dungeon another chance to stir (see [Encounters](#encounters), later in this chapter). Being thorough keeps you safe from traps and surprises, but it costs time. Rushing saves time, but costs safety.
+
+<GameplayCard
+  colorSet="example"
+  title="Exploration Example"
+>
+The party enters a 30-foot chamber with a bronze door on the far wall. Exploring it takes 1 Turn: they map the room and spot the door, but not the pressure plate in front of it. The cautious player asks to search before anyone touches the door. That's a second Turn. The search finds the plate, and the GM makes an Event Check, since 2 Turns have now passed.
+</GameplayCard>
 
 ## Movement
 
-:::caution[Placeholder]
-Exploration speed compared with combat speed. How Encumbrance affects movement (link to Chapter 06: Equipment, Carrying and Handling Equipment).
-:::
+When you Explore, time is measured by the area, not by the foot. Searching, listening, and mapping slow you down far more than your legs do. When you Travel back through places you've already explored, your speed starts to matter.
+
+**Travel.** In a Turn of Travel, the party passes through a number of explored areas equal to its slowest member's Move Speed divided by 5. An area that took more than 1 Turn to explore counts as that many areas. A trip that ends partway through a Turn still takes the whole Turn.
+
+<div class="green-table">
+| **Move Speed** | **Areas per Turn** |
+|:--------------:|:------------------:|
+| 25 feet | 5 |
+| 20 feet | 4 |
+| 15 feet | 3 |
+| 10 feet | 2 |
+| 5 feet | 1 |
+</div>
+
+**Loads and Injuries.** Anything that lowers your Move Speed, such as a heavy load (see [Encumbrance](/playersguide/06-equipment/02-encumbrance/) in Chapter 06: Equipment) or a lasting injury, slows the whole party when it Travels. Hauling treasure out of a dungeon is slower than walking in.
+
+**Running Blind.** You can Travel through areas you haven't explored, at the same speed. You notice only what is obvious, you get no chance to spot a trap before you set it off, and the area remains unexplored.
+
+**Encounters.** Travel uses the normal Event Check rate. Moving fast is rarely quiet, though: running in armor or dragging a clanking chest may call for an extra Event Check (see Noise, under [Encounters](#encounters)).
+
+<GameplayCard
+  colorSet="example"
+  title="Travel Example"
+>
+Laden with silver, the party heads back to the stairs, 9 areas away, with one 2-Turn hall among them, so 10 areas in all. The human fighter is Moderately Encumbered (Move Speed 20), but the dwarf, Heavily Encumbered, is down to Move Speed 10. The dwarf sets the pace at 2 areas per Turn, so the trip takes 5 Turns, with the usual Event Checks along the way. If the dwarf drops half his share, he's Moderately Encumbered (Move Speed 15): 3 areas per Turn, and the trip takes 4 Turns.
+</GameplayCard>
 
 ## Marching Order
 
@@ -33,15 +74,35 @@ Who leads, who carries the light, and who guards the rear. How marching order af
 
 ## Light and Darkness
 
-:::caution[Placeholder]
-- Light sources, radius, and duration in turns.
-- Carrying a light means being seen by it.
-- Darkness and its effects.
-:::
+Below the earth there is no sun, no moon, and no stars. The only light is the light you bring, and every party learns to guard it closely.
 
-:::note[Infravision]{icon="information"}
-Placeholder: a short reminder that Infravision sees heat and is not the ability to see in the dark.
-:::
+### Clear and Uncertain Light
+
+Light sources describe their reach in two bands: **clear light** close to the source, then **uncertain light** beyond it. Past that is darkness.
+
+- **Clear Light.** You see normally: colors, faces, fine detail, and writing.
+- **Uncertain Light.** You see shapes and movement, but you can't trust the details. You can't read, and Attribute Tests that rely on sight suffer a −2 Situation penalty. Attack rolls against a creature in uncertain light suffer a −2 penalty (see [Uncertain Light](/playersguide/08-combat/01-attacking/#uncertain-light) in Chapter 08: Combat).
+- **Darkness.** You see nothing there. A creature in darkness is an unseen target (see [Unseen Targets](/playersguide/08-combat/01-attacking/#unseen-targets) in Chapter 08: Combat), and Attribute Tests that rely on sight automatically fail. You can't Explore or Search an area in darkness, though the GM may let you feel your way along by touch. While you are in darkness, your movement is [Hindered](/playersguide/08-combat/#hindered).
+
+What matters is where the thing you're looking at is, not where you are. A goblin crouched in the dark sees you plainly in your own torchlight, while you see nothing of it.
+
+Some ancestries see differently in poor light. Low-light vision, Infravision, and Ultravision are described under [Vision](/playersguide/03-ancestries/#vision) in Chapter 03: Ancestries.
+
+### Carrying Light
+
+Light always costs something: coin, weight, and a free hand. A [torch](/data/items/light-sources/torch/) or [lantern](/data/items/light-sources/lantern/) must be held in one hand, so a warrior with a weapon and a shield can't carry one. Someone else must, which is why many parties hire a torchbearer (see [Hirelings and Henchmen](/playersguide/07-adventuring/06-hirelings-and-henchmen/), later in this chapter). A lantern can be hung from a belt or pack to free your hand, but it gives only half its light.
+
+A torch burns for 6 Turns, and a flask of oil keeps a lantern lit for 12 Turns. Keep count. Drafts, damp, and other dangers can make torches burn down faster than they should.
+
+**Dropped Lights.** A torch you drop keeps burning where it lands, unless it falls into water, but it loses 1 Turn of burn time. A dropped lantern keeps burning and loses no time, unless the GM rules that it broke.
+
+### Being Seen
+
+In the dark, a light can be seen far beyond the reach of its own glow: a flicker at the end of a long corridor, a glow on the wall around a corner. Creatures that see you coming may be ready for you. Going without light keeps you hidden, but leaves you blind.
+
+### Fey-Light
+
+Some places glow with **Fey-Light**: certain fungi, crystals, and the hollows of the hidden folk. Fey creatures, including elves, treat uncertain Fey-Light as clear light. To everyone else it is ordinary uncertain light.
 
 ## Searching
 
@@ -63,9 +124,18 @@ What players should know about interacting with traps and hazards. GM-side proce
 
 ## Fatigue in the Delve
 
-:::caution[Placeholder]
-Required rest during exploration (ratio TBD) and the consequences of pushing on without it.
-:::
+Creeping through dark places, every sense straining, wears you down faster than any honest day's work. Every 5 Turns, the party must spend a Turn resting: sitting, drinking, catching its breath, and tending to small hurts. A party that keeps to this rhythm explores for 50 minutes and rests for 10, every hour.
+
+**Pushing On.** If the party skips a rest, everyone in it becomes <ConditionLink id="weary" />. If you're already Weary, your Weary value increases by 1. Either way, the count starts again: after 5 more Turns another rest is due, and skipping that one costs another level.
+
+**Resting It Off.** A Turn spent resting ends the Weary condition, however high its value. A rest interrupted by combat doesn't count, because the fight takes the Turn. Resting still costs time: the Turn counts toward Event Checks and burns your light.
+
+<GameplayCard
+  colorSet="example"
+  title="Fatigue Example"
+>
+The party has explored for 5 Turns when they hear voices beyond the next door. Not wanting to lose the moment, they skip their rest and push on: everyone becomes Weary (1) and takes a −1 penalty to attack rolls, Saving Throws, and Attribute Tests. Five Turns later they push on again and become Weary (2). When they finally rest for a Turn, the condition ends.
+</GameplayCard>
 
 ## Encounters
 

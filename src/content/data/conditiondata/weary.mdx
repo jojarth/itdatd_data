@@ -1,0 +1,22 @@
+---
+datatype: condition
+title: Weary
+shortDescription: You've pushed on without rest. Every level adds a penalty to your rolls.
+valued: true
+stacking: stacks
+polarity: negative
+impairsRest: false
+tags:
+- exploration
+---
+
+import EffectTable from '../../../components/conditions/EffectTable.astro';
+import EffectRow from '../../../components/conditions/EffectRow.astro';
+
+**Weary (X)** represents the wear of hard, careful work without a break. Weary values add together: if you are Weary (1) and become Weary again, you are Weary (2).
+
+<EffectTable>
+<EffectRow title="Worn Down">You suffer a −X penalty to attack rolls, Saving Throws, and Attribute Tests, where X is your Weary value.</EffectRow>
+</EffectTable>
+
+A Turn spent resting ends this condition (see [Fatigue in the Delve](/playersguide/07-adventuring/01-exploration/#fatigue-in-the-delve) in Chapter 07: Adventuring).

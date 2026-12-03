@@ -186,19 +186,19 @@ export default defineConfig({
                     },
                     {
                       label: "Berserkir",
-                      slug: "worldofcerrix/02-enolin/01-aslund_and_deinland/berserkir",
+                      slug: "worldofcerrix/02-enolin/01-aslund_and_deinland/classes_of_aslund_and_deinland/berserkir",
                     },
                     {
                       label: "Jofurr",
-                      slug: "worldofcerrix/02-enolin/01-aslund_and_deinland/jofurr",
+                      slug: "worldofcerrix/02-enolin/01-aslund_and_deinland/classes_of_aslund_and_deinland/jofurr",
                     },
                     {
                       label: "Skald",
-                      slug: "worldofcerrix/02-enolin/01-aslund_and_deinland/skald",
+                      slug: "worldofcerrix/02-enolin/01-aslund_and_deinland/classes_of_aslund_and_deinland/skald",
                     },
                     {
                       label: "Ulfhednar",
-                      slug: "worldofcerrix/02-enolin/01-aslund_and_deinland/ulfhednar",
+                      slug: "worldofcerrix/02-enolin/01-aslund_and_deinland/classes_of_aslund_and_deinland/ulfhednar",
                     },
                   ],
                 },

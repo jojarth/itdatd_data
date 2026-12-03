@@ -7,17 +7,17 @@ classSummary:
   role: Warrior-poet who fights in the shield wall and turns battle into saga.
   armor: Light and medium armor; bucklers, small shields, and medium shields
 ---
-import GameplayCard from '../../../../../components/GameplayCard.astro';
-import FeatureSection from '../../../../../components/FeatureSection.astro';
-import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
-import SpellSlotTable from '../../../../../components/SpellSlotTable.astro';
+import GameplayCard from '../../../../../../components/GameplayCard.astro';
+import FeatureSection from '../../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../../components/FeatureSubsection.astro';
+import SpellSlotTable from '../../../../../../components/SpellSlotTable.astro';
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 import { getCollection } from "astro:content";
-import SpellList from "../../../../../components/SpellList.astro";
+import SpellList from "../../../../../../components/SpellList.astro";
 export const allEntries = await getCollection("data");
-import KeywordFeatureCard from '../../../../../components/reusable/KeywordFeatureCard.astro';
-import Establishment from '../../../../../components/reusable/Establishment.astro';
-import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
+import KeywordFeatureCard from '../../../../../../components/reusable/KeywordFeatureCard.astro';
+import Establishment from '../../../../../../components/reusable/Establishment.astro';
+import ConditionLink from '../../../../../../components/conditions/ConditionLink.astro';
 
 Skalds are warrior-poets. They stand in the shield wall beside those whose deeds they sing, and their chants can stir allies to battle fury. When the fighting is done, it is the skald who decides how it will be remembered.
 
