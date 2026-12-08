@@ -1,5 +1,5 @@
 ---
-title: Exploration
+title: Dungeon Exploration
 description: The procedure for delving into dangerous places.
 sidebar:
   order: 20
@@ -11,6 +11,8 @@ import GameplayCard from '../../../../components/GameplayCard.astro';
 :::caution[Placeholder]
 Short introduction: exploration is the careful, turn-by-turn advance into dangerous places, where every choice costs time.
 :::
+
+**Not Every Dungeon Is a Hole in the Ground.** In this book, a ***dungeon*** is any confined, dangerous place you explore a step at a time. That means barrows, mines, and caverns, but also a ruined keep, a haunted manor, a sunken ship, or the overgrown streets of a city the forest swallowed. If you're creeping forward, mapping as you go, and wondering what waits around the next corner, these rules apply. Open country you cross over days is covered in [Wilderness Travel](/playersguide/07-adventuring/02-wilderness-travel/).
 
 ## The Turn
 
@@ -40,6 +42,12 @@ The party enters a 30-foot chamber with a bronze door on the far wall. Exploring
 ## Movement
 
 When you Explore, time is measured by the area, not by the foot. Searching, listening, and mapping slow you down far more than your legs do. When you Travel back through places you've already explored, your speed starts to matter.
+
+:::tip[Why So Slow?]{icon="information"}
+If you're used to newer games, a Turn per room can feel glacial. Your character can run 75 feet in a round of combat, so why does crossing a 30-foot room take 10 minutes? Because exploring isn't walking. That Turn covers tapping the floor ahead with a pole, peering into corners at the edge of your torchlight, listening at the next door, keeping the party together and quiet, and drawing the map. Rushing is the surest way to die in a dungeon: explorers who hurry find the trap with their feet.
+
+The slow pace is also what gives a dungeon its teeth. Every Turn burns torches and lamp oil, brings the party closer to needing rest, and brings the next Event Check closer. Time is something you spend, like coin or Grit. When speed matters, you can Travel back through explored areas much faster, or run blind into the unknown and take your chances.
+:::
 
 **Travel.** In a Turn of Travel, the party passes through a number of explored areas equal to its slowest member's Move Speed divided by 5. An area that took more than 1 Turn to explore counts as that many areas. A trip that ends partway through a Turn still takes the whole Turn.
 
@@ -124,7 +132,7 @@ What players should know about interacting with traps and hazards. GM-side proce
 
 ## Fatigue in the Delve
 
-Creeping through dark places, every sense straining, wears you down faster than any honest day's work. Every 5 Turns, the party must spend a Turn resting: sitting, drinking, catching its breath, and tending to small hurts. A party that keeps to this rhythm explores for 50 minutes and rests for 10, every hour.
+Creeping through dark places wears you down faster than any honest day's work, and it isn't your legs that tire. It's keeping your guard up every moment, every sense straining at the dark. It's knowing that one wrong step, one unchecked flagstone, or one door opened too quickly could be your last. It's the nagging doubt about the corner you only glanced at, and the dread of what happens if you missed something. It all adds up. Every 5 Turns, the party must spend a Turn resting: sitting, drinking, catching its breath, and tending to small hurts. A party that keeps to this rhythm explores for 50 minutes and rests for 10, every hour.
 
 **Pushing On.** If the party skips a rest, everyone in it becomes <ConditionLink id="weary" />. If you're already Weary, your Weary value increases by 1. Either way, the count starts again: after 5 more Turns another rest is due, and skipping that one costs another level.
 
@@ -139,19 +147,29 @@ The party has explored for 5 Turns when they hear voices beyond the next door. N
 
 ## Encounters
 
-Time spent in a dangerous place draws trouble. In a dungeon, the GM makes an **Event Check** every 2 Turns: a 1-in-6 chance that something happens. A result is a **Dungeon Event**. It might be a wandering creature, signs of something nearby, a hazard, or a change in the place itself. Each dungeon, and often each level of one, has its own events. Travel in the wilds uses **Wilderness Events** instead (see [Wilderness Travel](/playersguide/07-adventuring/02-wilderness-travel/)).
+Time spent in a dangerous place draws trouble. In a dungeon, the GM makes an **Event Check** every 2 Turns: a Fate Roll (see [Chapter 01: Core Rules](/playersguide/01-core_rules/#fate-rolls)) with a 3 in 20 chance that something happens. A result is a **Dungeon Event**. It might be a wandering creature, signs of something nearby, a hazard, or a change in the place itself. Each dungeon, and often each level of one, has its own events. Travel in the wilds uses **Wilderness Events** instead (see [Wilderness Travel](/playersguide/07-adventuring/02-wilderness-travel/)).
 
 **Noise.** Loud activity can call for an extra Event Check right away: fighting, forcing a door, shouting, or anything else the GM judges loud enough to carry.
 
 ### Surprise
 
-When an event brings creatures, either side may be caught off guard. Creatures on a surprised side are <ConditionLink id="surprised" /> for the first round of combat.
+When an event brings creatures, either side may be caught off guard. Creatures caught unaware are <ConditionLink id="surprised" /> for the first round of combat.
 
-**Surprise Checks.** For a chance meeting, the GM makes a surprise check for each side: a 2-in-6 chance that side is surprised. The surprise check is the one X-in-Y check where rolling X or lower is bad. Anything that helps you against surprise lowers X, and anything that hinders you raises it. Your attributes never change these odds. Only certain class features and conditions do.
+**Surprise Rolls.** For a chance meeting, the GM makes a Fate Roll for each side. Each creature on that side is surprised on a 3 or lower, but reads the result for itself:
+- **Alertness.** If you're Gifted in the attribute used to notice the danger, shift the result in your favor by your Gifted bonus.
+- **Carelessness.** If your side was careless (Running Blind, traveling loudly, arguing, or keeping no watch), everyone on it is surprised on a 5 or lower instead.
+- **Your State.** Some conditions shift the result against you. <ConditionLink id="weary" /> and <ConditionLink id="exhausted" /> shift it by their value, and <ConditionLink id="deafened" /> by 5.
 
-**Ambushes.** When one side lies in wait, or the meeting is otherwise not a matter of chance, the GM decides who is surprised. A party that lays a careful ambush may surprise its foes, and one that walks into an ambush may be surprised.
+**Ambushes.** A side that lies in wait and sets an ambush catches the other side unaware automatically, with no roll. Some creatures are harder or easier to surprise than others.
 
-**Both Sides Surprised.** If both sides are surprised, no one is Surprised, not even a creature that would be Surprised regardless of the roll (such as a <ConditionLink id="deafened" /> one), and combat (if any) proceeds normally. If neither side is surprised, combat proceeds normally too.
+**Both Sides Surprised.** If both sides' rolls come up at or under their side's chance, before any individual shifts, no one is Surprised and combat (if any) proceeds normally. If neither side is surprised, combat proceeds normally too.
+
+<GameplayCard
+  colorSet="example"
+  title="Surprise Example"
+>
+The party has been arguing over the map as they round a corner into a band of ghouls. Because they were careless, they're surprised on a 5 or lower. The GM rolls a 5 for the party: everyone is caught unaware except the elf, who is Gifted in Reason (17) and shifts the result to a 6. The ghouls roll a 12 and aren't surprised. Careless parties pay for it.
+</GameplayCard>
 
 ## Attribute Tests in Play
 
