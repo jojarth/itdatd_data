@@ -2,12 +2,99 @@
 title: Advancement
 description: The chapter hub for advancing a player character.
 ---
+import GameplayCard from '../../../../components/GameplayCard.astro';
+
 
 # Advancement
 
 Experience makes a character eligible to advance; it does not grant a level immediately. When your experience meets the threshold for your next level on your class table, you may begin **Level Training** during downtime. You gain the new level only after completing that training and paying its cost.
 
-Characters advance only through the levels shown on their class table. The current classes advance through 14th level. ITD&TD does not use tiers of play.
+## Earning Experience
+
+Experience points (XP) measure what your character has learned while adventring and training. Most of it is earned together: the party shares in the treasure it brings home and the foes it overcomes. Each character also earns a little more for doing what their training does best, as shown by their Archetype Keywords.
+
+### When Experience Is Awarded
+
+The GM awards experience at the end of an adventure, once the party has returned to safety. A character who dies or is left behind earns nothing for that adventure. Although the general rules for awarding XP is listed below, it is a function of the GM. The rules are presented here so that players will have an understanding on how awards work.
+
+#### Party Count
+
+The **party count** is every player character and henchman who took part in the adventure and returned. For the purposes of determining experience, hirelings do not count. Whenever experience is divided, divide it by the party count and round down.
+
+### Shared Experience
+
+Shared experience is earned by everyone. All characters earned shared experience through bringing home treasure, defeating foes, and completing objectives. 
+
+#### Treasure
+Upon finishing an adventure, your GM will total treasure found (including the value of coins, gems, art, jewelry etc...), divided by the **party count**. You earn 1 XP per point of silver of that total. You earn XP at this rate regardless of how the treasure is actually divided at the end. 
+
+Magical items found do not count towards Treasure XP.
+
+#### Defeating Foes
+Upon finishing an adventure, your GM will total the experience point value of all foes defeated. They will then divide that total by the **party count**. Note that defeating a foe doesn't always mean killing a foe; routing, capturing, outwitting, or otherwise circumventing the challenge of defeating them will award their experience points, even if there is no combat. 
+
+#### Completing Objectives
+A GM has a guideline for awarding XP for parties who complete minor, major, and campaign defining objectives. This XP is NOT divided by the **party count**. 
+
+### Keyword Experience
+
+Each Archetype Keyword earns bonus experience for a particular kind of deed. The GM guide will have additional details.
+
+#### Multiple Archetypes
+
+If you are a single-classed character with multiple archetypes, you earn Keyword XP for all archetypes your class grants you. 
+
+If you are a multi-classed character, you only apply your Keyword XP to the class that granted you the specific archetype(s).
+
+#### Soldier Keyword
+You earn Keyword XP equal to the amount of XP you gained for Defeating Foes. 
+
+#### Adept
+You earn Keyword XP equal to 10% of the XP you gained for Treasure.
+
+#### Priest
+You gain Keyword XP for each spell you cast using a spell slot granted to you by the class that gave you the Priest Keyword. Spells cast in a non-dangerous situation (such as during downtime) do not count. Cantrips, and spells cast from scrolls do not count.
+
+Additionally, Priests who are granted the ability to Turn creatures will gain additional Keyword XP for foes successfully Turned. This amount is equal to their defeated XP. 
+
+#### Arcanist
+You gain Keyword XP for each spell you cast using a spell slot granted to you by the class that gave you the Arcanist Keyword. Spells cast in a non-dangerous situation (such as during downtime) do not count. Cantrips, and spells cast from scrolls do not count.
+
+<div class="green-table">
+
+| **Spell Level** | **Priest XP** | **Arcanist XP** |
+| :---: | ---: | ---: |
+| **1** | 5 | 10 |
+| **2** | 10 | 15 |
+| **3** | 30 | 45 |
+| **4** | 100 | 150 |
+| **5** | 200 | 300 |
+| **6** | — | 400 |
+
+</div>
+
+### Henchmen
+
+Henchmen (not hirelings) earn 1/2 the XP that players do, including both Shared XP and Keyword XP. 
+
+### Prime Requisites and Multi-Class Characters
+
+Your prime requisite bonus applies to all experience you earn. Multi-class characters divide their experience as described in [*Multi-Class Characters*, Chapter 02: Character Creation](/playersguide/02-character_creation/06-multiclass/).
+
+<GameplayCard
+  colorSet="example"
+  title="Earning Experience Example"
+>
+A party of four 1st-level characters (a Fighter, a Thief, a Cleric, and a Magic-User) returns from a goblin warren with two henchmen, so the party count is 6. They brought back 782 silver and defeated eleven level 1 goblins and their level 2 chief in combat, worth 65 XP in all. The GM also awarded 25 XP to each character for freeing the captives they came to rescue.
+
+- **Treasure:** 782 ÷ 6 = 130 each.
+- **Foes:** 65 ÷ 6 = 10 each.
+- **Fighter (Soldier):** 130 + 10 + 25, plus their 10 foe experience again. The Fighter earns **175 XP**.
+- **Thief (Adept):** 130 + 10 + 25, plus 10% of 130 (13). The Thief earns **178 XP**.
+- **Magic-User (Arcanist):** 130 + 10 + 25, plus three 1st-level spells cast (3 × 10 = 30). The Magic-User earns **195 XP**.
+- **Cleric (Priest):** 130 + 10 + 25. With no spell slots yet and no undead to turn, the Cleric earns **165 XP**.
+- **Each henchman:** half of the treasure and foe experience (65 + 5), plus the GM's 25. Each henchman earns **95 XP**.
+</GameplayCard>
 
 ## Level Training
 
@@ -19,23 +106,37 @@ Use the row for the level you are gaining. Pay the cost when you begin training.
 
 | **New Level** | **Training Time** | **Cost** |
 | --- | ---: | ---: |
-| **2** | 1 week | 50 silver |
-| **3** | 2 weeks | 1 gold |
-| **4** | 2 weeks | 10 gold |
-| **5** | 3 weeks | 25 gold |
-| **6** | 3 weeks | 40 gold |
-| **7** | 4 weeks | 50 gold |
-| **8** | 4 weeks | 60 gold |
-| **9** | 5 weeks | 70 gold |
-| **10** | 5 weeks | 80 gold |
-| **11** | 6 weeks | 100 gold |
-| **12** | 6 weeks | 150 gold |
+| **2** | 1 week | 1 gold |
+| **3** | 2 weeks | 2 gold |
+| **4** | 2 weeks | 350 silver |
+| **5** | 3 weeks | 650 silver |
+| **6** | 3 weeks | 12 gold |
+| **7** | 4 weeks | 22 gold |
+| **8** | 4 weeks | 42 gold |
+| **9** | 5 weeks | 80 gold |
+| **10** | 5 weeks | 100 gold |
+| **11** | 6 weeks | 110 gold |
+| **12** | 6 weeks | 120 gold |
 | **13** | 7 weeks | 200 gold |
-| **14** | 7 weeks | 250 gold |
+| **14** | 7 weeks | 300 gold |
 
 </div>
 
 If you train with a willing instructor of the same class who is at least two levels higher than the level you are gaining, halve the required training time, rounded up. The instructor must be available for the whole training period. The GM may waive this requirement when a character's class has no plausible instructor, such as when they are developing a new discipline or learning from an unusual patron.
+
+## Gaining a Level
+
+When you complete Level Training, you gain the new level immediately. Work through the following steps:
+
+1. **Grit.** Roll your class's Grit for the new level and add the result to your maximum Grit. From 10th level on, every class gains a flat amount instead of rolling, as shown on its class table. 
+2. **Class table.** Update your Combat Bonus, Skill Bonus, and Saving Throws to the new row of your class table. If your Combat Bonus increased, check whether it changes your number of damage dice or the highest weapon rank you can train toward.
+3. **Spellcasting.** If you cast spells, update your spell slots, cantrips prepared, and cantrip casts from your Spell Progression table. New slots can be filled the next time you prepare spells.
+4. **Class features.** Gain any class features listed for the new level, and apply any Feature Improvements that take effect at it, such as a training floor increasing.
+5. **Keyword Features and Establishment.** Upon reaching 4th and 8th level, choose a Keyword Feature. Upon reaching 10th level, gain your Establishment.
+
+**Multi-Class Characters.** Each class gains levels separately. When one of your classes gains a level, follow these steps for that class only, dividing its Grit as described in [*Multi-Class Characters*, Chapter 02: Character Creation](/playersguide/02-character_creation/06-multiclass/). You gain Keyword Features and Establishment based on whichever of your classes reaches those levels first.
+
+**One Level at a Time.** If you earn enough experience for more than one level, you still gain them one at a time, completing Level Training for each.
 
 ## Weapon Training
 
@@ -47,12 +148,12 @@ You need a willing instructor who has at least the rank you are seeking in that 
 
 | **Current Rank → New Rank** | **Time** | **Cost** |
 | --- | ---: | ---: |
-| **Non-Proficient → Familiar** | 1 week | 5 gold |
-| **Familiar → Proficient** | 1 week | 10 gold |
-| **Proficient → Skilled** | 2 weeks | 25 gold |
-| **Skilled → Expert** | 4 weeks | 50 gold |
-| **Expert → Master** | 8 weeks | 100 gold |
-| **Master → Grand Master** | 12 weeks | 200 gold |
+| **Non-Proficient → Familiar** | 1 week | 50 silver |
+| **Familiar → Proficient** | 1 week | 1 gold |
+| **Proficient → Skilled** | 2 weeks | 3 gold |
+| **Skilled → Expert** | 4 weeks | 10 gold |
+| **Expert → Master** | 8 weeks | 35 gold |
+| **Master → Grand Master** | 12 weeks | 150 gold |
 
 </div>
 
@@ -74,6 +175,62 @@ To make a Weapon Training Check, roll d100. Your base chance is 70%. Apply the f
 On a success, your proficiency increases to the new rank. On a failure, you may continue training with the same instructor. Each additional attempt requires one additional week and costs half the original training cost, rounded up. Make another check at the end of that week, including the bonus for the previous failure. If you stop training, you lose the time and cost already spent, but retain the bonus from previous failures when you later train for the same rank.
 
 The GM may allow a different instructor, exceptional equipment, a renowned school, or an appropriate background to grant a modest situational bonus. Such bonuses should not raise the final chance above 95%.
+
+## Starting Above 1st Level
+
+Sometimes a character enters play already seasoned: a one-shot that calls for veterans, a replacement for a fallen comrade, or a campaign that begins mid-career. In these cases, your GM grants you an amount of experience to start with.
+
+### Create a 1st-Level Character First
+
+Create your character at 1st level, following [Chapter 02: Character Creation](/playersguide/02-character_creation/), with two exceptions: don't roll starting silver, and don't buy equipment yet. Then advance your character as described below.
+
+### Experience and Level
+
+Unless your GM says otherwise, the experience you're granted is adjusted by your usual experience modifiers, such as your prime requisite bonus or an ancestry modifier. Find the highest level on your class table whose XP you meet or exceed. That is your starting level. Any experience left over counts toward your next level.
+
+You are treated as having completed Level Training for every level you gained. You spend no training time, and your starting silver already accounts for its cost.
+
+**Multi-Class Characters.** Divide the experience you were granted evenly between your classes, then apply each class's own experience modifiers to its share. Find each class's level separately on its own table.
+
+### Advancing Your Character
+
+For each level you gained, follow the steps in *Gaining a Level*, earlier in this chapter.
+
+### Starting Silver
+
+Instead of rolling starting silver, you begin with silver equal to one-third of the experience your GM granted, before any modifiers, rounded down to the nearest 10. Spend it on equipment and weapon training. You begin with no magic items unless your GM grants them.
+
+### Weapon Proficiency
+
+Your weapon upgrades from 1st level are already made. Beyond those, you may buy weapon training once, during character creation, using your starting silver. Each purchase raises one weapon group or single exotic weapon by one rank, and you must have the Combat Bonus the new rank requires.
+
+<div class="green-table">
+
+| **Rank Gained** | **Combat Bonus Required** | **Cost at Character Creation** |
+| --- | :---: | ---: |
+| **Non-Proficient → Familiar** | +1 | 55 silver |
+| **Familiar → Proficient** | +2 | 110 silver |
+| **Proficient → Skilled** | +3 | 330 silver |
+| **Skilled → Expert** | +4 | 1,100 silver |
+| **Expert → Master** | +5 | 3,850 silver |
+| **Master → Grand Master** | +6 | 16,500 silver |
+
+</div>
+
+:::tip[Why Training Costs More Here]{icon="information"}
+These prices are 10% higher than Weapon Training during play. In play, each rank takes a Weapon Training Check, and a failed check costs more time and money. At character creation you skip the roll and the rank is yours, so the extra 10% stands in for the failures you would otherwise have risked.
+:::
+
+<GameplayCard
+  colorSet="example"
+  title="Starting Above 1st Level Example"
+>
+Your GM grants everyone 5,000 XP. You create a 1st-level Thief with no prime requisite or ancestry modifier. You use your 4 weapon upgrades to raise Daggers and Crossbows to Proficient (one upgrade each) and Bows from Non-Proficient to Proficient (two upgrades).
+
+The Thief table needs 4,550 XP for 4th level and 9,100 for 5th, so you advance to 4th level with 450 XP toward 5th. You roll 1d6 + 1 Grit three times, once each for 2nd, 3rd, and 4th level, and add the results to your maximum Grit. Your Combat Bonus is now +3, your Skill Bonus +1, and your Saving Throws Doom 15, Device 13, Binding 15, Breath 12, and Spell 15. Your Thief Skills training floor is 8, and you choose a Keyword Feature for reaching 4th level.
+
+A third of 5,000 is 1,666, so you start with 1,660 silver. Your Combat Bonus of +3 allows Skilled, so you spend 330 silver raising Daggers to Skilled, and spend the rest on armor and gear.
+</GameplayCard>
 
 ## Downtime
 
