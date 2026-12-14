@@ -24,7 +24,7 @@ This chapter contains the rules shared by all spellcasters. A class's Spellcasti
 
 ## Spellcasting Classes
 
-Each spellcasting class has a **spellcasting type** and a **casting method**. A spellcasting type determines how the class acquires and prepares spells. A casting method determines what the caster must physically do to cast them: **Free-Hand** casters use a free hand, while **Devotional** casters present a holy symbol. The **Casting Hand** is the particular hand used to perform a spell's gestures and touches; the casting method determines what that hand must do.
+Each spellcasting class has a **spellcasting type** and a **casting method**. A spellcasting type describes how a spell's power is reached. A casting method determines what the caster must physically do to cast them: **Free-Hand** casters use a free hand, while **Devotional** casters present a holy symbol. The **Casting Hand** is the particular hand used to perform a spell's gestures and touches; the casting method determines what that hand must do.
 
 <div class={`${spellcastingClassTableColor} compact-table`}>
   <table>
@@ -47,15 +47,15 @@ Each spellcasting class has a **spellcasting type** and a **casting method**. A 
   </table>
 </div>
 
-### Magical Spellcasting
+### Sorcery
 
-Magical spellcasters learn individual spells and record their formulae within spell books. They can prepare only spells they have learned and recorded. Their class explains how they acquire, record, and prepare those spells.
+Sorcery is magic reached through understanding. Its spells are formulae: patterns of word, gesture, and will that a trained mind learns to recognize, hold, and release. A practitioner of Sorcery learns each spell individually and can prepare only the spells their class allows them to learn. Classes that keep their spells in spellbooks follow the rules under [Spellbooks](#spellbooks).
 
-### Clerical Spellcasting
+### Theurgy
 
-Clerical spellcasters receive spells through prayer, meditation, communion, or ritual. They do not ordinarily learn spells individually. Instead, they can prepare any spell on their class's spell list that they are capable of casting.
+Theurgy is magic reached through accord. By right belief or right practice (prayer, ritual, and disciplined conduct), a theurgist brings themselves into harmony with a higher order, and power flows from that harmony. A practitioner of Theurgy does not ordinarily learn spells one at a time. Instead, they can prepare any spell on their class's spell list that they are capable of casting.
 
-Clerical spellcasting does not require the use of a holy symbol unless the class also uses the Devotional casting method. Druids, for example, prepare clerical spells but cast them using the Free-Hand method.
+Theurgy does not require a holy symbol unless the class also uses the Devotional casting method. Druids, for example, cast Theurgy spells using the Free-Hand method.
 
 ## Reading a Spell
 
@@ -107,7 +107,7 @@ You may prepare the same spell in more than one spell slot. Each preparation is 
 
 ## Preparing Spells
 
-Unless a class feature states otherwise, non-cantrip spells can be prepared only as part of a Safe Rest. Your class determines how you prepare them. Magical spellcasters ordinarily study spell books, while clerical spellcasters ordinarily pray, meditate, or perform personal rituals.
+Unless a class feature states otherwise, non-cantrip spells can be prepared only as part of a Safe Rest. Your class determines how you prepare them. Practitioners of Sorcery ordinarily study, while practitioners of Theurgy ordinarily pray, meditate, or perform personal rituals.
 
 The spells you prepare take effect when you complete the Safe Rest. If the rest is interrupted or otherwise fails to qualify as a Safe Rest, the spells are not prepared.
 
@@ -146,6 +146,72 @@ When preparation is part of a Safe Rest, components that are consumed or altered
 Some spells have a reverse form. A reverse spell shares a spell level with its primary form but produces a different or opposing effect.
 
 Your class determines how you prepare and cast reversible spells. Some classes choose the form during preparation, some choose the form when casting, and some cannot prepare reverse forms. Preparing or casting one form does not grant access to the other except as stated by your class.
+
+## Spellbooks
+
+Some practitioners of Sorcery keep their spells in **spellbooks**. If your class does, these rules apply to you. Your class's Spellcasting feature explains which spells you begin with and how many you gain as you advance.
+
+### Tomes
+
+A spellbook is a heavy tome of vellum, ink, and binding: **3 EP**. There is no limit to how many spells a spellbook can hold.
+
+### Deciphering a Spellbook
+
+Every spellbook is written in its author's own notation, and anyone else finds it unreadable. To use a spellbook you didn't write, you must decipher it: cast *Read Magic* on it, then study it for one uninterrupted hour. Once deciphered, a spellbook stays deciphered for you.
+
+### Preparing from Spellbooks
+
+When you prepare spells, you can prepare any spell on your class's spell list that is written in a spellbook you have deciphered, as long as that book is with you.
+
+### Your Bound Spellbook
+
+You are magically bound to one spellbook at a time. Your bound spellbook is the only book you can write in:
+
+- Spells you gain from advancing in your class are written into your bound spellbook, which must be present when you gain them.
+- Spells you copy or are taught are written into your bound spellbook.
+- Nothing can be written into a spellbook that isn't bound to you.
+
+#### Binding a Spellbook
+
+You can end your binding to your current spellbook and bind yourself to another through a ritual lasting one week of downtime. The ritual costs half the copy cost of every spell written in the new book. The book you leave behind becomes an ordinary spellbook.
+
+#### Recreating Your Bound Spellbook
+
+If your bound spellbook is lost or destroyed, you can rewrite it from memory into a blank spellbook, at the full copy cost and time for every spell it contained. The new book is bound to you. If the original is ever found, it is an ordinary spellbook, readable by anyone who deciphers it. You can recreate only the spellbook you are currently bound to.
+
+### Writing Spells
+
+You can write a spell into your bound spellbook only if it is on your class's spell list.
+
+**Copying.** You can copy a spell from any spellbook you have deciphered, or from a Spell Scroll, at the cost and time shown below. Copying a spell from a Spell Scroll consumes the scroll.
+
+**Being Taught.** Another caster can teach you a spell from their spellbook. You copy it as normal, but you don't need to decipher their book first. The teacher sets their price.
+
+<div class={`${spellcastingClassTableColor} compact-table`}>
+
+| Spell Level | Cost | Time |
+|:--:|:--:|:--:|
+| Cantrip | 10 silver | 1 day |
+| 1st | 50 silver | 2 days |
+| 2nd | 200 silver | 4 days |
+| 3rd | 500 silver | 6 days |
+| 4th | 1,500 silver | 8 days |
+| 5th | 3,500 silver | 10 days |
+| 6th | 5,000 silver | 12 days |
+
+</div>
+
+### Spellbook Cantrips
+
+Cantrips are written into spellbooks like any other spell, and copied at the cost above. By spending one uninterrupted hour studying your spellbooks, you can prepare cantrips from among those written in books you have deciphered and have with you. Unlike other spells, cantrips don't require a Safe Rest to prepare.
+
+### Crafting a Blank Spellbook
+
+Spellbooks are not sold. You must craft your own blank spellbook, at 200 silver in inks, vellum, and binding, over one week of downtime.
+
+### Without a Spellbook
+
+If you have no deciphered spellbook, you can't prepare spells, but the spells you already have prepared remain until you cast them. By spending one day of downtime in study and recollection, you can prepare *Read Magic* without a spellbook.
 
 ## Casting Spells
 
@@ -242,7 +308,7 @@ Opposed spells can never exist in the same place. You can cast Light near magica
 
 ### Counterspell and Dispel Magic
 
-The spells *Counterspell* and *Dispel Magic*, and their greater forms, can stop or end any spell, magical or clerical, but they aren't certain. The caster of the targeted spell makes a **Saving Throw vs Spell**. On a success, their spell is unaffected.
+The spells *Counterspell* and *Dispel Magic*, and their greater forms, can stop or end any spell, Sorcery or Theurgy, but they aren't certain. The caster of the targeted spell makes a **Saving Throw vs Spell**. On a success, their spell is unaffected.
 
 The higher the targeted spell's level, the harder it is to stop: each spell says how its level changes the save.
 
@@ -260,7 +326,7 @@ You regain all expended cantrip casts when you complete a Night's Rest.
 
 ## Spellsongs
 
-Some clerical spells are **Spellsongs**: magic carried in voice, verse, and rhythm rather than in the hand. A Spellsong's description says that it is one. Spellsongs follow the normal rules for spells, except as described in this section. Your class determines whether you can cast Spellsongs and how you prepare them.
+Some Theurgy spells are **Spellsongs**: magic carried in voice, verse, and rhythm rather than in the hand. A Spellsong's description says that it is one. Spellsongs follow the normal rules for spells, except as described in this section. Your class determines whether you can cast Spellsongs and how you prepare them.
 
 ### Performing a Spellsong
 

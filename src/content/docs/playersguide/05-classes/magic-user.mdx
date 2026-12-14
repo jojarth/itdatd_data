@@ -1,11 +1,11 @@
 ---
 title: Magic-User
 spellcasting:
-  type: Magical
+  type: Sorcery
   method: Free-Hand
 classSummary:
   role: Scholarly spellcaster who prepares versatile magical formulae from a carefully built spellbook.
-  armor: Light armor; bucklers and small shields
+  armor: None
 ---
 import GameplayCard from '../../../../components/GameplayCard.astro';
 import FeatureSection from '../../../../components/FeatureSection.astro';
@@ -50,10 +50,10 @@ Below is a list of information needed to play a magic-user at the various levels
 >
   <FeatureSection title="Armor and Shields">
     <FeatureSubsection title="Armor">
-      You are proficient with *light* armor.
+      You are not proficient with any armor.
     </FeatureSubsection>
     <FeatureSubsection title="Shields">
-      You are proficient with *bucklers* and *small* shields.
+      You are not proficient with any shields.
     </FeatureSubsection>
   </FeatureSection>
 
@@ -115,59 +115,45 @@ As a magic-user, you gain the following class features.
   headerOrder={['title', 'subeyebrow']}
   toc
 >
-Through years of study, you have learned to record magical formulae within your spell books and commit them to memory. Each formula can be held within your mind only temporarily. When cast, its pattern collapses and is forgotten until prepared again.
+Through years of study, you have learned to recognize the hidden patterns of magic and to fix them in ink. Each formula can be held within your mind only for a time. When cast, its pattern collapses and is forgotten until you study it again.
 
-Your spells are **magical spells**, and you use the **Free-Hand** casting method. You otherwise follow the general rules in [Chapter 09: Spellcasting](/playersguide/09-spellcasting/).
+Your spells are **Sorcery**, you use the **Free-Hand** casting method, and you keep your spells in **spellbooks**. You follow the general rules in [Chapter 09: Spellcasting](/playersguide/09-spellcasting/), including its rules for [Spellbooks](/playersguide/09-spellcasting/#spellbooks).
 
-  <FeatureSection title="Spell Books">
-  Your spell books contain the magical formulae you have researched and mastered. You can prepare only spells recorded within one of your spell books.
+  <FeatureSection title="Your First Spellbook">
+  You begin play bound to a spellbook of your own making. It contains:
 
-  You must have access to one of your spell books whenever you prepare spells, but never when casting them. Because every Magic-User develops their own notation and theories, you cannot prepare spells directly from another Magic-User's spell book.
-
-  Many Magic-Users maintain several spell books, carrying only those needed for a particular journey. If you have no spell book available, the only spell you may prepare is Read Magic.
-
-  You may discover spell books, scrolls, or other magical writings during your adventures. These cannot be prepared directly. You must first decipher them using Read Magic, then spend the required time and expense copying the spell into one of your own spell books.
-
-    <div class="yellow-table compact-table">
-    | **Spell Level** | **Cost** | **Time** |
-    |:--:|:--:|:--:|
-    | **1st** | 50 Silver | 2 days |
-    | **2nd** | 1 Gold | 4 days |
-    | **3rd** | 10 Gold | 6 days |
-    | **4th** | 25 Gold | 8 days |
-    | **5th** | 100 Gold | 10 days |
-    | **6th** | 500 Gold | 20 days |
-    </div>
-
-  More information on spell books can be found in the equipment chapter.
+  - *Read Magic*
+  - Two 1st-level spells determined at random from the Magic-User spell list. Roll these first, and reroll any duplicates.
+  - Two 1st-level spells of your choice from the Magic-User spell list.
+  - Five cantrips of your choice from the Magic-User spell list.
   </FeatureSection>
 
-  <FeatureSection title="Spell Scrolls">
-  You can cast any spell from a Spell Scroll, regardless of whether it appears in one of your spell books or on a spell list.
+  <FeatureSection title="Advancing Your Spellbook">
+  Each time you gain a level, you write **two spells** from the Magic-User spell list into your bound spellbook. Each must be of a level you can cast.
+
+  When the number of cantrips you can prepare increases (at 4th, 8th, and 12th level), you also write one cantrip of your choice from the Magic-User spell list into your bound spellbook.
+
+  These spells are a product of your own study, so they cost you nothing beyond the time already spent in Level Training. Spells from other sources must be copied or taught, as described in [Chapter 09: Spellcasting](/playersguide/09-spellcasting/#writing-spells).
   </FeatureSection>
 
   <FeatureSection title="Spell Preparation">
-  As part of a Safe Rest, you may spend one uninterrupted hour studying your spell books. During this time, you may prepare any spells recorded within them for which you have spell slots of the appropriate levels.
+  As part of a Safe Rest, you spend one uninterrupted hour studying your spellbooks. You may then prepare any spells written in your deciphered spellbooks that you have with you, for which you have spell slots of the appropriate levels.
+  </FeatureSection>
 
-  The spells you prepare take effect when you complete the Safe Rest. If the Safe Rest is not completed, the spells are not prepared.
+  <FeatureSection title="Spell Scrolls">
+  You can cast any spell from a Spell Scroll, whether or not it appears on your spell list or in your spellbooks.
   </FeatureSection>
 
   <FeatureSection title="Reversible Spells">
-  When you prepare a reversible spell, you prepare the spell itself rather than choosing one of its forms. Each time you cast that preparation, choose whether to cast its primary or reverse form.
+  When you prepare a reversible spell, you prepare the spell itself, not one of its forms. Each time you cast it, choose whether to cast its primary or reverse form.
   </FeatureSection>
 
   <FeatureSection title="Casting Spells">
-  You use the Free-Hand casting method described in the spellcasting chapter. Your Casting Hand must be free to perform the spell's Components.
-
-  In addition, you cannot cast spells while wearing armor or wielding a shield.
+  Your Casting Hand must be free to perform a spell's Components. You can't cast spells while wearing armor or wielding a shield.
   </FeatureSection>
 
   <FeatureSection title="Cantrips">
-  Cantrips are minor magical formulae that occupy little space within your mind.
-
-  By spending one uninterrupted hour studying your spell books, you may prepare the number of cantrips shown on your Spell Progression table from among those recorded within them. Unlike preparing non-cantrip spells, you do not need to complete a Safe Rest before preparing your cantrips.
-
-  Your Spell Progression table also shows the number of cantrip casts in your shared pool. You regain all expended cantrip casts when you complete a Night's Rest.
+  You prepare cantrips as described under [Spellbooks](/playersguide/09-spellcasting/#spellbook-cantrips) in Chapter 09. Your Spell Progression table shows how many you can prepare and the number of cantrip casts in your shared pool. You regain all expended cantrip casts when you complete a Night's Rest.
   </FeatureSection>
 </GameplayCard>
 
@@ -178,7 +164,7 @@ Your spells are **magical spells**, and you use the **Free-Hand** casting method
   headerOrder={['title', 'subeyebrow']}
   toc
 >
-Upon reaching 3rd level, select one 1st-level spell recorded in your spell books that you have cast at least once during play. You may prepare this spell even when you do not have access to a spell book.
+Upon reaching 3rd level, select one 1st-level spell recorded in your spellbooks that you have cast at least once during play. You may prepare this spell even when you do not have access to a spellbook.
 
 You gain one additional 1st-level spell slot. This slot can hold only your signature spell. Unlike your other spell slots, it is restored when you complete a Night's Rest, and your signature spell is prepared in it again without needing to study.
 

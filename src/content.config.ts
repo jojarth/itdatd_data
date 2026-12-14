@@ -334,7 +334,7 @@ export const collections = {
     schema: docsSchema({
       extend: z.object({
         spellcasting: z.object({
-          type: z.enum(["Clerical", "Magical"]),
+          type: z.enum(["Theurgy", "Sorcery"]),
           method: z.enum(["Free-Hand", "Devotional"]),
         }).optional(),
         classSummary: z.object({
