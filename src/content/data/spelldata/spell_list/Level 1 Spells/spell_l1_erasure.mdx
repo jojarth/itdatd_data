@@ -1,0 +1,34 @@
+---
+datatype: spell
+title: Erasure
+level: 1
+casting: 1 Action · Master · Phase 4
+range: Touch
+duration: Instantaneous
+shortDescription: Erase writing from one page or surface you touch.
+classes:
+  - Magic-User
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Erasure">
+
+    <FeatureSection title="Spell Effect">
+        You erase writing from up to one page or surface you touch: ink, paint, chalk, or carved letters. Ordinary writing vanishes.
+
+        Magical writing, such as a spell on a scroll, one spell in a spellbook, or a glyph, resists. Its writer makes a Save vs Spell, using the rule for absent casters (see Chapter 9: Spellcasting) if they aren't present. On a failure, the writing is erased.
+
+        You can safely erase a magical trap written as text, such as *Explosive Runes*, but only if you know it is there.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Wet your thumb, draw it across the writing, and speak a word of unmaking.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

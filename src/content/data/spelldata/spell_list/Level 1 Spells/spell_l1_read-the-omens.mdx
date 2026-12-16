@@ -1,0 +1,37 @@
+---
+datatype: spell
+title: Read the Omens
+level: 1
+casting: 1 Minute Ritual
+range: Self
+duration: Instantaneous
+shortDescription: Learn whether danger lies along a route you mean to take.
+kitUses: 1
+classes:
+  - Druid
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Read the Omens">
+
+    <FeatureSection title="Spell Effect">
+        Name a route or direction you mean to take within the next hour. At the end of the ritual, the GM tells you whether danger lies that way: **Yes**, **No**, or **Unclear**. The omens give no details.
+
+        Casting this spell again on the same route within the hour always returns **Unclear**.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Preparation">
+            Before preparing the spell, carve a set of lots or gather a bird's feather and study the signs of the season. The lots or feather are consumed when the spell is successfully prepared.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="Casting">
+            Cast the lots or loose the feather toward the route you named, and read how they fall.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

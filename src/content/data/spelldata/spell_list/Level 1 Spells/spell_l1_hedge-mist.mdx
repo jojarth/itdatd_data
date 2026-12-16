@@ -1,0 +1,46 @@
+---
+datatype: spell
+title: Hedge Mist
+level: 1
+casting: 1 Action · Master · Phase 4
+range: 60 feet
+duration: 10 minutes
+shortDescription: A low mist rises from wild ground, hiding those who keep low.
+classes:
+  - Druid
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Hedge Mist">
+
+    <FeatureSection title="Spell Effect">
+        A low, ground-hugging mist rises in a 30-foot radius around a point you choose within range. It stands about waist-high. This spell works only outdoors, on wild ground.
+
+        A creature inside the mist that is Prone, or is Small or smaller, can't be seen from outside the mist. Creatures inside the mist see each other only as shapes.
+
+        A strong wind disperses the mist.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * The radius increases to 40 feet.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The duration increases to 1 hour.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Kneel, press your Casting Hand flat to the earth, and breathe out slowly over the ground while naming the mist.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

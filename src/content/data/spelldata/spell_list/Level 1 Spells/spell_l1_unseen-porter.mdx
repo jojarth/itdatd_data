@@ -1,0 +1,39 @@
+---
+datatype: spell
+title: Unseen Porter
+level: 1
+casting: 1 Action · Master · Phase 4
+range: 30 feet
+duration: 1 hour
+shortDescription: An unseen servant fetches, carries, and does simple work for you.
+kitUses: 1
+classes:
+  - Magic-User
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Unseen Porter">
+
+    <FeatureSection title="Spell Effect">
+        You call up an unseen, shapeless servant that does simple work at your spoken command. It appears at a point within range. It can fetch and carry up to 2 EP, open unlocked doors and lids, hold a torch or lantern, pour, sweep, and do other plain tasks.
+
+        The porter moves up to 30 feet each round and must stay within 60 feet of you. It is **Invisible**, but anything it carries is not.
+
+        The porter cannot attack, use a weapon, attempt anything that would call for an Attribute Test, or do work that needs skill. Any damage destroys it and ends the spell.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Preparation">
+            Tie a small knot in a length of string while studying the spell. The string is consumed when the spell is successfully prepared.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="Casting">
+            Snap your fingers twice and point to the first task you set it.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

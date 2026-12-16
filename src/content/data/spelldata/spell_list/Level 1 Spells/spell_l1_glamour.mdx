@@ -3,11 +3,12 @@ datatype: spell
 title: Glamour
 level: 1
 casting: 1 Action · Master · Phase 4
-range: 60 feet
+range: Self (Touch for Duplicate)
 duration: 4 hours
 shortDescription: You slightly alter your appearance.
 classes:
   - Magic-User
+  - Bard
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
@@ -19,11 +20,11 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
         You wrap yourself in Illusion magics, causing you to look like another humanoid. When you cast this spell, select one of the following options:
 
         <FeatureSubsection title="Imagined Form">
-            You can take on the appearance of an imaginary person. Casting this spell in this way does not allow you to look like an individual. Attempts to do so will be met with obvious flaws in the appearnce.
+            You can take on the appearance of an imaginary person. Casting this spell in this way does not allow you to look like an individual. Attempts to do so will be met with obvious flaws in the appearance.
         </FeatureSubsection>
 
         <FeatureSubsection title="Duplicate">
-            You are able to make a complete copy of an individual. In order to do so, you must be able to touch them, which can be done as part of the action used to cast this spell. If the individual is not willing, the are allowed to make a Save vs Spell. If they succeed, you do not change forms. If they fail, you appear as a duplicate of them.
+            You are able to make a complete copy of an individual. In order to do so, you must be able to touch them, which can be done as part of the action used to cast this spell. If the individual is not willing, they are allowed to make a Save vs Spell. If they succeed, you do not change forms. If they fail, you appear as a duplicate of them.
         </FeatureSubsection>
 
     </FeatureSection>
@@ -48,7 +49,7 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 
             If you duplicate a creature, any familiar with the creature you duplicate are allowed the same Save vs Spell as above simply by looking upon you. They must be quite familiar with the creature you appear; good friends or more.
 
-            If you ever utilize a peice of gear that isn't part of the glamour, creatures who observe you do so are allowed the save Save vs Spell by observing your retreive the gear.
+            If you ever utilize a piece of gear that isn't part of the glamour, creatures who observe you do so are allowed the same Save vs Spell by observing your retrieve the gear.
         </FeatureSubsection>
 
     </FeatureSection>
@@ -68,7 +69,7 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
         </FeatureSubsection>
 
         <FeatureSubsection title="Casting (Duplicate)">
-            While waving your casting hand over parts of your body and uttering the spell, you reach out and touch the other creature you wish to duplicate. Casting the spell in this maner requires two hands.
+            While waving your casting hand over parts of your body and uttering the spell, you reach out and touch the other creature you wish to duplicate. Casting the spell in this manner requires two hands.
         </FeatureSubsection>
 
     </FeatureSection>

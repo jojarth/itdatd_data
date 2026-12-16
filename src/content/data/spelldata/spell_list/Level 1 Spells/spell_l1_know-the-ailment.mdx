@@ -1,0 +1,33 @@
+---
+datatype: spell
+title: Know the Ailment
+level: 1
+casting: 1 Minute Ritual
+range: Touch
+duration: Instantaneous
+shortDescription: Learn what afflictions trouble a creature, and what it would take to cure them.
+classes:
+  - Theurge
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Know the Ailment">
+
+    <FeatureSection title="Spell Effect">
+        You examine one creature for the length of the ritual. At the end, you learn each affliction it suffers from:
+
+        * Whether it is a disease, a poison, or a curse.
+        * Its name, if it is known.
+        * Its current stage.
+        * The lowest spell level that can remove it.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+        <FeatureSubsection title="Casting">
+            Lay both hands on the creature, one on its brow and one over its heart, and pray or meditate on its suffering until the ritual is done.
+        </FeatureSubsection>
+    </FeatureSection>
+
+</SpellEntry>

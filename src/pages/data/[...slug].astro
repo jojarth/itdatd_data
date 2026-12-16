@@ -148,6 +148,8 @@ if (isSpell) {
     classes: spellClasses,
     primaryTitle: displayTitle,
     reverseTitle: entry.data.reverseTitle,
+    kitUses: entry.data.kitUses,
+    reverseKitUses: entry.data.reverseKitUses,
     primaryMetadata: { level: entry.data.level, ...primarySpellMetadata },
     opposition: {
       primary: { counters: entry.data.counters ?? [], dispels: entry.data.dispels ?? [] },

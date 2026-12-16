@@ -1,0 +1,45 @@
+---
+datatype: spell
+title: Warding Thread
+level: 1
+casting: 1 Minute Ritual
+range: Touch
+duration: 8 hours
+shortDescription: An unseen thread alerts you when something crosses it.
+kitUses: 1
+classes:
+  - Magic-User
+  - Druid
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Warding Thread">
+
+    <FeatureSection title="Spell Effect">
+        You stretch an unseen thread across a doorway or passage up to 20 feet wide, or in a ring around a camp up to 20 feet across. The first time a creature of Small size or larger crosses it, the thread breaks and alerts you, and the spell ends.
+
+        When you cast the spell, choose how the thread alerts you:
+
+        * **Silent.** You wake, or know at once if you are awake, as long as you are within 1 mile of the thread.
+        * **Audible.** A clear bell-note rings out from the thread, loud enough to wake a sleeping camp.
+
+        When you cast the spell, you can name up to six creatures. The thread ignores them.
+
+        The thread does not stop anything from crossing it. It only tells you that something has.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Preparation">
+            Draw a single long hair or silk thread slowly through your fingers while studying the spell. The thread is consumed when the spell is successfully prepared.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="Casting">
+            Walk the line or ring, trailing your Casting Hand at knee height while murmuring the names of those it will ignore.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

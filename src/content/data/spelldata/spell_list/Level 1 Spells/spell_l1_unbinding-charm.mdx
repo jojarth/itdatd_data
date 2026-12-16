@@ -1,0 +1,45 @@
+---
+datatype: spell
+title: Unbinding Charm
+level: 1
+casting: 1 Action · Master · Phase 4
+range: 30 feet
+duration: 1 minute
+shortDescription: A chanted charm helps a creature work free of whatever holds it.
+classes:
+  - Bard
+  - Skald
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Unbinding Charm">
+
+    <FeatureSection title="Spell Effect">
+        Choose one creature within range. For the duration, it gains a +2 Magic Bonus to every Attribute Test and Saving Throw it makes to escape bonds, a grapple, or an effect that holds it, such as being Entangled, Restrained, or Grappled.
+
+        This spell needs only your voice. You don't need a Casting Hand to cast it, so you can cast it while you are bound.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * You can target 2 creatures.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * You can target 3 creatures.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Chant the old loosing charm: the bonds spring from the bound, the fetters fall from the feet.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

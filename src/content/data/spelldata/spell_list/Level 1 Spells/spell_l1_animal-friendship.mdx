@@ -16,7 +16,7 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Animal Friendship">
 
     <FeatureSection title="Spell Effect">
-        You must cast this spell on a Valid Creature. The target attempts a Save vs Spell. If they succeed, nothing happens. If they succeed, the target will become friendly to you, and follow you for the duration of this spell. This spell does grant you additional means to communicate with the target. Taking an action that may be deemed as hostile or dangerous to the creature immediately ends the spell.
+        You must cast this spell on a Valid Creature. The target attempts a Save vs Spell. If they succeed, nothing happens. If they fail, the target becomes friendly to you, and follow you for the duration of this spell. This spell does not grant you any additional means to communicate with the target. Taking an action that may be deemed as hostile or dangerous to the creature immediately ends the spell.
 
         At any point during the duration of this spell, you can start a binding ritual to permanently befriend a target. This ritual takes 6 hours to perform, during which the target will quietly and calmly wait for it to finish. Once this ritual starts, the time of the ritual becomes the new duration of this spell. If the ritual is interrupted, this spell immediately ends.
 
@@ -24,11 +24,13 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
     </FeatureSection>
 
     <FeatureSection title="Binding Ritual">
-        Once you succeed on performing the binding ritual, the animal becomes your constant companion. It sees you as a trusted friend and master, following them wherever they go. The creature will now take reasonable risks for their master, including participating in combat. Upon finishing this ritual, this spell becomes permanent, although he effects of it can end if the target of this spell is left alone for more than three days in during the first three months after casting this spell. If this happens, it reverts to it's normal behaviors.
+        Once you succeed on performing the binding ritual, the animal becomes your constant companion. It sees you as a trusted friend and master, following you wherever you go. The creature now takes reasonable risks for you, including participating in combat. Upon finishing this ritual, this spell becomes permanent, although its effects end if the animal is left alone for more than three days during the first three months after casting this spell. If this happens, it reverts to its normal behavior.
     </FeatureSection>
 
     <FeatureSection title="Maximum Animal Friends">
-        You can only befriend a number of levels worth of animals equal to 3 levels. This can be one 3rd-level creatures, three 1st-level creatures or anything between. If you attempt this spell while already at the maximum number of creatures, or attempting to cast this spell upon a creature that would put you above your maximum, the spell simply does not function.
+        You can only befriend a number of levels worth of animals equal to 3 levels. This can be one 3rd-level creature, three 1st-level creatures, or anything between. If you attempt this spell while already at the maximum number of creatures, or attempting to cast this spell upon a creature that would put you above your maximum, the spell simply does not function.
+
+        You can cast this spell as many times as you wish. Instead of being limited to one casting at a time, you are limited only by the maximum levels of animals you can befriend.
     </FeatureSection>
 
     <FeatureSection title="Creature Interactions">

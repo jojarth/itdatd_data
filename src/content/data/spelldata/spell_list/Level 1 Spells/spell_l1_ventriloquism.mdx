@@ -5,7 +5,10 @@ level: 1
 casting: 1 Action · Master · Phase 4
 range: 60 feet
 duration: 1 minute
-shortDescription: For the duration, make your voice or a simple sound seem to come from a point within 60 feet
+shortDescription: Your voice seems to come from somewhere else.
+classes:
+  - Magic-User
+  - Bard
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
@@ -14,13 +17,29 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Ventriloquism">
 
     <FeatureSection title="Spell Effect">
-        For the duration, make your voice or a simple sound seem to come from a point within 60 feet. It cannot exceed your voice's volume.
+        For the duration, your voice, and any sound you could make with it, seems to come from a point you choose within range. You can move the point once each round, anywhere within range. The sound is never louder than your own voice could make it.
+    </FeatureSection>
+
+    <FeatureSection title="Creature Interactions">
+
+        <FeatureSubsection title="Illusion Spell">
+            * This spell is a 1st-level Illusion spell. As such, a creature with a Logic Score of 19 or higher is immune to it. A creature immune to it knows where the voice truly comes from.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * The duration increases to 10 minutes.
+        </FeatureSubsection>
+
     </FeatureSection>
 
     <FeatureSection title="Components">
 
         <FeatureSubsection title="Casting">
-            Point to the place where the sound should seem to come from and speak the sound or phrase while turning your Casting Hand toward that point.
+            Point your Casting Hand toward the place the sound should come from, and speak with your lips barely moving.
         </FeatureSubsection>
 
     </FeatureSection>

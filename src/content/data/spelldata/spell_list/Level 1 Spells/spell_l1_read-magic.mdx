@@ -3,15 +3,17 @@ datatype: spell
 title: Read Magic
 level: 1
 casting: 1 Action · Master · Phase 4
-range: 60 feet
+range: Self
 duration: 1 hour
 shortDescription: You are able to read and understand magical text.
+kitUses: 1
 classes:
-  - Cleric
-  - Theurge
-  - Druid
   - Magic-User
-  - Paladin
+  - Theurge
+  - Cleric
+  - Druid
+  - Bard
+  - Skald
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
@@ -23,6 +25,13 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
         For the duration of the spell, you are able to read magical runes and text, albeit slowly. You can read about 1 page of text per minute. After reading any magical text with this spell, you can later read the same text without this spell. 
 
         All writing in spellbooks is considered magical, and thus cannot be read by anyone except the author of the book, unless this spell is used to read them.
+
+        While the spell lasts, you can also:
+
+        * Read magical runes, glyphs, wards, and inscriptions.
+        * Learn which spell a scroll holds.
+        * Begin deciphering a spellbook (see Chapter 9: Spellcasting).
+        * Recognize a magical trap written into text before you trigger it, and stop reading.
     </FeatureSection>
 
     <FeatureSection title="Components">

@@ -36,6 +36,7 @@ const levelLabel = level === undefined || level === "" ? undefined : Number(leve
 const otherTitle: string | undefined = isReverse ? info.primaryTitle : info.reverseTitle;
 const classes: string[] = info.classes ?? [];
 const classText = classes.join(", ");
+const kitUses: number | undefined = isReverse ? info.reverseKitUses : info.kitUses;
 
 // Pick a smaller text size for long values so they stay on one line.
 // Thresholds are character counts tuned to each cell's share of the card.
@@ -70,6 +71,7 @@ const stats = meta
   )}
 
   <div class="spell-card__body">
+    {kitUses ? <p class="spell-card__kit"><strong>Component Kit:</strong> {kitUses} {kitUses === 1 ? "use" : "uses"} when prepared</p> : null}
     <slot />
   </div>
 
@@ -84,3 +86,11 @@ const stats = meta
     </div>
   )}
 </section>
+
+<style>
+  .spell-card__kit {
+    margin: 0 0 0.75rem;
+    font-size: 0.85rem;
+    color: var(--sl-color-gray-2);
+  }
+</style>

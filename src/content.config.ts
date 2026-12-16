@@ -17,6 +17,8 @@ const data = defineCollection({
     dispels: z.array(z.string()).optional(),
     reverseCounters: z.array(z.string()).optional(),
     reverseDispels: z.array(z.string()).optional(),
+    kitUses: z.number().optional(),
+    reverseKitUses: z.number().optional(),
     level: z.number(),
     school: z.string().optional(),
     casting: z.string(),

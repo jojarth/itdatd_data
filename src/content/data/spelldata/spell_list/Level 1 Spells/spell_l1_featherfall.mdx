@@ -1,0 +1,44 @@
+---
+datatype: spell
+title: Featherfall
+level: 1
+casting: Reaction
+range: 60 feet
+duration: Up to 1 minute
+shortDescription: Falling creatures drift gently to the ground.
+classes:
+  - Magic-User
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Featherfall">
+
+    <FeatureSection title="Spell Effect">
+        Cast this spell when you, or creatures you can see within range, begin to fall. Up to three falling creatures, including you if you choose, drift downward at an easy 60 feet per round. They land on their feet and take no damage from the fall.
+
+        The spell ends for a creature when it lands, or after 1 minute.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * The spell affects up to five creatures.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Preparation">
+            Rest a single feather on your open palm and let it drift to the floor while studying the spell. The feather remains intact and can be reused.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="Casting">
+            Speak a short word and lift your Casting Hand, palm up, toward the falling creatures.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

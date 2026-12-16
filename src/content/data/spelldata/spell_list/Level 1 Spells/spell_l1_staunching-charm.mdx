@@ -1,0 +1,43 @@
+---
+datatype: spell
+title: Staunching Charm
+level: 1
+casting: 1 Action · Master · Phase 4
+range: Touch
+duration: 7 rounds
+shortDescription: A chanted charm slowly restores an ally's vigor.
+classes:
+  - Bard
+  - Skald
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Staunching Charm">
+
+    <FeatureSection title="Spell Effect">
+        Touch one creature. At the end of each round for the duration, it regains 1 Grit, for a total of 7 Grit.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * The duration increases to 9 rounds, for a total of 9 Grit.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The duration increases to 11 rounds, for a total of 11 Grit.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Lay your Casting Hand on the creature and chant the old charm: bone to bone, blood to blood, limb to limb.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

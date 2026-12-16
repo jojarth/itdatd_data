@@ -1,0 +1,43 @@
+---
+datatype: spell
+title: Mantle of Faith
+level: 1
+casting: 1 Action · Master · Phase 4
+range: 30 feet
+duration: 1 minute
+shortDescription: Wrap an ally in a shimmering ward that turns aside blows.
+classes:
+  - Cleric
+  - Paladin
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Mantle of Faith">
+
+    <FeatureSection title="Spell Effect">
+        One creature within range is wrapped in a faint shimmer and gains a +2 Magic Bonus to AC for the duration.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * You can target 2 creatures.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * You can target 3 creatures.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Extend your Casting Hand toward the creature and draw it slowly downward, as if settling a cloak on its shoulders, while speaking a short prayer of protection.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

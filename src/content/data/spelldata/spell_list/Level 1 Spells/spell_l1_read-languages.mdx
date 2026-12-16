@@ -3,13 +3,13 @@ datatype: spell
 title: Read Languages
 level: 1
 casting: 1 Action · Master · Phase 4
-range: Self feet
+range: Self
 duration: 1 hour
 shortDescription: You can read non-magical text.
 classes:
-  - Theurge
   - Magic-User
-  - Druid
+  - Theurge
+  - Bard
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
@@ -18,7 +18,17 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Read Languages">
 
     <FeatureSection title="Spell Effect">
-        For the duration of this spell, you can read and understand any non-magical text. This includes text written in languages you don't know.  
+        For the duration of this spell, you can read and understand any non-magical writing, including maps, inscriptions, and notes, at your normal reading pace. This includes writing in languages you don't know.
+
+        The spell doesn't break ciphers or codes, doesn't let you read magical writing (that is the work of *Read Magic*), and doesn't let you speak or understand the language aloud.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * The duration increases to 2 hours.
+        </FeatureSubsection>
+
     </FeatureSection>
 
     <FeatureSection title="Components">

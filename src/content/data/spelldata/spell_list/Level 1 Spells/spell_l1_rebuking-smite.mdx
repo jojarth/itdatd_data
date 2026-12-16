@@ -1,0 +1,43 @@
+---
+datatype: spell
+title: Rebuking Smite
+level: 1
+casting: Weapon
+range: Weapon
+duration: Instantaneous
+shortDescription: Your smite hurls a foe back and throws it to the ground.
+classes:
+  - Paladin
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
+
+<SpellEntry title="Rebuking Smite">
+
+    <FeatureSection title="Spell Effect">
+        Cast this spell as part of a melee weapon attack that uses your Righteous Smite. Announce the spell before you make the attack roll; if the attack misses, the spell is still expended.
+
+        If the attack hits, the target is hurled 10 feet directly away from you and falls <ConditionLink id="prone" />. It doesn't get a Saving Throw.
+
+        This spell only affects a creature that is no more than one size larger than you.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * The target is hurled 15 feet, and the spell affects a creature up to two sizes larger than you.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The target is hurled 20 feet.
+        </FeatureSubsection>
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+        <FeatureSubsection title="Casting">
+            As you swing, speak a word of rebuke and drive the blow through the foe.
+        </FeatureSubsection>
+    </FeatureSection>
+
+</SpellEntry>

@@ -1,0 +1,49 @@
+---
+datatype: spell
+title: Last Rites
+level: 1
+casting: 10 Minute Ritual
+range: 30 feet
+duration: Until dispelled
+shortDescription: Lay the dead to rest so they cannot rise.
+kitUses: 1
+classes:
+  - Cleric
+  - Theurge
+  - Druid
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Last Rites">
+
+    <FeatureSection title="Spell Effect">
+        You perform funeral rites over up to 5 corpses within range. A corpse given these rites can't rise as undead.
+
+        A spell cast on a corpse protected by these rites fails, including *Speak with the Dead* and *Animate Dead*. To cast such a spell, a creature must first end the rites with *Dispel Magic* or *Desecrate the Grave*.
+
+        This spell has no effect on a corpse that has already risen as undead.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * You can perform the rites over up to 15 corpses.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * You can perform the rites over up to 25 corpses.
+        </FeatureSubsection>
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+        <FeatureSubsection title="Preparation">
+            Before preparing the spell, bless a small flask of anointing oil. The oil is consumed when the spell is successfully prepared.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="Casting">
+            Touch each corpse with your anointed Casting Hand in turn and speak the words of parting.
+        </FeatureSubsection>
+    </FeatureSection>
+
+</SpellEntry>

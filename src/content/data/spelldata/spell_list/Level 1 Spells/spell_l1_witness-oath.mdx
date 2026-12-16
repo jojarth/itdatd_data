@@ -1,0 +1,31 @@
+---
+datatype: spell
+title: Witness Oath
+level: 1
+casting: 1 Action · Phase 4
+range: 30 feet
+duration: A year and a day
+shortDescription: Stand witness to an oath, and know if it is broken.
+classes:
+  - Druid
+  - Paladin
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Witness Oath">
+
+    <FeatureSection title="Spell Effect">
+        You stand witness to one oath spoken aloud within range while you cast this spell.
+
+        If the creature who swore the oath breaks it before the spell ends, you know at once that it was broken and who broke it. You don't learn where they are or how the oath was broken. The spell ends when the oath is fulfilled.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+        <FeatureSubsection title="Casting">
+            Raise your Casting Hand, open-palmed, toward the one swearing, and repeat the final words of the oath.
+        </FeatureSubsection>
+    </FeatureSection>
+
+</SpellEntry>

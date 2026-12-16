@@ -1,0 +1,48 @@
+---
+datatype: spell
+title: Dread Chant
+level: 1
+casting: 3 Actions · Phase 2
+range: 30 feet
+duration: Spellsong (see below)
+shortDescription: A grim war-chant unnerves foes who face your shield wall.
+classes:
+  - Skald
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Dread Chant">
+
+    <FeatureSection title="Spellsong">
+        This spell is a Spellsong and follows the Spellsong rules (see *Spellsongs* in Chapter 09: Spellcasting).
+
+        <FeatureSubsection title="Song Duration">
+            * **Lingering:** 3 rounds
+            * **Refresh:** 1 Action
+            * **Maximum:** 1 minute
+        </FeatureSubsection>
+    </FeatureSection>
+
+    <FeatureSection title="Song Effect">
+        Each foe within range who can hear you must make a Save vs Spell. On a failure, it suffers a −1 Magic Penalty to attack rolls against you and against allies adjacent to you for as long as the song lasts.
+    </FeatureSection>
+
+    <FeatureSection title="Creature Interactions">
+
+        <FeatureSubsection title="Non-Player Characters">
+            * An affected non-player character also suffers a −1 Magic Penalty to Morale.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Beat a slow rhythm on your shield or armor and chant of the slain who lie before the wall.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

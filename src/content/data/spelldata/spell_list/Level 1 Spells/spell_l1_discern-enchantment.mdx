@@ -1,0 +1,37 @@
+---
+datatype: spell
+title: Discern Enchantment
+level: 1
+casting: 1 Hour Ritual
+range: Touch
+duration: Instantaneous
+shortDescription: Study a magic item for an hour and learn one of its properties.
+kitUses: 1
+classes:
+  - Magic-User
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Discern Enchantment">
+
+    <FeatureSection title="Spell Effect">
+        You study one magic item for an hour. At the end, you learn **one** of its properties: what it is called, one power and how to use it, a command word, or roughly how many charges it has left. The GM chooses which property you learn, most obvious first. Casting the spell again on the same item reveals the next property.
+
+        This spell never reveals a curse. A cursed item may show only its tempting powers.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Preparation">
+            Steep a pearl worth at least 500 silver in wine with an owl's feather. The wine and feather are consumed when the spell is successfully prepared. The pearl is not consumed and can be used again.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="Casting">
+            Drink the wine at the start of the ritual, then lay both hands on the item and recite the formula until the hour is done.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

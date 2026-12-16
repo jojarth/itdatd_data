@@ -3,7 +3,7 @@ datatype: spell
 title: Purify Food and Drink
 level: 1
 casting: 1 Action · Master · Phase 4
-range: 5 feet
+range: Touch
 duration: Instantaneous
 shortDescription: Make food edible and water potable.
 reverseTitle: Putrefy Food and Drink
@@ -17,10 +17,10 @@ import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
 import SpellEntry from '../../../../../components/SpellEntry.astro';
 
-<SpellEntry title="Purify Food">
+<SpellEntry title="Purify Food and Drink">
 
     <FeatureSection title="Spell Effect">
-        This spell must target food or water within range. You can target 1 lb of food, or 1 gallon of drink, or a combination of both. This spell cannot affect magical foods or drink (such as Potions).
+        This spell must target food or drink you touch. You can affect enough food and water to sustain 3 people for a day. This spell cannot affect magical foods or drink (such as Potions).
 
         When you finish this spell, most non-magical issues with the food or drink are purged, and the food is edible, and the drink is potable. This includes spoilage, natural contamination or diseases, or rot. This spell does not prevent future spoilage.
 
@@ -30,11 +30,11 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
     <FeatureSection title="Spell Improvements">
 
         <FeatureSubsection title="When you can cast 3rd-level spells">
-            * You can target 5 lbs of food\5 gallons of drink.
+            * You can affect enough food and water to sustain 6 people for a day.
         </FeatureSubsection>
 
         <FeatureSubsection title="When you can cast 5th-level spells">
-            * You can target 10 lbs of food\10 gallons of drink. 
+            * You can affect enough food and water to sustain 12 people for a day. 
         </FeatureSubsection>
     
     </FeatureSection>
@@ -49,12 +49,14 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 
 </SpellEntry>
 
-<SpellEntry title="Putrefy Food" variant="reverse" metadata={props.reverseMetadata}>
+<SpellEntry title="Putrefy Food and Drink" variant="reverse" metadata={props.reverseMetadata}>
 
     <FeatureSection title="Spell Effect">
-        This spell must target food or water within range. You can target 1 lb of food, or 1 gallon of drink, or a combination of both. This spell cannot affect magical foods or drink (such as Potions).
+        This spell must target food or drink you touch. You can affect enough food and water to sustain 3 people for a day. This spell cannot affect magical foods or drink (such as Potions).
 
-        When you finish this spell, the targeted food and drink become spoiled, rotten, brackish, and otherwise inedible\undrinkable.        
+        When you finish this spell, the targeted food and drink become spoiled, rotten, brackish, and otherwise inedible or undrinkable.
+
+        A creature carrying food or drink you target can make a Save vs Spell. On a success, the food and drink it carries are unaffected.        
     </FeatureSection>
 
     <FeatureSection title="Components">

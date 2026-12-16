@@ -1,0 +1,34 @@
+---
+datatype: spell
+title: Sanctuary
+level: 1
+casting: 1 Action · Master · Phase 4
+range: Touch
+duration: 1 minute
+shortDescription: Foes find it hard to bring themselves to harm the warded creature.
+classes:
+  - Cleric
+  - Theurge
+  - Paladin
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Sanctuary">
+
+    <FeatureSection title="Spell Effect">
+        Touch one creature to ward it for the duration.
+
+        A creature that tries to attack the warded creature, or to target it with a harmful spell, must make a Save vs Spell the first time it tries. On a failure, it can't attack the warded creature or target it with a harmful spell for the duration, and must choose another target or activity; the Actions it meant to spend are not lost. On a success, the ward never hinders that creature.
+
+        The spell ends if the warded creature attacks or casts a harmful spell.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+        <FeatureSubsection title="Casting">
+            Lay your Casting Hand on the creature's head and speak a word of refuge.
+        </FeatureSubsection>
+    </FeatureSection>
+
+</SpellEntry>

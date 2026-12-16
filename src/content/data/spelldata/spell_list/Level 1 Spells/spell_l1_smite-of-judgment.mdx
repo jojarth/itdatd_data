@@ -1,0 +1,40 @@
+---
+datatype: spell
+title: Smite of Judgment
+level: 1
+casting: Weapon
+range: Weapon
+duration: Instantaneous
+shortDescription: Your smite sears a foe with judgment, denying it any recovery.
+classes:
+  - Paladin
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Smite of Judgment">
+
+    <FeatureSection title="Spell Effect">
+        Cast this spell as part of a melee weapon attack that uses your Righteous Smite. Announce the spell before you make the attack roll; if the attack misses, the spell is still expended.
+
+        If the attack hits, the target takes an extra 2d8 Sacred damage, and it can't regain Grit until the end of the next round. It doesn't get a Saving Throw.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * The extra damage increases to 3d8 Sacred.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The extra damage increases to 4d8 Sacred.
+        </FeatureSubsection>
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+        <FeatureSubsection title="Casting">
+            As you swing, name the foe's crime aloud and strike.
+        </FeatureSubsection>
+    </FeatureSection>
+
+</SpellEntry>

@@ -1,0 +1,50 @@
+---
+datatype: spell
+title: Shocking Grasp
+level: 1
+casting: 1 Action · Master · Phase 4
+range: Touch
+duration: Until the end of the next round
+shortDescription: Lightning crackles over your hand and leaps into the creature you touch.
+classes:
+  - Magic-User
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Shocking Grasp">
+
+    <FeatureSection title="Spell Effect">
+        Lightning crackles over your Casting Hand. Make a Brawling attack against one creature within your reach. If the target wears metal armor or holds a metal shield, you gain a +2 bonus to the attack roll as the lightning leaps to the metal.
+
+        On a hit, the target takes 2d8 electrical damage and the spell ends.
+
+        On a miss, the charge stays in your hand until the end of the next round. Until then, you can spend 1 Action, as your Master Action, to make another Brawling attack with it. The spell ends when an attack hits or when the charge fades.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * The damage increases to 3d8.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The damage increases to 4d8.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Preparation">
+            Stroke a piece of amber with a scrap of wool while studying the spell, until it snaps with a spark. The amber and wool remain intact and can be reused.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="Casting">
+            Clench your Casting Hand into a fist, speak a sharp word, and open it against the target.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>
