@@ -1,0 +1,40 @@
+---
+datatype: spell
+title: Fireball
+level: 3
+casting: 1 Action · Master · Phase 4
+range: 120 feet
+duration: Instantaneous
+shortDescription: A bead of fire bursts into a roaring sphere of flame.
+classes:
+  - Magic-User
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Fireball">
+
+    <FeatureSection title="Spell Effect">
+        A bead of fire streaks to a point within range and bursts in a 20-foot radius. Each creature in the area must make an **evadable** Save vs Spell. On a failure, it takes 5d6 + 3 fire damage. On a success, it takes half as much.
+
+        The fire sets alight flammable objects in the area that no one is holding.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The damage increases to 6d6 + 3.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Crush a pinch of sulfur and pine pitch between the fingers of your Casting Hand, then flick it toward the point where the fire should burst.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

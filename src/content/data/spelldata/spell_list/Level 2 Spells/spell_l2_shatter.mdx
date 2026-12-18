@@ -1,0 +1,45 @@
+---
+datatype: spell
+title: Shatter
+level: 2
+casting: 1 Action · Master · Phase 4
+range: 60 feet
+duration: Instantaneous
+shortDescription: A ringing burst of sound shakes creatures and shatters brittle things.
+classes:
+  - Magic-User
+  - Bard
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Shatter">
+
+    <FeatureSection title="Spell Effect">
+        A ringing note bursts in a 10-foot radius around a point within range. Each creature in the area must make a Save vs Spell. On a failure, it takes 2d6 + 2 sonic damage. On a success, it takes none.
+
+        Brittle objects in the area that no one is holding, such as glass, pottery, and ice, break.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * The damage increases to 3d6 + 2.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The damage increases to 4d6 + 2.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Strike a note on a glass, a bell, or your own voice, and point your Casting Hand toward the place where it should break.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

@@ -1,0 +1,33 @@
+---
+datatype: spell
+title: Smite of Revealing
+level: 2
+casting: Weapon
+range: Weapon
+duration: 1 minute
+shortDescription: Your smite marks a foe so it cannot hide.
+classes:
+  - Paladin
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
+
+<SpellEntry title="Smite of Revealing">
+
+    <FeatureSection title="Spell Effect">
+        Cast this spell as part of a melee weapon attack that uses your Righteous Smite. Announce the spell before you make the attack roll; if the attack misses, the spell is still expended.
+
+        If the attack hits, the target gives off uncertain light within 5 feet of it for the duration. It can't become <ConditionLink id="invisible" /> or hide, and if it is Invisible, that ends. It doesn't get a Saving Throw.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            As you swing, call out the foe's hiding and strike.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

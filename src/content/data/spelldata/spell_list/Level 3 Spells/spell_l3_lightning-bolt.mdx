@@ -1,0 +1,40 @@
+---
+datatype: spell
+title: Lightning Bolt
+level: 3
+casting: 1 Action · Master · Phase 4
+range: 60-foot line
+duration: Instantaneous
+shortDescription: A stroke of lightning leaps from your hand in a line.
+classes:
+  - Magic-User
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Lightning Bolt">
+
+    <FeatureSection title="Spell Effect">
+        A stroke of lightning leaps from your hand in a line 60 feet long and 5 feet wide. Each creature in the line must make an **evadable** Save vs Spell. On a failure, it takes 5d6 + 3 electrical damage. On a success, it takes half as much.
+
+        A creature wearing metal armor suffers a −2 penalty to this Saving Throw.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The damage increases to 6d6 + 3.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Thrust your Casting Hand toward the target, fingers rigid, and shout a word like a thunderclap.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

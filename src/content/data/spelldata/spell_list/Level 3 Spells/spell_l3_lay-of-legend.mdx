@@ -1,0 +1,30 @@
+---
+datatype: spell
+title: Lay of Legend
+level: 3
+casting: 1 Hour Ritual
+range: Self
+duration: Instantaneous
+shortDescription: Recall the legends told of a person, place, or object.
+classes:
+  - Bard
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Lay of Legend">
+
+    <FeatureSection title="Spell Effect">
+        Recite for an hour about a person, place, or object you name. At the end, you learn the legends told of it. The GM decides how much is known and how much of it is true. You learn more if you hold the object or stand in the place.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Recite every scrap of verse and story you know that touches the subject, and listen for the ones you didn't know you knew.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

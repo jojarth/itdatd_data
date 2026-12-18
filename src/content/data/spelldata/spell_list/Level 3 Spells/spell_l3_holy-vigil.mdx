@@ -1,0 +1,32 @@
+---
+datatype: spell
+level: 3
+title: Holy Vigil
+casting: 1 Action · Master · Phase 4
+range: Self
+duration: Until dawn
+shortDescription: Keep watch through the night without sleep, and still rest.
+classes:
+  - Paladin
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Holy Vigil">
+
+    <FeatureSection title="Spell Effect">
+        Cast this spell as night falls and keep watch through the night without sleeping. When the vigil ends at dawn, you gain the benefits of a Night's Rest. You can't be Surprised during the vigil.
+
+        You can keep a Holy Vigil for up to 3 nights in a row. On a fourth night in a row, this spell has no effect.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Kneel with your weapon before you, point down, and begin your vigil with a prayer.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

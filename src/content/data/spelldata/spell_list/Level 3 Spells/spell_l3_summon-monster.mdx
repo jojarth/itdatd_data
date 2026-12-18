@@ -1,0 +1,48 @@
+---
+datatype: spell
+title: Summon Monster
+level: 3
+casting: 1 Action · Master · Phase 4
+range: 30 feet
+duration: 1 minute
+shortDescription: Rebuild creatures from their patterns to serve you for a short time.
+classes:
+  - Magic-User
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Summon Monster">
+
+    <FeatureSection title="Spell Effect">
+        You rebuild creatures from their patterns. Choose Valid Creatures, up to 6 levels' worth in total, none of them higher in level than you. They appear within range and obey your spoken commands until the spell ends, when they come apart into mist.
+
+        The copies are never quite right: a glassy eye, a shadow that falls the wrong way, a voice with an echo in it. Anyone who knows the real creature can tell.
+    </FeatureSection>
+
+    <FeatureSection title="Creature Interactions">
+
+        <FeatureSubsection title="Valid Creatures">
+            * An **Animus** creature with the **Beast** or **Monstrosity** keyword, whose token you hold, is a Valid Creature.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * You can summon up to 9 levels' worth of creatures.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Hold a token of each creature in your hand, such as a fang, a scale, a lock of hair, or a feather, and speak the pattern of its making. The tokens are not consumed.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

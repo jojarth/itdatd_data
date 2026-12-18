@@ -5,16 +5,22 @@ level: 2
 casting: 1 Action · Master · Phase 4
 range: 60 feet
 duration: 10 minutes
-shortDescription: Create a 15-foot-radius zone of silence within 60 feet for the duration
+shortDescription: A zone of total silence swallows all sound.
+classes:
+  - Cleric
+  - Theurge
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
 import SpellEntry from '../../../../../components/SpellEntry.astro';
 
 <SpellEntry title="Silence">
 
     <FeatureSection title="Spell Effect">
-        Create a 15-foot-radius zone of silence within 60 feet for the duration. No sound enters or leaves; verbal spell components cannot be spoken there.
+        Choose a point, an object, or a creature within range. A 15-foot-radius zone of silence surrounds it for the duration. If you choose an object or creature, the zone moves with it. An unwilling creature, or one holding the object you chose, can make a Save vs Spell; on a success, you must choose a point instead.
+
+        No sound enters, leaves, or is made inside the zone. Creatures inside it are <ConditionLink id="deafened" />. A spell whose casting requires speaking can't be cast inside it. A Spellsong can't be started or refreshed inside it, and a Spellsong you are performing there ends as the Spellsong rules describe.
     </FeatureSection>
 
     <FeatureSection title="Components">

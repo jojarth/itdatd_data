@@ -1,0 +1,33 @@
+---
+datatype: spell
+title: Snare
+level: 3
+casting: 1 Minute Ritual
+range: Touch
+duration: Until triggered, or 1 day
+shortDescription: A loop of rope or vine becomes a hidden snare.
+classes:
+  - Druid
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Snare">
+
+    <FeatureSection title="Spell Effect">
+        Enchant a loop of rope or vine laid on the ground into a hidden snare. Noticing it takes a Hard (−2) Search. The first creature other than you, Large or smaller, to step into it must make a Save vs Spell. On a failure, it is <ConditionLink id="restrained" />, hanging upside down. It can spend 3 Actions to make a Brawn or Agility test, ending the condition on a success, or someone can cut it free.
+
+        You can have up to three castings of this spell active at once. If you cast a fourth, your oldest ends.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Lay the loop on the ground, draw it closed with your Casting Hand, and whisper a word of catching.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

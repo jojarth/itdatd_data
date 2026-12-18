@@ -1,0 +1,33 @@
+---
+datatype: spell
+level: 3
+title: Veil from Scrying
+casting: 1 Action · Master · Phase 4
+range: Touch
+duration: 1 day
+shortDescription: Hide a creature or object from divination.
+classes:
+  - Magic-User
+  - Theurge
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Veil from Scrying">
+
+    <FeatureSection title="Spell Effect">
+        Touch one creature or object. For the duration, divination spells can't find or perceive it, or anything it carries.
+
+        Divination passes over it as if it weren't there. Someone watching a room by *Clairvoyance* sees the room without it, though a door it opens still swings. Someone listening by *Clairaudience* doesn't hear its voice or its steps. *Locate Object* never points to it, and *ESP* finds no mind where it stands.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Draw a hood over the creature's head or a cloth over the object, and speak a word of hiding.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

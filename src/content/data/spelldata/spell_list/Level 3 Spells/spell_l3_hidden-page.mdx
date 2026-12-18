@@ -1,0 +1,42 @@
+---
+datatype: spell
+level: 3
+title: Hidden Page
+casting: 1 Minute Ritual
+range: Touch
+duration: Until a command word is spoken, or dispelled
+shortDescription: The writing in a book or scroll appears to be something else.
+classes:
+  - Magic-User
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Hidden Page">
+
+    <FeatureSection title="Spell Effect">
+        Touch one book or scroll and choose what its writing appears to be, such as a ledger, a book of prayers, or blank pages. Until you, or anyone you have told, speak the command word you set, everyone who looks sees only that.
+
+        *Read Magic* reveals that the writing is magical, but not what it hides.
+
+        You can have up to five castings of this spell active at once. If you cast it again while five are active, your oldest ends.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * You can have up to ten castings of this spell active at once.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Pass your Casting Hand over the closed book while speaking the command word into its spine.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

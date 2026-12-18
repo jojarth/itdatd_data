@@ -5,16 +5,33 @@ level: 2
 casting: 1 Action · Master · Phase 4
 range: 60 feet
 duration: 1 minute
-shortDescription: Creatures of your choice in a 20-foot-radius area within 60 feet that fail a Save vs Spell are Fascinated for the d
+shortDescription: A shimmering pattern holds the eyes of creatures that look upon it.
+classes:
+  - Magic-User
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
 import SpellEntry from '../../../../../components/SpellEntry.astro';
 
 <SpellEntry title="Hypnotic Pattern">
 
     <FeatureSection title="Spell Effect">
-        Creatures of your choice in a 20-foot-radius area within 60 feet that fail a Save vs Spell are Fascinated for the duration. Harm or a strong disturbance ends the effect.
+        Draw a shimmering pattern in the air at a point within range. Choose up to 1d8 creatures within 20 feet of that point whose level is no higher than yours. Each must make a Save vs Spell. On a failure, it becomes <ConditionLink id="fascinated" />, and must see the pattern to remain so.
+
+        Beginning in Phase 1 of the next round, you must spend 3 Actions, as your Master Action for the round, to maintain the pattern. If you don't, the spell ends. You can maintain it for up to 1 minute.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * You can choose up to 1d10 creatures.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * You can choose up to 1d12 creatures.
+        </FeatureSubsection>
+
     </FeatureSection>
 
     <FeatureSection title="Components">

@@ -1,0 +1,43 @@
+---
+datatype: spell
+title: Prayer
+level: 3
+casting: 1 Action · Master · Phase 4
+range: 30 feet
+duration: Up to 1 minute
+shortDescription: While you lead the prayer, you and your allies roll twice for Saving Throws.
+classes:
+  - Cleric
+  - Theurge
+  - Paladin
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Prayer">
+
+    <FeatureSection title="Spell Effect">
+        You lead your allies in prayer. For the duration, you and each ally within range who can hear you roll twice for each Saving Throw and use the better result.
+
+        Beginning in the next round, you must spend 1 Action each round to keep praying. If you don't, or if you can't be heard, the spell ends.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The range increases to 60 feet.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Raise your holy symbol and lead the prayer aloud, so that those around you can follow your words.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

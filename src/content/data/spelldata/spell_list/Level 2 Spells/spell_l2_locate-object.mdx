@@ -3,9 +3,12 @@ datatype: spell
 title: Locate Object
 level: 2
 casting: 1 Action · Master · Phase 4
-range: 60 feet
+range: Self
 duration: 10 minutes
-shortDescription: Name or describe an object familiar to you
+shortDescription: Sense the direction of an object you know.
+classes:
+  - Magic-User
+  - Theurge
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
@@ -14,7 +17,9 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Locate Object">
 
     <FeatureSection title="Spell Effect">
-        Name or describe an object familiar to you. For the duration sense the direction of the nearest matching object within 1 mile; no exact distance is revealed.
+        Name or describe an object familiar to you. For the duration, you sense the direction of the nearest matching object within 1 mile of you, but not its distance.
+
+        This spell can't find living creatures. A thin sheet of lead blocks it.
     </FeatureSection>
 
     <FeatureSection title="Components">

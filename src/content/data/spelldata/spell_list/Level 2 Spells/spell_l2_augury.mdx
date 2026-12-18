@@ -1,14 +1,14 @@
 ---
 datatype: spell
 title: Augury
-level: 5
-casting: 10 minutes
+level: 2
+casting: 10 Minute Ritual
 range: Self
 duration: Special
+shortDescription: You seek answers for actions that you will take.
 classes:
   - Cleric
-  - Druid
-shortDescription: You seek answers for actions that you will take.
+  - Theurge
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
@@ -17,16 +17,16 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Augury">
 
     <FeatureSection title="Spell Effect">
-        While casting this spell, you must posit an action that you are considering taking in the immediate future, within 1 hour of finishing this spell. You learn if it will be beneficial or detrimental to you, and your party.
+        While casting this spell, you must name an action that you are considering taking in the immediate future, within 1 hour of finishing this spell. You learn if it will be beneficial or detrimental to you, and your party.
 
         This spell has a chance to succeed. The base chance is 50% + 2% per level you are. Your GM may assign additional adjustments based on the difficulty of the question, or the ambiguity of the outcome. Your GM should make this roll for you once your percentage is determined.
 
         <FeatureSubsection title="Success">
-            Your material components will fortell "weal" if the action you are considering will bring you fortune. Your matieral components will fortell "woe" if the action you are considering will bring you misfortune. It is possible for an outcome to measure as both.
+            The signs foretell "weal" if the action you are considering will bring you fortune, and "woe" if it will bring you misfortune. It is possible for an outcome to measure as both.
         </FeatureSubsection>
 
         <FeatureSubsection title="Failure">
-            Your material components will fortell the opposite of what will happen. If the action would normally register as both, the GM will select one and tell you.
+            The signs foretell the opposite of the truth, and you don't know that the spell failed. If the true answer would be both, the GM chooses one and tells you the opposite.
         </FeatureSubsection>
 
     </FeatureSection>
@@ -34,7 +34,7 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
     <FeatureSection title="Components">
 
         <FeatureSubsection title="Casting">
-            This spell is a ritual, and its materials are provided while you cast it. You require wine or ale; a measure of mugwort, vervain, sage, or yarrow; a flame; and a specially prepared cup or bowl worth at least 5 gold.
+            This spell is a ritual, and its materials are provided while you cast it. You require wine or ale; a measure of mugwort, vervain, sage, or yarrow; a flame; and a specially prepared cup or bowl worth at least 500 silver.
 
             Set the vessel before you. With the hand that is not your Casting Hand, crumble the herbs into the vessel, pour in the wine or ale, and stir the infusion clockwise while holding it over the flame. At the same time, hold your Casting Hand palm-down above the vessel and slowly trace a circle over it while stating the action you wish to judge.
 

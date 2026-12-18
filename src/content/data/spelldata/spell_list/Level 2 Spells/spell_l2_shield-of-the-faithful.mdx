@@ -1,0 +1,38 @@
+---
+datatype: spell
+title: Shield of the Faithful
+level: 2
+casting: 1 Action · Master · Phase 2
+range: Self
+duration: Until the end of the next round
+shortDescription: Take the blows meant for an ally beside you.
+classes:
+  - Paladin
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Shield of the Faithful">
+
+    <FeatureSection title="Spell Effect">
+        Choose one ally adjacent to you. Until the end of the next round, while that ally remains adjacent to you, each attack made against it is made against you instead, using your AC.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * You can choose 2 allies.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Step to your ally's side, raise your Casting Hand toward the foe, and swear to stand between them.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

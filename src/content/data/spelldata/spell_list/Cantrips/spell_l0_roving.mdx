@@ -1,0 +1,30 @@
+---
+datatype: spell
+title: Roving
+level: 0
+casting: Weapon
+range: Weapon
+duration: Instantaneous
+shortDescription: Your missile carries true over a long distance.
+classes:
+  - Magic-User
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Roving">
+
+    <FeatureSection title="Spell Effect">
+        Cast this cantrip as part of a ranged weapon attack. The attack ignores the penalty for long range.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            As you loose the missile, whisper the distance to the target.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

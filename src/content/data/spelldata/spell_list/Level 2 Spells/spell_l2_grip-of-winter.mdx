@@ -1,0 +1,43 @@
+---
+datatype: spell
+title: Grip of Winter
+level: 2
+casting: 1 Action · Master · Phase 4
+range: 60 feet
+duration: Instantaneous
+shortDescription: Bitter cold seizes a creature and numbs it.
+classes:
+  - Magic-User
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
+
+<SpellEntry title="Grip of Winter">
+
+    <FeatureSection title="Spell Effect">
+        Choose one creature you can see within range. It must make a Save vs Spell. On a failure, it takes 3d6 + 2 cold damage and is <ConditionLink id="dazed" /> until the end of the next round. On a success, it is unaffected.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * The damage increases to 4d6 + 2.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The damage increases to 5d6 + 2.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Close your Casting Hand slowly toward the creature, as if crushing frost in your fist, and breathe out a word of winter.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

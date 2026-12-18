@@ -1,0 +1,30 @@
+---
+datatype: spell
+title: Arrow Ward
+level: 3
+casting: 1 Action · Master · Phase 4
+range: Touch
+duration: 1 hour
+shortDescription: Ordinary missiles cannot harm a creature you touch.
+classes:
+  - Magic-User
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Arrow Ward">
+
+    <FeatureSection title="Spell Effect">
+        Touch one creature. For the duration, ordinary missiles, such as arrows, bolts, sling stones, and thrown weapons, can't harm it. Magic weapons and spells harm it normally.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Trace a circle around the creature with your Casting Hand and snap your fingers once at each quarter.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

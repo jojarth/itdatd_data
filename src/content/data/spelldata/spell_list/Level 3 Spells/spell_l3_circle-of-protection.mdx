@@ -1,0 +1,67 @@
+---
+datatype: spell
+level: 3
+title: Circle of Protection
+casting: 1 Action · Master · Phase 2
+range: Self (10-foot radius)
+duration: 10 minutes
+shortDescription: Protection from evil surrounds you and those beside you.
+reverseTitle: Circle Against Good
+reverseShortDescription: Protection from good surrounds you and those beside you.
+classes:
+  - Cleric
+  - Theurge
+  - Paladin
+  - Magic-User
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Circle of Protection">
+
+    <FeatureSection title="Spell Effect">
+        For the duration, you and each ally within 10 feet of you are protected as if by *Protection from Evil*. The circle moves with you. An ally who leaves it loses the protection until it returns.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The duration increases to 1 hour.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Turn in place, tracing a circle around you with your Casting Hand while reciting a warding prayer or formula.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>
+
+<SpellEntry title="Circle Against Good" variant="reverse" metadata={props.reverseMetadata}>
+
+    <FeatureSection title="Spell Effect">
+        For the duration, you and each ally within 10 feet of you are protected as if by *Protection from Good*. The circle moves with you. An ally who leaves it loses the protection until it returns.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The duration increases to 1 hour.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Turn in place, tracing a circle around you with your Casting Hand while reciting a warding oath or formula.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

@@ -5,7 +5,10 @@ level: 2
 casting: 1 Action · Master · Phase 4
 range: 60 feet
 duration: 1 minute
-shortDescription: For the duration sense surface thoughts of one creature within 60 feet
+shortDescription: Sense the surface thoughts of a creature near you.
+classes:
+  - Magic-User
+  - Bard
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
@@ -14,7 +17,19 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="ESP">
 
     <FeatureSection title="Spell Effect">
-        For the duration sense surface thoughts of one creature within 60 feet. A creature behind a foot of stone or thin lead is shielded; target may Save vs Spell to block the reading.
+        Choose one creature within range. It must make a Save vs Spell. On a failure, you sense its surface thoughts for the duration: what it is thinking right now, not its memories. If you don't share a language, you sense only images and feelings. On a success, you can't read its thoughts with this casting.
+
+        You can spend 1 Action to turn your attention to a different creature within range, which must then make its own Save vs Spell.
+
+        A foot of stone or a thin sheet of lead blocks this spell.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * The duration increases to 10 minutes.
+        </FeatureSubsection>
+
     </FeatureSection>
 
     <FeatureSection title="Components">

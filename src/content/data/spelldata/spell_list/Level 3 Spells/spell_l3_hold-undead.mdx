@@ -1,0 +1,48 @@
+---
+datatype: spell
+level: 3
+title: Hold Undead
+casting: 1 Action · Master · Phase 4
+range: 60 feet
+duration: 1 minute
+shortDescription: Undead that fail their save are held motionless.
+classes:
+  - Cleric
+  - Paladin
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
+
+<SpellEntry title="Hold Undead">
+
+    <FeatureSection title="Spell Effect">
+        Choose up to 2 Valid Creatures within range. Each must make a Save vs Spell. On a failure, it is <ConditionLink id="paralyzed" /> for the duration.
+    </FeatureSection>
+
+    <FeatureSection title="Creature Interactions">
+
+        <FeatureSubsection title="Valid Creatures">
+            * A creature with the **Necros** keyword is a Valid Creature.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * You can choose up to 3 Valid Creatures.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Raise your holy symbol toward the undead and command them, in the name of your faith, to be still.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

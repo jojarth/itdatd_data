@@ -5,7 +5,12 @@ level: 2
 casting: 1 Action · Master · Phase 4
 range: Touch
 duration: 1 hour
-shortDescription: Touch a poisoned creature to suppress the poison's effects for the duration
+shortDescription: Hold a poison at bay for a time.
+classes:
+  - Cleric
+  - Theurge
+  - Paladin
+  - Druid
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
@@ -14,7 +19,19 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Slow Poison">
 
     <FeatureSection title="Spell Effect">
-        Touch a poisoned creature to suppress the poison's effects for the duration. The poison remains and resumes when the spell ends.
+        Touch a poisoned creature. For the duration, the poison doesn't advance, and its current stage has no effect. When the spell ends, the poison resumes at the stage it was in, and its interval starts over.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * The duration increases to 2 hours.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The duration increases to 4 hours.
+        </FeatureSubsection>
+
     </FeatureSection>
 
     <FeatureSection title="Components">

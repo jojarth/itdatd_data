@@ -1,0 +1,44 @@
+---
+datatype: spell
+title: Animate Dead
+level: 3
+casting: 1 Minute Ritual
+range: Touch
+duration: Until destroyed
+shortDescription: Raise a corpse or skeleton as an undead servant.
+classes:
+  - Magic-User
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Animate Dead">
+
+    <FeatureSection title="Spell Effect">
+        Touch a corpse or a skeleton. It rises as an undead servant: a corpse as a zombie, a skeleton as a skeleton (see the Folio of Fiends). The servant has the **Necros** keyword. It obeys your spoken commands, and it remains until it is destroyed.
+
+        A corpse protected by *Last Rites* can't be animated.
+    </FeatureSection>
+
+    <FeatureSection title="Maximum Servants">
+        You can cast this spell as many times as you wish. Instead of being limited to one casting at a time, you can control up to 6 levels' worth of undead servants from this spell. If animating another servant would put you over that limit, your oldest servant crumbles to dust as the new one rises.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * You can control up to 9 levels' worth of undead servants.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Draw the sign of binding on the corpse's brow with grave dirt, then speak its name, if you know it, or the name of death, if you don't.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

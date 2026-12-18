@@ -1,0 +1,31 @@
+---
+datatype: spell
+title: Water Breathing
+level: 3
+casting: 1 Action · Master · Phase 4
+range: Touch
+duration: 8 hours
+shortDescription: Creatures you touch can breathe water.
+classes:
+  - Magic-User
+  - Druid
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Water Breathing">
+
+    <FeatureSection title="Spell Effect">
+        Touch up to 6 creatures. For the duration, each can breathe water as well as air.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Touch each creature's throat with your Casting Hand while blowing a slow stream of bubbles from a cupped palm of water.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

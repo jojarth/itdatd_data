@@ -1,0 +1,33 @@
+---
+datatype: spell
+title: Tree-Hidden
+level: 3
+casting: 1 Action · Master · Phase 4
+range: Touch
+duration: Up to 8 hours
+shortDescription: Step into a living tree and hide within it.
+classes:
+  - Druid
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Tree-Hidden">
+
+    <FeatureSection title="Spell Effect">
+        Step into a living tree large enough to hold you. While you are inside, you can see and hear what happens around the tree, but you can't act or cast spells. You can spend 1 Action to step out, which ends the spell.
+
+        If the tree is felled or burned while you are inside, you are forced out and take damage as the GM decides.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Press your back against the trunk, speak the tree's name, and let the bark close around you.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

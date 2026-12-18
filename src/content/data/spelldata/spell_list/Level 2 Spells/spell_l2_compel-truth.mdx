@@ -1,0 +1,34 @@
+---
+datatype: spell
+title: Compel Truth
+level: 2
+casting: 1 Action · Master · Phase 4
+range: Self (10-foot radius)
+duration: 10 minutes
+shortDescription: Those around you cannot knowingly lie.
+classes:
+  - Cleric
+  - Paladin
+  - Druid
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Compel Truth">
+
+    <FeatureSection title="Spell Effect">
+        For the duration, a zone of truth surrounds you in a 10-foot radius. Each creature in the zone when you cast the spell, or that enters it for the first time, must make a Save vs Spell. On a failure, it can't knowingly lie while it is inside the zone. It can still stay silent or answer evasively.
+
+        You know which creatures failed their Saving Throw.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Raise your open Casting Hand, palm outward, and call upon your faith or the old law to witness every word spoken here.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

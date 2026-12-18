@@ -7,10 +7,13 @@ range: Weapon
 duration: Instantaneous
 shortDescription: You infuse your weapon with power, and attack.
 classes:
-    - Magic-User
-    - Cleric
-    - Paladin
-    - Druid
+  - Magic-User
+  - Cleric
+  - Theurge
+  - Paladin
+  - Druid
+  - Bard
+  - Skald
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
@@ -19,7 +22,15 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Magic Strike">
 
     <FeatureSection title="Spell Effect">
-        Cast this cantrip as part of a weapon attack. If the attack hits, increase the damage dice of your attack by 1 dice step, and treat the weapon as if it were magical for this attack.
+        Cast this cantrip as part of a weapon attack. If the attack hits, increase the damage dice of your attack by 1 dice step.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * The weapon also counts as magical for this attack.
+        </FeatureSubsection>
+
     </FeatureSection>
 
     <FeatureSection title="Components">

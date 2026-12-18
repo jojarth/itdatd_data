@@ -1,0 +1,49 @@
+---
+datatype: spell
+title: Call of the Wild
+level: 3
+casting: 1 Action · Master · Phase 4
+range: 1 mile
+duration: 10 minutes
+shortDescription: Call the beasts that live nearby to aid you.
+classes:
+  - Druid
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Call of the Wild">
+
+    <FeatureSection title="Spell Effect">
+        Name a kind of beast. The nearest Valid Creatures of that kind within range, up to 6 levels' worth in total, hear your call and come to you, arriving over the next 1d4 rounds. Until the spell ends, they aid you and follow your spoken commands. Then they return to the wild.
+
+        If no such creatures live within range, none come.
+    </FeatureSection>
+
+    <FeatureSection title="Creature Interactions">
+
+        <FeatureSubsection title="Valid Creatures">
+            * A creature with the **Animus** and **Beast** keywords, and no other Form keyword, is a Valid Creature.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * Up to 9 levels' worth of creatures answer.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Raise your head and call in the voice of the beast you seek.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

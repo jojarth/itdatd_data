@@ -1,0 +1,38 @@
+---
+datatype: spell
+title: Enfeeble
+level: 2
+casting: 1 Action · Master · Phase 4
+range: 30 feet
+duration: 1 minute
+shortDescription: Sap a creature's strength.
+classes:
+  - Magic-User
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Enfeeble">
+
+    <FeatureSection title="Spell Effect">
+        Choose one creature within range. It must make a Save vs Spell. On a failure, for the duration, its weapon damage dice drop 1 step, and it suffers a −2 Magic Penalty to Brawn tests.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The creature's weapon damage dice drop 2 steps instead.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Point your Casting Hand at the creature and slowly close it, as if wringing the strength from its limbs.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

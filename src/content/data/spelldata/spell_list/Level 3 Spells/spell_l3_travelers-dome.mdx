@@ -1,0 +1,32 @@
+---
+datatype: spell
+level: 3
+title: Traveler's Dome
+casting: 10 Minute Ritual
+range: Self
+duration: 10 hours
+shortDescription: A dome of force keeps weather out of your camp.
+classes:
+  - Magic-User
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Traveler's Dome">
+
+    <FeatureSection title="Spell Effect">
+        A faint dome of force, 15 feet across, rises around you. For the duration, it keeps out rain, snow, wind, and cold, sheltering up to 10 creatures inside it. A camp under the dome suffers no penalties from weather.
+
+        The dome doesn't stop creatures or objects from passing through it.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Walk a circle around the camp, trailing your Casting Hand through the air, and speak a word of shelter at each quarter.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

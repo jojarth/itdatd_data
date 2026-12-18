@@ -5,7 +5,9 @@ level: 2
 casting: 1 Action · Master · Phase 4
 range: Self
 duration: 10 minutes
-shortDescription: Create three illusory duplicates that move with you
+shortDescription: Illusory copies of you draw attacks away.
+classes:
+  - Magic-User
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
@@ -14,7 +16,19 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Mirror Image">
 
     <FeatureSection title="Spell Effect">
-        Create three illusory duplicates that move with you. When an attack would hit you, determine randomly whether it hits you or an image; a hit destroys an image. Ends when none remain.
+        Three illusory duplicates of you appear and move with you for the duration.
+
+        When an attack that relies on sight would hit you, roll a die with one face for each remaining image plus one for you: a d4 with three images, a d3 with two, or a d2 with one. On a 1, the attack hits you. Otherwise, it strikes an image, which vanishes. The spell ends when no images remain.
+
+        Area effects and attacks that don't rely on sight ignore the images.
+    </FeatureSection>
+
+    <FeatureSection title="Creature Interactions">
+
+        <FeatureSubsection title="Illusion Spell">
+            * This spell is a 2nd-level Illusion spell. As such, a creature with a Logic Score of 23 or higher is immune to it. A creature immune to it always attacks the real you.
+        </FeatureSubsection>
+
     </FeatureSection>
 
     <FeatureSection title="Components">

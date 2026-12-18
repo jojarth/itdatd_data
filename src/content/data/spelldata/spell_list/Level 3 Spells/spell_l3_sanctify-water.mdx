@@ -1,0 +1,39 @@
+---
+datatype: spell
+level: 3
+title: Sanctify Water
+casting: 10 Minute Ritual
+range: Touch
+duration: Instantaneous
+shortDescription: Bless water into holy water.
+classes:
+  - Cleric
+  - Theurge
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Sanctify Water">
+
+    <FeatureSection title="Spell Effect">
+        Bless up to 3 vials of clean water. Each becomes a vial of holy water.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * You can bless up to 6 vials.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Hold your Casting Hand over the vials and pray over them for the length of the ritual.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

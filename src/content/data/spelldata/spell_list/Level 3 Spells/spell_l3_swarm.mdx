@@ -1,0 +1,33 @@
+---
+datatype: spell
+title: Swarm
+level: 3
+casting: 1 Action · Master · Phase 4
+range: 60 feet
+duration: 1 minute
+shortDescription: A biting swarm of insects fills an area.
+classes:
+  - Druid
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Swarm">
+
+    <FeatureSection title="Spell Effect">
+        A biting swarm fills a 20-foot radius around a point within range. A creature in the swarm when it forms, or that enters it for the first time, must make a Save vs Spell. On a failure, while it is inside the swarm, it is <ConditionLink id="dazzled" /> and takes 2d4 piercing damage at the end of each round.
+
+        You can spend 1 Action to move the swarm up to 20 feet.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Hum low and long, and sweep your Casting Hand toward the place where the swarm should gather.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

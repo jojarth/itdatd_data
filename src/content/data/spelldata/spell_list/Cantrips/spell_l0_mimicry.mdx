@@ -1,0 +1,33 @@
+---
+datatype: spell
+title: Mimicry
+level: 0
+casting: 1 Action · Phase 4
+range: Self
+duration: 1 round
+shortDescription: Imitate a sound or voice you have heard.
+classes:
+  - Bard
+  - Skald
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Mimicry">
+
+    <FeatureSection title="Spell Effect">
+        For the duration, you can imitate any sound or voice you have heard, such as a birdcall, a horn, or a person's voice. The sound is real, not an illusion.
+
+        A creature that knows the voice or sound well can tell something is off with a successful Savvy test.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Touch your throat and hum the first note of the sound you mean to make.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

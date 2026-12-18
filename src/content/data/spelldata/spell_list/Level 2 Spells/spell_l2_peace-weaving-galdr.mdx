@@ -1,0 +1,43 @@
+---
+datatype: spell
+level: 2
+title: Peace-Weaving Galdr
+casting: 3 Actions · Phase 2
+range: 30 feet
+duration: Spellsong (see below)
+shortDescription: Your galdr calms quarrels and stays the first blow.
+classes:
+  - Skald
+  - Bard
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Peace-Weaving Galdr">
+
+    <FeatureSection title="Spellsong">
+
+        This spell is a Spellsong and follows the Spellsong rules (see *Spellsongs* in Chapter 09: Spellcasting).
+
+        <FeatureSubsection title="Song Duration">
+            * **Lingering:** 1 Turn
+            * **Refresh:** 1 Action
+            * **Maximum:** 1 hour
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Song Effect">
+        Each creature within range that can hear you must make a Save vs Spell. On a failure, it won't start a fight while the song lasts, unless it is attacked or threatened. It stays alert and can act as it wishes; it just won't strike first.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Sing the old galdr of peace between kin, slow and even.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

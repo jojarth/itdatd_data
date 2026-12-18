@@ -1,0 +1,45 @@
+---
+datatype: spell
+level: 3
+title: Speak with the Dead
+casting: 10 Minute Ritual
+range: Touch
+duration: 10 minutes
+shortDescription: Ask a corpse a few questions about what it knew in life.
+classes:
+  - Cleric
+  - Theurge
+  - Paladin
+  - Druid
+  - Bard
+  - Skald
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Speak with the Dead">
+
+    <FeatureSection title="Spell Effect">
+        Touch a corpse that still has a mouth. For the duration, you can ask it up to 3 questions. It answers from what it knew in life, in its own manner and its own language. It isn't compelled to tell the truth, and a corpse that was your enemy may lie.
+
+        A corpse can answer this spell only once, ever. A corpse protected by *Last Rites* can't be questioned.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * You can ask up to 5 questions.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Lay your Casting Hand on the corpse's brow and call its name, or ask it its name, three times.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

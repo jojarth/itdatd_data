@@ -1,0 +1,30 @@
+---
+datatype: spell
+title: Battle Cry
+level: 0
+casting: Weapon
+range: Weapon
+duration: Instantaneous
+shortDescription: Your war cry spurs an ally's next blow.
+classes:
+  - Skald
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Battle Cry">
+
+    <FeatureSection title="Spell Effect">
+        Cast this cantrip as part of a melee attack. One ally who can hear you gains a +1 Magic Bonus to its next attack roll this round.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Roar a war cry as you strike.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

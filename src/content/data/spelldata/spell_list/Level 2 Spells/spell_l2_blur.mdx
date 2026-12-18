@@ -5,7 +5,9 @@ level: 2
 casting: 1 Action · Master · Phase 4
 range: Self
 duration: 1 minute
-shortDescription: Your outline blurs for the duration
+shortDescription: Your outline wavers, making you hard to strike.
+classes:
+  - Magic-User
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
@@ -14,7 +16,15 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Blur">
 
     <FeatureSection title="Spell Effect">
-        Your outline blurs for the duration. Attackers relying on sight have disadvantage against you; this does not make you invisible.
+        Your outline blurs for the duration. A creature that relies on sight to attack you suffers a −2 Magic Penalty to its attack rolls against you. This spell doesn't make you invisible.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * The duration increases to 10 minutes.
+        </FeatureSubsection>
+
     </FeatureSection>
 
     <FeatureSection title="Components">

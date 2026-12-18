@@ -1,0 +1,42 @@
+---
+datatype: spell
+title: Corroding Dart
+level: 2
+casting: 1 Action · Master · Phase 4
+range: 60 feet
+duration: 3 rounds
+shortDescription: A dart of acid strikes and keeps burning.
+classes:
+  - Magic-User
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Corroding Dart">
+
+    <FeatureSection title="Spell Effect">
+        Choose one creature within range. It must make an **evadable** Save vs Spell. On a failure, it takes 3d4 + 2 acid damage, then 1d4 acid damage at the end of each of the next 2 rounds. On a success, it takes no damage.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * The initial damage increases to 4d4 + 2.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The initial damage increases to 5d4 + 2.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Flick your Casting Hand toward the creature as if throwing a dart, and speak a bitter word.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

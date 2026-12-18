@@ -5,7 +5,10 @@ level: 2
 casting: 1 Action · Master · Phase 4
 range: 60 feet
 duration: 1 hour
-shortDescription: Snakes nearby that can see you become calm and attentive for the duration
+shortDescription: Snakes grow calm and watch you, swaying.
+classes:
+  - Druid
+  - Bard
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
@@ -14,7 +17,7 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Snake Charm">
 
     <FeatureSection title="Spell Effect">
-        Snakes nearby that can see you become calm and attentive for the duration. They are not compelled to approach danger or obey complex commands.
+        Choose snakes within range that can see you, up to a total of levels equal to your own. Each must make a Save vs Spell. On a failure, a snake grows calm and attentive for the duration, and won't attack unless it is harmed. Harming a snake ends the spell for it.
     </FeatureSection>
 
     <FeatureSection title="Components">

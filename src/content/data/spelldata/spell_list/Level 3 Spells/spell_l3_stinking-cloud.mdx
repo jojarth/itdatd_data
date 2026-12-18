@@ -1,0 +1,32 @@
+---
+datatype: spell
+level: 3
+title: Stinking Cloud
+casting: 1 Action · Master · Phase 4
+range: 60 feet
+duration: 1 minute
+shortDescription: A cloud of foul vapor leaves those inside retching.
+classes:
+  - Magic-User
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Stinking Cloud">
+
+    <FeatureSection title="Spell Effect">
+        A cloud of foul yellow vapor fills a 20-foot radius around a point within range. A creature in the cloud when it forms, or that enters it for the first time, must make a Save vs Spell. On a failure, it has 2 fewer Actions each round (see Fewer Actions in Chapter 08: Combat) while it is inside the cloud and until the end of the round after it leaves.
+
+        A strong wind, such as *Gust of Wind*, disperses the cloud.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Crush a rotten egg in your Casting Hand and fling the reek toward the point where the cloud should rise.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

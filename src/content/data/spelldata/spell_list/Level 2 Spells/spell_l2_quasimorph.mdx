@@ -3,9 +3,12 @@ datatype: spell
 title: Quasimorph
 level: 2
 casting: 1 Action · Master · Phase 4
-range: 60 feet
+range: Touch
 duration: 1 hour
-shortDescription: A willing creature you touch appears to have a different face, build, and voice for the duration
+shortDescription: A willing creature you touch takes on a different face, build, and voice.
+classes:
+  - Magic-User
+  - Bard
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
@@ -14,7 +17,17 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Quasimorph">
 
     <FeatureSection title="Spell Effect">
-        A willing creature you touch appears to have a different face, build, and voice for the duration. Physical contact reveals the true form.
+        A willing creature you touch appears to have a different face, build, and voice for the duration. You choose its new appearance. Physical contact reveals the true form.
+
+        Unlike *Glamour*, which changes your own appearance, this spell changes another creature's.
+    </FeatureSection>
+
+    <FeatureSection title="Creature Interactions">
+
+        <FeatureSubsection title="Illusion Spell">
+            * This spell is a 2nd-level Illusion spell. As such, a creature with a Logic Score of 23 or higher is immune to it. A creature immune to it sees the target's true form.
+        </FeatureSubsection>
+
     </FeatureSection>
 
     <FeatureSection title="Components">

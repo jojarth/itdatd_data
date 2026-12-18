@@ -1,0 +1,35 @@
+---
+datatype: spell
+title: Lay a Geis
+level: 3
+casting: 1 Minute Ritual
+range: 30 feet
+duration: A year and a day
+shortDescription: Bind a creature with a taboo it must not break.
+classes:
+  - Druid
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Lay a Geis">
+
+    <FeatureSection title="Spell Effect">
+        Choose a creature within range that can hear and understand you, and name a taboo: a thing it must never do, such as "never eat the flesh of a hound," "never refuse a guest," or "never cross a ford by night." The taboo can't be impossible to keep or directly deadly. The creature must make a Save vs Spell. On a failure, the geis binds it for the duration.
+
+        If the creature breaks its geis, it is cursed with a −2 Magic Penalty to all Saving Throws until the geis ends. *Remove Curse* treats this as a curse at stage 1.
+
+        You can have up to three castings of this spell active at once. If you lay a fourth, your oldest ends.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Stand before the creature, point your Casting Hand at its heart, and speak the geis three times.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

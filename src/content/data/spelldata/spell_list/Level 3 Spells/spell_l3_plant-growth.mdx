@@ -1,0 +1,34 @@
+---
+datatype: spell
+title: Plant Growth
+level: 3
+casting: 10 Minute Ritual
+range: 120 feet
+duration: Until cleared
+shortDescription: Undergrowth becomes an impassable thicket, or a field yields a richer harvest.
+classes:
+  - Druid
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Plant Growth">
+
+    <FeatureSection title="Spell Effect">
+        Choose one of the following:
+
+        * **Thicket.** Undergrowth within a 40-foot radius of a point within range grows so dense that moving through it means hacking a way, at 1 Turn for every 10 feet.
+        * **Harvest.** One field of up to an acre within range yields half again its normal harvest this season.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Kneel, press both hands to the earth, and sing to the roots for the length of the ritual.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

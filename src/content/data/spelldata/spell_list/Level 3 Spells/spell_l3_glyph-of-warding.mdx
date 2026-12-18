@@ -1,0 +1,41 @@
+---
+datatype: spell
+level: 3
+title: Glyph of Warding
+casting: 10 Minute Ritual
+range: Touch
+duration: Until triggered or dispelled
+shortDescription: A holy glyph strikes the first who passes without the password.
+classes:
+  - Cleric
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
+
+<SpellEntry title="Glyph of Warding">
+
+    <FeatureSection title="Spell Effect">
+        Inscribe a holy glyph on a door, a lid, or another object, and set a password. The first creature to pass the glyph or open the object without speaking the password must make a Save vs Spell. When you cast the spell, choose what happens on a failure: the creature takes 5d6 + 3 Sacred damage, or it is <ConditionLink id="paralyzed" /> for 1 minute. Either way, the spell then ends.
+
+        You can have up to three castings of this spell active at once. If you cast a fourth, your oldest ends.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The damage increases to 6d6 + 3.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Trace the glyph with your Casting Hand dipped in holy water, and speak the password over it.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

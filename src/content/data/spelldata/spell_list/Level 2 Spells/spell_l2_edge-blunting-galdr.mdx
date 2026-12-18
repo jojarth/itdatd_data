@@ -1,0 +1,42 @@
+---
+datatype: spell
+level: 2
+title: Edge-Blunting Galdr
+casting: 3 Actions · Phase 2
+range: 30 feet
+duration: Spellsong (see below)
+shortDescription: Your galdr dulls the blades and points of your foes.
+classes:
+  - Skald
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Edge-Blunting Galdr">
+
+    <FeatureSection title="Spellsong">
+
+        This spell is a Spellsong and follows the Spellsong rules (see *Spellsongs* in Chapter 09: Spellcasting).
+
+        <FeatureSubsection title="Song Duration">
+            * **Lingering:** 3 rounds
+            * **Refresh:** 1 Action
+            * **Maximum:** 1 minute
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Song Effect">
+        Each foe within range that can hear you must make a Save vs Spell. On a failure, its slashing and piercing weapons deal damage 1 step lower while the song lasts. Bludgeoning weapons and unarmed attacks are unaffected.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Chant the old galdr that dulls the foe's edges, beating time on your shield or armor.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

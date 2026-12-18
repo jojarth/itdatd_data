@@ -1,0 +1,33 @@
+---
+datatype: spell
+title: Suggestion
+level: 3
+casting: 1 Action · Master · Phase 4
+range: 30 feet
+duration: Up to 1 hour
+shortDescription: A creature follows one reasonable course of action you voice.
+classes:
+  - Magic-User
+  - Bard
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Suggestion">
+
+    <FeatureSection title="Spell Effect">
+        Choose one creature within range that can hear and understand you, and voice a course of action in a sentence or two. The creature must make a Save vs Spell. On a failure, it follows that course of action until it is done or the spell ends.
+
+        The course of action must sound reasonable. The creature won't do anything obviously harmful to itself, and the spell ends if you or your allies harm it.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Speak the suggestion in a calm, warm voice while drawing a slow circle in the air with your Casting Hand.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

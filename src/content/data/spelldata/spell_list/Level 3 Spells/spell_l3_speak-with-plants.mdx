@@ -1,0 +1,33 @@
+---
+datatype: spell
+title: Speak with Plants
+level: 3
+casting: 1 Action · Master · Phase 4
+range: Self (30 feet)
+duration: 10 minutes
+shortDescription: Question plants about what has passed, and ask them to let you through.
+classes:
+  - Druid
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Speak with Plants">
+
+    <FeatureSection title="Spell Effect">
+        For the duration, you can ask the plants within 30 feet of you what has passed near them in the last day. They know only touch, weight, warmth, and shade.
+
+        Undergrowth parts to let you pass, so it doesn't slow your movement for the duration.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Lay your Casting Hand on a living plant and speak to it softly, as to an old friend.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

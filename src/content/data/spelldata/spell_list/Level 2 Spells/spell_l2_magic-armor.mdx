@@ -4,8 +4,8 @@ title: Magic Armor
 level: 2
 casting: 1 Action · Master · Phase 2
 range: Touch
-duration: 12 Hours
-shortDescription: You touch a creature and surround them with magical protection.
+duration: 12 hours
+shortDescription: A ward of force turns blows like light armor.
 classes:
   - Magic-User
 ---
@@ -16,10 +16,9 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Magic Armor">
 
     <FeatureSection title="Spell Effect">
-        You must cast this spell upon a willing creature. Upon casting it, a magical force surrounds them, which fends off attacks like light armor, setting their AC to 12.
-    </FeatureSection>
+        Touch a willing creature. For the duration, a magical force surrounds it and turns aside blows like light armor, setting its AC to 12. If the creature wears armor, use whichever AC is higher. Shields and other bonuses apply normally.
 
-    <FeatureSection title="Creature Interactions">
+        The ward isn't armor. It doesn't hinder spellcasting or count as wearing armor.
     </FeatureSection>
 
     <FeatureSection title="Spell Improvements">
@@ -30,6 +29,14 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 
         <FeatureSubsection title="When you can cast 5th-level spells">
             * You set the target's AC to 14.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Touch the creature with your Casting Hand and trace the outline of a breastplate over its chest while speaking a word of warding.
         </FeatureSubsection>
 
     </FeatureSection>

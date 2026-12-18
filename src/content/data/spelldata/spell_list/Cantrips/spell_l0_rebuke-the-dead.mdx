@@ -1,0 +1,38 @@
+---
+datatype: spell
+title: Rebuke the Dead
+level: 0
+casting: 1 Action · Phase 2
+range: 30 feet
+duration: Until the end of the round
+shortDescription: Hold back one of the walking dead for a moment.
+classes:
+  - Cleric
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Rebuke the Dead">
+
+    <FeatureSection title="Spell Effect">
+        Choose one Valid Creature within range. It must make a Save vs Spell. On a failure, it can't move closer to you until the end of the round.
+    </FeatureSection>
+
+    <FeatureSection title="Creature Interactions">
+
+        <FeatureSubsection title="Valid Creatures">
+            * A creature with the **Necros** keyword is a Valid Creature.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Raise your holy symbol toward the creature and command it, in the name of your faith, to stand back.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

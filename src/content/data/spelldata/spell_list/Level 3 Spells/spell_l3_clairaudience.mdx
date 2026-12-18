@@ -1,0 +1,42 @@
+---
+datatype: spell
+title: Clairaudience
+level: 3
+casting: 1 Minute Ritual
+range: 1 mile
+duration: 10 minutes
+shortDescription: Hear a distant place as if you stood there.
+classes:
+  - Magic-User
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Clairaudience">
+
+    <FeatureSection title="Spell Effect">
+        Choose a place within range. It must be a place you have seen before, or an obvious place nearby, such as the far side of a door, the next room, the bottom of a shaft, or around a bend in a passage. Walls and earth between you and the place don't matter.
+
+        For the duration, you hear as if you stood in that place. While you do, you can't hear your own surroundings.
+
+        A place lined with lead, or one warded by magic such as *Veil from Scrying*, can't be chosen.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The range increases to 5 miles.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Cup your Casting Hand behind your ear, close your eyes, and name the place you mean to hear.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

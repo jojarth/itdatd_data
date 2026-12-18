@@ -5,7 +5,9 @@ level: 2
 casting: 1 Action · Master · Phase 4
 range: 60 feet
 duration: 10 minutes
-shortDescription: One creature or object within 60 feet rises or descends up to 20 feet each round for the duration
+shortDescription: Raise or lower a creature or object straight up and down.
+classes:
+  - Magic-User
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
@@ -14,7 +16,9 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Levitate">
 
     <FeatureSection title="Spell Effect">
-        One creature or object within 60 feet rises or descends up to 20 feet each round for the duration. It cannot move horizontally without pushing or pulling against a surface.
+        Choose one creature, or one object no larger than a person, within range. An unwilling creature can make a Save vs Spell; on a success, the spell has no effect on it.
+
+        For the duration, you can spend 1 Action each round to raise or lower the target up to 20 feet. Otherwise, it hangs where it is. The target can't move sideways except by pushing or pulling against a surface.
     </FeatureSection>
 
     <FeatureSection title="Components">

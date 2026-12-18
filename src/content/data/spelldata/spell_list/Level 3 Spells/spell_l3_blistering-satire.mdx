@@ -1,0 +1,32 @@
+---
+datatype: spell
+title: Blistering Satire
+level: 3
+casting: 1 Minute Ritual
+range: 60 feet
+duration: Until removed
+shortDescription: A cutting satire raises blisters of shame on a creature's face.
+classes:
+  - Bard
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Blistering Satire">
+
+    <FeatureSection title="Spell Effect">
+        Choose a creature within range that can hear and understand you. It must make a Save vs Spell. On a failure, blisters rise on its face, and all who see it know it has been shamed. It suffers a −4 Magic Penalty to Attribute Tests using Presence, and its hirelings and henchmen suffer a −2 penalty to Morale.
+
+        This is a curse at stage 1. *Remove Curse* can end it.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Compose the satire aloud, in verse, naming the creature and its failings for all to hear.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

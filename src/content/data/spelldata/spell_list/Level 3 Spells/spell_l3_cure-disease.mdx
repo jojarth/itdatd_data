@@ -1,0 +1,64 @@
+---
+datatype: spell
+title: Cure Disease
+level: 3
+casting: 1 Action · Master · Phase 4
+range: Touch
+duration: Instantaneous
+shortDescription: End a disease afflicting a creature.
+reverseTitle: Cause Disease
+reverseShortDescription: Your touch infects a creature with Grave Rot.
+reverseDuration: Instantaneous
+counters: [Cause Disease]
+reverseCounters: [Cure Disease]
+classes:
+  - Cleric
+  - Theurge
+  - Paladin
+  - Druid
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Cure Disease">
+
+    <FeatureSection title="Spell Effect">
+        Touch one creature and choose one disease afflicting it. That disease ends, whatever its stage.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Lay your Casting Hand on the creature's brow and command the sickness to leave its body.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>
+
+<SpellEntry title="Cause Disease" variant="reverse" metadata={props.reverseMetadata}>
+
+    <FeatureSection title="Spell Effect">
+        Touch one creature. It must make a Save vs Spell. On a failure, it contracts Grave Rot at stage 1.
+    </FeatureSection>
+
+    <FeatureSection title="Grave Rot">
+        Grave Rot is a disease. Its interval is 1 day, and its stage saves are Saves vs Doom. It lasts at most 2 weeks.
+
+        * **Stage 1, Fevered.** You sweat and shiver. This stage impairs rest.
+        * **Stage 2, Wasting.** Your strength fails you. As stage 1, and you are <ConditionLink id="exhausted" /> (1). This level of Exhausted can't be removed while you have Grave Rot.
+        * **Stage 3, Festering.** Your wounds won't close. As stage 2, and you recover no Hit Points and make no progress on any Mending Track.
+        * **Stage 4, Rotting.** Your flesh greys and weeps. As stage 3, and you take 1 Hit Point damage each day.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Press your Casting Hand, smeared with grave dirt, against the creature's skin and breathe the sickness onto it.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

@@ -1,0 +1,31 @@
+---
+datatype: spell
+level: 2
+title: Lay of Respite
+casting: 10 Minute Ritual
+range: 30 feet
+duration: Until the rest ends
+shortDescription: Your song eases a hard night's rest.
+classes:
+  - Bard
+  - Skald
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Lay of Respite">
+
+    <FeatureSection title="Spell Effect">
+        Sing this spell as a Night's Rest begins. Each ally who rests within range and can hear you ignores one rest penalty during that rest, such as being short on food or water, an interrupted rest, or a condition that impairs rest.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Sing a slow, low song of home and hearth as the others settle to rest.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

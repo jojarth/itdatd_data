@@ -1,0 +1,41 @@
+---
+datatype: spell
+title: Hero's Lay
+level: 3
+casting: 3 Actions · Phase 2
+range: 30 feet
+duration: Spellsong (see below)
+shortDescription: Sing one ally's deeds as they happen.
+classes:
+  - Bard
+  - Skald
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Hero's Lay">
+
+    <FeatureSection title="Spellsong">
+        This spell is a Spellsong and follows the Spellsong rules (see *Spellsongs* in Chapter 09: Spellcasting).
+
+        <FeatureSubsection title="Song Duration">
+            * **Lingering:** 3 rounds
+            * **Refresh:** 1 Action
+            * **Maximum:** 1 minute
+        </FeatureSubsection>
+    </FeatureSection>
+
+    <FeatureSection title="Song Effect">
+        Name one ally within range who can hear you as the hero of your song. While the song lasts, that ally gains a +2 Magic Bonus to attack rolls and Saving Throws. Each time the hero defeats a foe, the song's Lingering count resets to its full value at no cost.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Sing the hero's name and lineage, then each deed as it is done.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

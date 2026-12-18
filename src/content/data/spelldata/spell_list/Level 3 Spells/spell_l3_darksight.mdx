@@ -1,0 +1,38 @@
+---
+datatype: spell
+title: Darksight
+level: 3
+casting: 1 Action · Master · Phase 4
+range: Touch
+duration: 1 hour
+shortDescription: See through darkness in shades of gray.
+classes:
+  - Magic-User
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Darksight">
+
+    <FeatureSection title="Spell Effect">
+        Touch one creature. For the duration, darkness within 60 feet of it counts as uncertain light for that creature. This spell doesn't let it see through magical darkness.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The duration increases to 4 hours.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Touch the creature's eyelids with two fingers of your Casting Hand and speak a word of night-seeing.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

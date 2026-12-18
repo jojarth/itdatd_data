@@ -1,0 +1,32 @@
+---
+datatype: spell
+title: Ease the Affliction
+level: 2
+casting: 1 Action · Master · Phase 4
+range: Touch
+duration: Instantaneous
+shortDescription: Draw a disease or poison back one stage.
+classes:
+  - Theurge
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Ease the Affliction">
+
+    <FeatureSection title="Spell Effect">
+        Touch one creature and choose one disease or poison afflicting it. That affliction drops 1 stage. If it reaches stage 0, it ends.
+
+        This spell has no effect on curses.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Lay both hands on the creature and pray or meditate on drawing the sickness out of its body.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

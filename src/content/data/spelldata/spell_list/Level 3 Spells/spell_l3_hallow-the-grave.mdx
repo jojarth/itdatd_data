@@ -1,0 +1,58 @@
+---
+datatype: spell
+level: 3
+title: Hallow the Grave
+casting: 1 Hour Ritual
+range: Touch
+duration: Until undone
+shortDescription: Consecrate a burial ground so its dead lie quiet.
+reverseTitle: Desecrate the Grave
+reverseShortDescription: Curse a burial ground so its dead rise.
+counters: [Desecrate the Grave]
+dispels: [Desecrate the Grave]
+reverseCounters: [Hallow the Grave]
+reverseDispels: [Hallow the Grave]
+classes:
+  - Cleric
+  - Theurge
+  - Paladin
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Hallow the Grave">
+
+    <FeatureSection title="Spell Effect">
+        Walk the bounds of a burial ground up to 100 feet across while you perform the rite. For the duration, the dead buried there can't rise as undead, and a creature with the **Necros** keyword must make a Save vs Spell the first time it tries to enter. On a failure, it can't enter for the duration.
+
+        You can have any number of castings of this spell active at once.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Walk the bounds with holy water and salt, sprinkling them as you pray at each corner.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>
+
+<SpellEntry title="Desecrate the Grave" variant="reverse" metadata={props.reverseMetadata}>
+
+    <FeatureSection title="Spell Effect">
+        Walk the bounds of a burial ground up to 100 feet across while you perform the rite. For the duration, creatures with the **Necros** keyword gain a +1 Magic Bonus to attack rolls and Saving Throws while inside it, and each night, 1d4 of the dead buried there rise as zombies, hostile to all.
+
+        You can have any number of castings of this spell active at once.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Walk the bounds with grave dirt and ash, scattering them as you curse each corner.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

@@ -5,7 +5,9 @@ level: 2
 casting: 1 Action · Master · Phase 4
 range: Touch
 duration: 1 hour
-shortDescription: Touch one willing creature
+shortDescription: A creature's skin hardens like bark and dulls each blow.
+classes:
+  - Druid
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
@@ -14,13 +16,25 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Barkskin">
 
     <FeatureSection title="Spell Effect">
-        Touch one willing creature. Its bark-like skin grants +2 AC for the duration; this does not stack with armor or another AC bonus.
+        Touch one willing creature. For the duration, its skin hardens like bark, granting it 2 Magic Soak against bludgeoning, piercing, and slashing damage.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * The Soak increases to 3.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The Soak increases to 4.
+        </FeatureSubsection>
+
     </FeatureSection>
 
     <FeatureSection title="Components">
 
         <FeatureSubsection title="Casting">
-            Touch the target's skin with your Casting Hand and trace a rough, branching pattern while speaking a word of endurance.
+            Touch the creature's skin with your Casting Hand and trace a rough, branching pattern while speaking a word of endurance.
         </FeatureSubsection>
 
     </FeatureSection>

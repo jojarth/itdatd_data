@@ -5,8 +5,10 @@ level: 2
 casting: 1 Action · Master · Phase 4
 range: Touch
 duration: 30 days
-shortDescription: Touch an object and set a simple trigger
+shortDescription: An object speaks a set message when something you name happens.
 kitUses: 1
+classes:
+  - Magic-User
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
@@ -15,7 +17,21 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Magic Mouth">
 
     <FeatureSection title="Spell Effect">
-        Touch an object and set a simple trigger. When it occurs within 30 feet, the object speaks a message of up to 25 words in your voice. It triggers once within 30 days.
+        Touch an object and set a simple trigger. When the trigger occurs within 30 feet of the object, it speaks a message of up to 25 words in your voice. The spell then ends. If the trigger never occurs, the spell ends after 30 days.
+
+        You can have up to three castings of this spell active at once. If you cast it again while three are active, your oldest ends.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * You can have up to six castings of this spell active at once.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * You can have up to twelve castings of this spell active at once.
+        </FeatureSubsection>
+
     </FeatureSection>
 
     <FeatureSection title="Components">

@@ -5,7 +5,12 @@ level: 2
 casting: 1 Action · Master · Phase 4
 range: Touch
 duration: 1 hour
-shortDescription: Protect one creature against severe heat and magical fire.
+shortDescription: You ward a creature from heat and fire.
+classes:
+  - Cleric
+  - Theurge
+  - Paladin
+  - Druid
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
@@ -14,7 +19,9 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Resist Heat">
 
     <FeatureSection title="Spell Effect">
-        Touch one creature. For the duration it suffers no harm from ordinary heat and takes half damage from magical heat and fire.
+        Touch one creature. For the duration, it suffers no ill effects from extreme heat, and it gains resistance to Fire damage.
+
+        You can have any number of castings of this spell active at once.
     </FeatureSection>
 
     <FeatureSection title="Components">

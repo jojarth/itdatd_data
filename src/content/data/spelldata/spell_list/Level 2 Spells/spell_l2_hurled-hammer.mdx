@@ -1,0 +1,40 @@
+---
+datatype: spell
+title: Hurled Hammer
+level: 2
+casting: 1 Action · Master · Phase 4
+range: Self
+duration: 1 minute
+shortDescription: Hurl your hammer or mace at a foe, and it returns to your hand.
+classes:
+  - Cleric
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Hurled Hammer">
+
+    <FeatureSection title="Spell Effect">
+        For the duration, you can hurl a weapon you hold at a foe within 30 feet, if it is from the Clubs and Maces group or is a war hammer. Make the attack with your normal attack roll, and deal the weapon's normal damage as Sacred damage. After the attack, the weapon flies back to your hand.
+
+        Each throw is an attack, and uses your Master Action for the round.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The range increases to 60 feet.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Lift your weapon high, name it in the name of your faith, and let it fly.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

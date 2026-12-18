@@ -1,26 +1,53 @@
 ---
 datatype: spell
-title: Fascinate
 level: 2
-casting: 1 Action · Master · Phase 4
-range: 60 feet
-duration: 1 minute
-shortDescription: Creatures of your choice within 30 feet that fail a Save vs Spell are Fascinated while you perform, up to the durat
+title: Fascinate
+casting: 3 Actions · Phase 2
+range: 30 feet
+duration: Spellsong (see below)
+shortDescription: Your performance holds the attention of those who hear it.
+classes:
+  - Bard
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
 import SpellEntry from '../../../../../components/SpellEntry.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
 
 <SpellEntry title="Fascinate">
 
-    <FeatureSection title="Spell Effect">
-        Creatures of your choice within 30 feet that fail a Save vs Spell are Fascinated while you perform, up to the duration. Danger, damage, or stopping ends the effect.
+    <FeatureSection title="Spellsong">
+
+        This spell is a Spellsong and follows the Spellsong rules (see *Spellsongs* in Chapter 09: Spellcasting).
+
+        <FeatureSubsection title="Song Duration">
+            * **Lingering:** 1 round
+            * **Refresh:** 3 Actions, as your Master Action for the round
+            * **Maximum:** 1 minute
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Song Effect">
+        Choose up to 1d8 creatures within range that can hear you. Each must make a Save vs Spell. On a failure, it becomes <ConditionLink id="fascinated" />, and must hear you to remain so.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * You can choose up to 1d10 creatures.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * You can choose up to 1d12 creatures.
+        </FeatureSubsection>
+
     </FeatureSection>
 
     <FeatureSection title="Components">
 
         <FeatureSubsection title="Casting">
-            Begin a steady performance and move your Casting Hand in time with its rhythm while inviting the listeners to attend.
+            Begin a steady performance and draw your listeners in with its rhythm.
         </FeatureSubsection>
 
     </FeatureSection>

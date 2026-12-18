@@ -1,0 +1,33 @@
+---
+datatype: spell
+level: 3
+title: Neutralize Poison
+casting: 1 Action · Master · Phase 4
+range: Touch
+duration: Instantaneous
+shortDescription: End a poison in a creature, or in food and drink.
+classes:
+  - Cleric
+  - Theurge
+  - Paladin
+  - Druid
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Neutralize Poison">
+
+    <FeatureSection title="Spell Effect">
+        Touch a poisoned creature, or food or drink. One poison afflicting the creature ends. If you touch food or drink, all poison in it is purged.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Lay your Casting Hand over the creature's heart, or over the food or drink, and command the poison to leave.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

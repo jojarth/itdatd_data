@@ -1,0 +1,39 @@
+---
+datatype: spell
+title: Spider Climb
+level: 2
+casting: 1 Action · Master · Phase 4
+range: Touch
+duration: 10 minutes
+shortDescription: Climb walls and ceilings like a spider.
+classes:
+  - Magic-User
+  - Druid
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Spider Climb">
+
+    <FeatureSection title="Spell Effect">
+        Touch one creature. For the duration, it can climb walls and ceilings at its normal Move Speed without an Attribute Test, as long as both of its hands are free.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The duration increases to 1 hour.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Touch the creature with your Casting Hand and walk two fingers up its arm while speaking a word of clinging.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

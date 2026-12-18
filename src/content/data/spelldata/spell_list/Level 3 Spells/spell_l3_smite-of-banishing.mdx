@@ -1,0 +1,33 @@
+---
+datatype: spell
+level: 3
+title: Smite of Banishing
+casting: Weapon
+range: Weapon
+duration: 1 minute
+shortDescription: Your smite drives the dead and the shadowed from you, or destroys the weak.
+classes:
+  - Paladin
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
+
+<SpellEntry title="Smite of Banishing">
+
+    <FeatureSection title="Spell Effect">
+        Cast this spell as part of a melee weapon attack that uses your Righteous Smite. Announce the spell before you make the attack roll; if the attack misses, the spell is still expended.
+
+        If the attack hits a creature with the **Necros** or **Umbra** keyword, it is <ConditionLink id="frightened" /> of you for the duration. If its level is 3 or more below yours, it is destroyed instead. It doesn't get a Saving Throw.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            As you strike, name the creature unclean and command it gone.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

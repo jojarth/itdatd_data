@@ -1,0 +1,72 @@
+---
+datatype: spell
+level: 3
+title: Continual Light
+casting: 1 Action · Master · Phase 2
+range: 10 feet
+duration: 4 hours
+shortDescription: A lasting light that burns without heat.
+reverseTitle: Continual Darkness
+reverseRange: 60 feet
+reverseShortDescription: A lasting darkness that swallows light.
+counters: [Continual Darkness]
+dispels: [Darkness, Continual Darkness]
+reverseCounters: [Continual Light]
+reverseDispels: [Light, Continual Light]
+classes:
+  - Cleric
+  - Theurge
+  - Paladin
+  - Magic-User
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Continual Light">
+
+    <FeatureSection title="Spell Effect">
+        This spell works as *Light*, cast as a Floating Mote or on an Illuminated Object, but it lasts for the duration given here.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The duration increases to 8 hours.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Recite the spell while touching the tip of your Casting Hand's thumb to each fingertip twice over. Finish by opening that hand toward the spell's target or point of origin.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>
+
+<SpellEntry title="Continual Darkness" variant="reverse" metadata={props.reverseMetadata}>
+
+    <FeatureSection title="Spell Effect">
+        This spell works as *Darkness*, but it lasts for the duration given here.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The duration increases to 8 hours.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Recite the spell while touching the tip of your Casting Hand's thumb to each fingertip twice over. Finish by closing that hand into a fist directed toward the spell's point of origin.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

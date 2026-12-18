@@ -1,0 +1,31 @@
+---
+datatype: spell
+title: Daze
+level: 0
+casting: 1 Action · Phase 2
+range: 30 feet
+duration: Until the end of the round
+shortDescription: A flash of force sets a creature's head ringing.
+classes:
+  - Magic-User
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
+
+<SpellEntry title="Daze">
+
+    <FeatureSection title="Spell Effect">
+        Choose one creature within range. It must make a Save vs Spell. On a failure, it is <ConditionLink id="dazed" /> until the end of the round.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Snap the fingers of your Casting Hand toward the creature and speak a sharp, ringing word.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

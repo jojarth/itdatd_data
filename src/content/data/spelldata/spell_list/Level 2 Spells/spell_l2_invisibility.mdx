@@ -3,18 +3,22 @@ datatype: spell
 title: Invisibility
 level: 2
 casting: 1 Action · Master · Phase 4
-range: 60 feet
+range: Touch
 duration: 1 hour
-shortDescription: One creature or object you touch becomes invisible for the duration
+shortDescription: A creature or object you touch becomes invisible.
+classes:
+  - Magic-User
+  - Bard
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
 import SpellEntry from '../../../../../components/SpellEntry.astro';
 
 <SpellEntry title="Invisibility">
 
     <FeatureSection title="Spell Effect">
-        One creature or object you touch becomes invisible for the duration. For a creature, the spell ends after it attacks, casts a spell, or takes a hostile action.
+        One creature or object you touch becomes <ConditionLink id="invisible" /> for the duration. For a creature, the spell ends after it attacks, casts a spell, or takes another hostile action.
     </FeatureSection>
 
     <FeatureSection title="Components">

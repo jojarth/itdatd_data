@@ -1,0 +1,44 @@
+---
+datatype: spell
+level: 2
+title: Ward-Rune
+casting: 1 Minute Ritual
+range: Touch
+duration: Until triggered, or 1 day
+shortDescription: A carved rune strikes at the first foe to pass or strike it.
+classes:
+  - Skald
+  - Druid
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
+
+<SpellEntry title="Ward-Rune">
+
+    <FeatureSection title="Spell Effect">
+        Carve a rune of warding on a door, a shield, or a standing stone. The first hostile creature to pass the rune or strike the object it is carved on must make a Save vs Spell. On a failure, it takes 3d6 + 2 force damage, is hurled 10 feet back, and falls <ConditionLink id="prone" />. Either way, the spell then ends.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * The damage increases to 4d6 + 2.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The damage increases to 5d6 + 2.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Cut the rune with a blade or knife point, then speak its name over it.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

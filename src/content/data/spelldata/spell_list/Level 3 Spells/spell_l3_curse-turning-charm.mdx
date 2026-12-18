@@ -1,0 +1,30 @@
+---
+datatype: spell
+title: Curse-Turning Charm
+level: 3
+casting: Reaction
+range: Self
+duration: Instantaneous
+shortDescription: Turn a curse back on the one who laid it.
+classes:
+  - Skald
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Curse-Turning Charm">
+
+    <FeatureSection title="Spell Effect">
+        Cast this spell when you fail your Saving Throw against a curse. The one who laid the curse must make a Save vs Spell. On a failure, the curse falls on them instead of you. On a success, it affects you as normal.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Spit, turn your back on the one who cursed you, and shout the old charm that sends a curse home to its sender.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

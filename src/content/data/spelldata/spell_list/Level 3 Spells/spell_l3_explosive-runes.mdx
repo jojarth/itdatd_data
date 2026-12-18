@@ -1,0 +1,40 @@
+---
+datatype: spell
+level: 3
+title: Explosive Runes
+casting: 1 Minute Ritual
+range: Touch
+duration: Until triggered or dispelled
+shortDescription: A hidden rune bursts when anyone but you reads the page.
+classes:
+  - Magic-User
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Explosive Runes">
+
+    <FeatureSection title="Spell Effect">
+        Hide a rune in the writing on one page of a book, scroll, or letter. The first creature other than you to read that page must make a Save vs Spell. On a failure, it takes 5d6 + 3 force damage. Either way, the rune bursts, the page burns, and the spell ends.
+
+        You can have up to three castings of this spell active at once. If you cast a fourth, your oldest ends.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The damage increases to 6d6 + 3.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Write the rune into the text with ink mixed with a pinch of ash, then speak its name over the page.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

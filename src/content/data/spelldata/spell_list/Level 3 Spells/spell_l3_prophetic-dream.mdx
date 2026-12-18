@@ -1,0 +1,32 @@
+---
+datatype: spell
+title: Prophetic Dream
+level: 3
+casting: Special, see spell description
+range: Self
+duration: Until you wake
+shortDescription: Sleep with a question in mind, and dream an answer.
+classes:
+  - Druid
+  - Bard
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Prophetic Dream">
+
+    <FeatureSection title="Spell Effect">
+        Cast this spell as you begin a Night's Rest, with one question in mind. While you sleep, the GM gives you a dream that hints at the answer. How clear the dream is, is the GM's choice, and dreams speak in images, not words.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Lie down with your Casting Hand over your eyes and speak the question softly as you fall asleep.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

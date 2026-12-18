@@ -1,0 +1,38 @@
+---
+datatype: spell
+title: Under-Shields Charm
+level: 3
+casting: 1 Minute Ritual
+range: 30 feet
+duration: 1 hour
+shortDescription: A charm sung under raised shields before battle.
+classes:
+  - Skald
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Under-Shields Charm">
+
+    <FeatureSection title="Spell Effect">
+        Chant this charm under raised shields before a battle. Each ally within range who carries a shield gains 12 Fervor, and can't be Surprised for the duration.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * Each ally gains 14 Fervor.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Beat time on your raised shield and chant the old charm, that friends go out whole and come home whole.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

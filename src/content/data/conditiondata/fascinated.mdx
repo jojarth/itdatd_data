@@ -1,0 +1,19 @@
+---
+datatype: condition
+title: Fascinated
+shortDescription: Your attention is held fast by the source of your fascination.
+polarity: negative
+tags:
+- combat
+---
+
+import EffectTable from '../../../components/conditions/EffectTable.astro';
+import EffectRow from '../../../components/conditions/EffectRow.astro';
+
+A **Fascinated** creature's attention is held by the source of its fascination.
+
+<EffectTable>
+<EffectRow title="Enthralled">You can't Act, React, or move.</EffectRow>
+<EffectRow title="Source">The effect that fascinates you says whether you must see its source, hear it, or both. When you can no longer perceive the source that way, this condition ends.</EffectRow>
+<EffectRow title="Breaking Free">This condition ends when you take damage, or when an ally spends 1 Action to shake you.</EffectRow>
+</EffectTable>

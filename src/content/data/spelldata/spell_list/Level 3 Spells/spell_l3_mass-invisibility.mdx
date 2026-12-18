@@ -1,0 +1,34 @@
+---
+datatype: spell
+title: Mass Invisibility
+level: 3
+casting: 1 Action · Master · Phase 4
+range: Self (10-foot radius)
+duration: 1 hour
+shortDescription: You and your companions vanish from sight.
+classes:
+  - Magic-User
+  - Bard
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
+
+<SpellEntry title="Mass Invisibility">
+
+    <FeatureSection title="Spell Effect">
+        You and up to 6 willing creatures within 10 feet of you become <ConditionLink id="invisible" /> for the duration. If any one of you attacks, casts a spell, or takes another hostile action, the spell ends for all of you.
+
+        This spell counts as *Invisibility*.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Sweep your Casting Hand in a wide circle around you and whisper a word meaning unseen.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

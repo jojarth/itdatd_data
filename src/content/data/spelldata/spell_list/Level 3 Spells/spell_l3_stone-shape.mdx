@@ -1,0 +1,33 @@
+---
+datatype: spell
+title: Stone Shape
+level: 3
+casting: 1 Minute Ritual
+range: Touch
+duration: Instantaneous
+shortDescription: Shape stone like clay.
+classes:
+  - Druid
+  - Cleric
+  - Theurge
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Stone Shape">
+
+    <FeatureSection title="Spell Effect">
+        Touch stone and shape up to a 5-foot cube of it like clay. You can seal a door, open a hole up to 5 feet deep, or make a crude tool or shelf. You can't make fine detail or anything with moving parts.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Press both hands into the stone and work it with your fingers, as a potter works clay.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

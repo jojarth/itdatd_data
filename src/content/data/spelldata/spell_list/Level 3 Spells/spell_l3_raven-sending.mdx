@@ -1,0 +1,32 @@
+---
+datatype: spell
+title: Raven-Sending
+level: 3
+casting: 1 Minute Ritual
+range: 10 miles
+duration: Until the raven returns, up to 1 day
+shortDescription: Send a raven to watch a place and tell you what it saw.
+classes:
+  - Druid
+  - Skald
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Raven-Sending">
+
+    <FeatureSection title="Spell Effect">
+        A raven comes to your call. Name a place within range. The raven flies there at a raven's speed, watches for up to an hour, and returns to tell you what it saw in a raven's plain terms, such as men, horses, fire, many, or few.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Hold out your arm, call the raven three times, and whisper the name of the place into its ear.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

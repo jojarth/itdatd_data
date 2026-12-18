@@ -1,0 +1,62 @@
+---
+datatype: spell
+level: 3
+title: Remove Curse
+casting: 10 Minute Ritual
+range: Touch
+duration: Instantaneous
+shortDescription: Weaken a curse on a creature or object.
+reverseTitle: Bestow Curse
+reverseCasting: 1 Action · Master · Phase 4
+reverseShortDescription: Lay a curse upon a creature.
+reverseDuration: Until removed
+classes:
+  - Cleric
+  - Theurge
+  - Paladin
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Remove Curse">
+
+    <FeatureSection title="Spell Effect">
+        Touch one cursed creature or object. One curse on it drops 1 stage; if it reaches stage 0, it ends. This spell can't affect a curse at stage 4 or beyond.
+
+        If the target is a cursed object, its hold on whoever carries it is also broken for one day, so that creature can set it aside.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The curse drops 2 stages instead.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Lay your Casting Hand on the cursed creature or object and pray steadily for the length of the ritual.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>
+
+<SpellEntry title="Bestow Curse" variant="reverse" metadata={props.reverseMetadata}>
+
+    <FeatureSection title="Spell Effect">
+        Touch one creature. It must make a Save vs Spell. On a failure, it is cursed: choose attack rolls, Saving Throws, or Attribute Tests using one attribute you name. The creature suffers a −2 Magic Penalty to rolls of that kind until the curse is removed. This curse is at stage 1 and never advances.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Press your Casting Hand to the creature's brow and speak the curse aloud.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

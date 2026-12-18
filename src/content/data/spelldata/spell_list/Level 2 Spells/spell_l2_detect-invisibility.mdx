@@ -3,9 +3,12 @@ datatype: spell
 title: Detect Invisibility
 level: 2
 casting: 1 Action · Master · Phase 4
-range: 60 feet
+range: Self
 duration: 1 hour
-shortDescription: For the duration see invisible creatures and objects within 60 feet as faint outlines
+shortDescription: See invisible creatures and objects as faint shapes.
+classes:
+  - Magic-User
+  - Theurge
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
@@ -14,7 +17,7 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Detect Invisibility">
 
     <FeatureSection title="Spell Effect">
-        For the duration see invisible creatures and objects within 60 feet as faint outlines.
+        For the duration, you can see Invisible creatures and objects within 60 feet of you as faint shapes, as if they were in uncertain light.
     </FeatureSection>
 
     <FeatureSection title="Components">

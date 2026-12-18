@@ -1,0 +1,33 @@
+---
+datatype: spell
+title: Dream-Sending
+level: 2
+casting: 10 Minute Ritual
+range: Unlimited
+duration: Instantaneous
+shortDescription: Send a message into the dreams of someone you know.
+classes:
+  - Druid
+  - Bard
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Dream-Sending">
+
+    <FeatureSection title="Spell Effect">
+        Choose a creature you have met and can name. Send a message of up to 25 words into its dreams. If it is awake, the message waits until it next sleeps, within a day; otherwise, the spell fails.
+
+        The creature remembers the dream and its message when it wakes.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Lie down, close your eyes, and speak the message softly while holding the creature's face in your mind.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

@@ -1,0 +1,40 @@
+---
+datatype: spell
+title: Animal Messenger
+level: 2
+casting: 1 Minute Ritual
+range: Touch
+duration: Up to 1 day
+shortDescription: A small beast carries your message to a place you know.
+classes:
+  - Druid
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Animal Messenger">
+
+    <FeatureSection title="Spell Effect">
+        Touch a small beast, such as a bird, a fox, or a hare. It carries a spoken message of up to 25 words, or a small token, to a place you have been within 25 miles. There it waits for a creature you describe, and delivers the message or token when that creature comes.
+
+        If no such creature comes before the spell ends, the beast returns to the wild.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * The distance increases to 50 miles, and the duration to 3 days.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Hold the beast gently in your hands and speak the message, then name the place and the one it is for.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

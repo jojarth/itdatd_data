@@ -10,6 +10,9 @@ reverseTitle: Knock
 reverseShortDescription: Magically open a locked, barred, or stuck portal.
 reverseRange: 60 feet
 reverseDuration: Instantaneous
+classes:
+  - Magic-User
+reverseDispels: [Hold Portal, Wizard Lock]
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
@@ -18,7 +21,7 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Wizard Lock">
 
     <FeatureSection title="Spell Effect">
-        Touch and magically lock a closed portal or container for the duration. You may open it freely; a successful Brawn check against your spell difficulty can force it open.
+        Touch a closed portal or container and magically lock it for the duration. You can open it freely. No one else can force it open by strength or skill: only *Knock*, *Dispel Magic*, or breaking the portal or container itself gets through.
 
         Unlike most spells, you can have any number of castings of this spell active at once. Each casting locks one portal or container.
     </FeatureSection>
@@ -36,7 +39,7 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Knock" variant="reverse" metadata={props.reverseMetadata}>
 
     <FeatureSection title="Spell Effect">
-        Choose one locked, barred, or stuck door, gate, or container within range. It opens immediately. This spell makes a loud knock audible within 300 feet, and it cannot open a portal sealed by a more powerful magical effect.
+        Choose one locked, barred, or stuck door, gate, or container within range. It opens immediately, and this spell dispels any magical lock of 2nd level or lower on it, such as *Hold Portal* or *Wizard Lock*. It can't open a portal sealed by a spell of 3rd level or higher. The spell makes a loud knock audible within 300 feet.
     </FeatureSection>
 
     <FeatureSection title="Components">

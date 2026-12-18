@@ -1,0 +1,103 @@
+---
+datatype: spell
+title: Cure Serious Wounds
+level: 3
+casting: 1 Action · Master · Phase 4
+range: Touch
+duration: Instantaneous
+shortDescription: Your touch restores vigor to an ally.
+reverseTitle: Inflict Serious Wounds
+reverseShortDescription: Your touch drains vigor from a foe.
+classes:
+  - Cleric
+  - Theurge
+  - Paladin
+counters: [Inflict Light Wounds]
+reverseCounters: [Cure Serious Wounds]
+kitUses: 1
+reverseKitUses: 1
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellOpposition from '../../../../../components/SpellOpposition.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Cure Serious Wounds">
+
+    <FeatureSection title="Spell Effect">
+        Touch a nearby Valid Creature. The target regains 3d8 + 5 Grit.
+
+        <SpellOpposition />
+    </FeatureSection>
+
+    <FeatureSection title="Creature Interactions">
+
+        <FeatureSubsection title="Valid Creatures">
+            * A creature with the **Aeon**, **Animus**, **Cosmic**, or **Fey** keyword is a Valid Creature.
+            * A creature with the **Necros** or **Umbra** keyword is a Valid Creature. However, it is entitled to a Saving Throw vs Spell. On a success, nothing happens. On a failure, it suffers 3d8 + 5 points of Sacred damage instead of regaining Grit.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * Increase the healing provided, as well as the damage to **Necros** and **Umbra** creatures, to 3d8 + 7.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Preparation">
+            Dab a strip of clean linen with wine, wrap it around one hand, and meditate upon the recovery of flesh and vigor. The linen and wine are consumed when the spell is successfully prepared.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="Casting">
+            Hold your Casting Hand open before you and utter a prayer or plea of one to five words. Then lay that hand upon the target.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>
+
+<SpellEntry title="Inflict Serious Wounds" variant="reverse" metadata={props.reverseMetadata}>
+
+    <FeatureSection title="Spell Effect">
+        Touch a nearby Valid Creature. The target suffers 3d8 + 5 points of Profane damage. The target is entitled to a Save vs Spell. On a success, it takes no damage.
+
+        <SpellOpposition reverse />
+    </FeatureSection>
+
+    <FeatureSection title="Creature Interactions">
+
+        <FeatureSubsection title="Valid Creatures">
+            * A creature with the **Aeon**, **Animus**, **Cosmic**, or **Fey** keyword is a Valid Creature.
+            * A creature with the **Necros** or **Umbra** keyword is a Valid Creature. Instead of suffering damage, it regains 3d8 + 5 Grit. Such creatures do not require a Saving Throw to gain this benefit.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * Increase the damage dealt, as well as the healing to **Necros** and **Umbra** creatures, to 3d8 + 7.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Preparation">
+            Rub grave soil into a strip of burial shroud, wrap it around one hand, and meditate upon the frailty of flesh and vigor. The shroud and soil are consumed when the spell is successfully prepared.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="Casting">
+            Curl the fingers of your Casting Hand like claws and utter a curse or condemnation of one to five words. Then press that hand against the target.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

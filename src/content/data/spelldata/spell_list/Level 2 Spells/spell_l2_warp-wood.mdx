@@ -1,0 +1,32 @@
+---
+datatype: spell
+title: Warp Wood
+level: 2
+casting: 1 Action · Master · Phase 4
+range: 60 feet
+duration: Instantaneous
+shortDescription: Bend and warp a wooden object out of true.
+classes:
+  - Druid
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Warp Wood">
+
+    <FeatureSection title="Spell Effect">
+        Choose one wooden object within range, no larger than a door. It warps out of true. A door jams, and forcing it open is a Hard (−2) Brawn test. A bow, crossbow, or spear shaft is ruined until it is repaired. A ship's plank springs a leak.
+
+        If a creature is holding the object, it can make a Save vs Spell; on a success, the object is unaffected. Magic items are unaffected.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Point your Casting Hand at the wood and slowly twist it, as if wringing out a cloth.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

@@ -1,0 +1,41 @@
+---
+datatype: spell
+title: Call Lightning
+level: 3
+casting: 1 Action · Master · Phase 4
+range: 120 feet
+duration: 10 minutes
+shortDescription: Call lightning down from the storm, or a single bolt from a clear sky.
+classes:
+  - Druid
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Call Lightning">
+
+    <FeatureSection title="Spell Effect">
+        **Under a stormy sky.** When you cast this spell, and as your Master Action in later rounds for the duration, you can call down a bolt of lightning on a point within range. Each creature within 5 feet of that point must make an **evadable** Save vs Spell. On a failure, it takes 4d6 + 3 electrical damage. You can call up to 3 bolts in all.
+
+        **Under any other sky.** You call down a single bolt as you cast the spell, and the spell then ends. Each creature within 5 feet of the point must make an **evadable** Save vs Spell. On a failure, it takes 3d4 + 3 electrical damage.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * Under a stormy sky, you can call up to 4 bolts. Under any other sky, the bolt deals 4d4 + 3 electrical damage.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Raise your Casting Hand to the sky, then bring it down hard toward the point where the bolt should fall.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

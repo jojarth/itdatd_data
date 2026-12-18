@@ -1,0 +1,44 @@
+---
+datatype: spell
+title: Grant Fervor
+level: 2
+casting: 1 Action · Master · Phase 4
+range: 30 feet
+duration: 1 hour
+shortDescription: Fill your allies with strength beyond their limits.
+classes:
+  - Cleric
+  - Theurge
+  - Paladin
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Grant Fervor">
+
+    <FeatureSection title="Spell Effect">
+        Choose up to three allies within range. Each gains 8 Fervor for the duration.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * Each ally gains 10 Fervor.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * Each ally gains 12 Fervor.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Raise your Casting Hand over your allies and call on your faith to strengthen them.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

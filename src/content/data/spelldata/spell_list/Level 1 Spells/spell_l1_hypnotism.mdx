@@ -5,26 +5,27 @@ level: 1
 casting: 1 Action · Master · Phase 3
 range: 30 feet
 duration: Special, see spell description
-shortDescription: You attempt to facinate creatures.
+shortDescription: You attempt to fascinate creatures.
 classes:
   - Magic-User
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
 import SpellEntry from '../../../../../components/SpellEntry.astro';
 
 <SpellEntry title="Hypnotism">
 
     <FeatureSection title="Spell Effect">
-        You begin to gesture and hum, causing one or more creatures in range of the spell to stop what they are doing, and stand slack-jawed, watching and listening to you. This spell can affect 1d6 Valid Creatures within range, you can chose which Valid Creatures are affected. Each target is allowed to make a Save vs Spell. If they succeed, they are unaffected. If the fail, they stand rooted in the spot, watching you intently, and unable to act. They lose any remaining actions they may have this round.
+        You gesture and hum, and creatures within range stop what they are doing to stand slack-jawed, watching and listening to you. Choose up to 1d6 Valid Creatures within range. Each must make a Save vs Spell. On a failure, it becomes <ConditionLink id="fascinated" />, and must both see and hear you to remain so. It loses any Actions it has left this round.
 
-        Begining on Phase 1 of the next round, you must use 3 Actions to maintain this spell. Failing to do so causes the spell to immediately end. While you maintain the spell, all affected creatures remain affected by the spell, and use all of their actions watching you. You can maintaint this spell a maximum of 2 additional rounds.
+        Beginning in Phase 1 of the next round, you must spend 3 Actions, as your Master Action for the round, to maintain this spell. If you don't, the spell ends. You can maintain it for up to 2 more rounds.
     </FeatureSection>
 
     <FeatureSection title="Creature Interactions">
 
         <FeatureSubsection title="Valid Creatures">
-            * Creatures with the **Animus**, **Elemental**, **Fey**, and **Umbra** keywords are valid creatures.
+            * Creatures with the **Animus**, **Elemental**, **Fey**, or **Umbra** keyword are Valid Creatures.
         </FeatureSubsection>
 
     </FeatureSection>
@@ -32,11 +33,11 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
     <FeatureSection title="Spell Improvements">
 
         <FeatureSubsection title="When you can cast 3rd-level spells">
-            * You can hold this spell an additional 4 rounds.
+            * You can maintain this spell for up to 4 more rounds.
         </FeatureSubsection>
 
         <FeatureSubsection title="When you can cast 5th-level spells">
-            * You can hold this spell an additional 6 rounds, and you roll a 1d8 to determine the number of Valid Creatures you can impact.
+            * You can maintain this spell for up to 6 more rounds, and you can choose up to 1d8 Valid Creatures.
         </FeatureSubsection>
 
     </FeatureSection>

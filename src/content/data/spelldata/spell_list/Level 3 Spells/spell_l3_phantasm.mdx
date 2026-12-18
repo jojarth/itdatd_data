@@ -1,0 +1,34 @@
+---
+datatype: spell
+level: 3
+title: Phantasm
+casting: 1 Action · Master · Phase 4
+range: 60 feet
+duration: Up to 10 minutes
+shortDescription: A full illusion of sight, sound, smell, and heat that everyone can perceive.
+classes:
+  - Magic-User
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Phantasm">
+
+    <FeatureSection title="Spell Effect">
+        Create an illusion that fills up to a 20-foot cube within range. It can include sight, sound, smell, and heat, and every creature nearby perceives it. It can mislead or distract, but it can't deal damage or physically hold anything.
+
+        Beginning in the next round, you must spend 1 Action each round to maintain the illusion. If you don't, the spell ends.
+
+        Saying that you disbelieve the illusion does nothing. When the illusion fails to behave as the real thing would, each creature that sees this makes a Save vs Spell; on a success, it sees through the illusion. A creature that knows the illusion is false can spend 1 Action to point it out, and each creature that hears makes a Save vs Spell. A creature can gain this save only once per casting.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Describe the illusion in a low voice while shaping it in the air with your Casting Hand.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

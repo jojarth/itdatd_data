@@ -1,0 +1,30 @@
+---
+datatype: spell
+level: 2
+title: Victory-Rune
+casting: 1 Minute Ritual
+range: Touch
+duration: Until your next Night's Rest
+shortDescription: A rune on a weapon's hilt makes its blows strike harder.
+classes:
+  - Skald
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Victory-Rune">
+
+    <FeatureSection title="Spell Effect">
+        Carve a rune of victory on one weapon's hilt. For the duration, that weapon's damage dice are 1 step higher, whoever wields it.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Cut the rune into the hilt, name the god of victory twice, and grip the weapon.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

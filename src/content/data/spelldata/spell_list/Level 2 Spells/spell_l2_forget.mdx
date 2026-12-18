@@ -1,0 +1,43 @@
+---
+datatype: spell
+title: Forget
+level: 2
+casting: 1 Action · Master · Phase 4
+range: 30 feet
+duration: Instantaneous
+shortDescription: A creature forgets the last minute.
+classes:
+  - Magic-User
+  - Bard
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Forget">
+
+    <FeatureSection title="Spell Effect">
+        Choose one creature within range. It must make a Save vs Spell. On a failure, it forgets everything that happened in the last minute. It doesn't notice the gap unless something points it out.
+    </FeatureSection>
+
+    <FeatureSection title="Spell Improvements">
+
+        <FeatureSubsection title="When you can cast 3rd-level spells">
+            * The creature forgets the last 10 minutes.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="When you can cast 5th-level spells">
+            * The creature forgets the last hour.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Pass your Casting Hand before the creature's eyes, close it, and whisper a word of forgetting.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

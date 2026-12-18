@@ -1,0 +1,33 @@
+---
+datatype: spell
+title: Lesser Restoration
+level: 2
+casting: 1 Action · Master · Phase 4
+range: Touch
+duration: Instantaneous
+shortDescription: End blindness, deafness, paralysis, or fascination caused by magic.
+classes:
+  - Cleric
+  - Theurge
+  - Paladin
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+import ConditionLink from '../../../../../components/conditions/ConditionLink.astro';
+
+<SpellEntry title="Lesser Restoration">
+
+    <FeatureSection title="Spell Effect">
+        Touch one creature. This spell ends each of the following conditions on it, if a spell or other magical effect caused it: <ConditionLink id="blinded" />, <ConditionLink id="deafened" />, <ConditionLink id="paralyzed" />, and <ConditionLink id="fascinated" />. It can't restore what an injury took, or what a creature was born without.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            Lay your Casting Hand on the creature's brow and speak a short prayer of restoring.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

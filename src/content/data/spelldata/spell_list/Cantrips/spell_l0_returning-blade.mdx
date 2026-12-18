@@ -1,0 +1,31 @@
+---
+datatype: spell
+title: Returning Blade
+level: 0
+casting: Weapon
+range: Weapon
+duration: Instantaneous
+shortDescription: Your thrown weapon flies back to your hand.
+classes:
+  - Magic-User
+  - Druid
+---
+import FeatureSection from '../../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
+import SpellEntry from '../../../../../components/SpellEntry.astro';
+
+<SpellEntry title="Returning Blade">
+
+    <FeatureSection title="Spell Effect">
+        Cast this cantrip as part of an attack with a thrown weapon. After the attack, the weapon flies back to your hand.
+    </FeatureSection>
+
+    <FeatureSection title="Components">
+
+        <FeatureSubsection title="Casting">
+            As you throw, keep your Casting Hand open and call the weapon back by name.
+        </FeatureSubsection>
+
+    </FeatureSection>
+
+</SpellEntry>

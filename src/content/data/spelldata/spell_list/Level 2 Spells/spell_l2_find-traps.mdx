@@ -3,9 +3,13 @@ datatype: spell
 title: Find Traps
 level: 2
 casting: 1 Action · Master · Phase 4
-range: 60 feet
+range: Self
 duration: 10 minutes
-shortDescription: For the duration sense the presence and direction of traps within 30 feet
+shortDescription: Sense the presence and direction of traps near you.
+classes:
+  - Cleric
+  - Theurge
+  - Paladin
 ---
 import FeatureSection from '../../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../../components/FeatureSubsection.astro';
@@ -14,7 +18,7 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Find Traps">
 
     <FeatureSection title="Spell Effect">
-        For the duration sense the presence and direction of traps within 30 feet. The spell does not explain or disarm them.
+        For the duration, you sense the presence and direction of traps within 30 feet of you. The spell finds only traps that were deliberately set, not natural hazards such as loose stones or rotten floors. It doesn't tell you what a trap does or how to disarm it.
     </FeatureSection>
 
     <FeatureSection title="Components">
