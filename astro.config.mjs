@@ -150,6 +150,7 @@ export default defineConfig({
           collapsed: true,
           items: [
             { label: "Overview", slug: "foliooffiends" },
+            { label: "Reading a Creature", slug: "foliooffiends/00-reading-a-creature" },
             {
               label: "Chapter 01: Essences",
               collapsed: true,

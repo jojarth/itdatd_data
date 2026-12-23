@@ -45,6 +45,7 @@ const fx = (k: string) => traits.map((t: any) => t?.data.effects?.[k]).filter((v
 const noPresenceGrit = fx("noPresenceGrit").some(Boolean);
 const earliestPhase = Math.max(0, ...fx("earliestPhase"));
 const moraleNA = fx("moraleNA").some(Boolean);
+const heroic = fx("heroic").some(Boolean); // most foes die at 0 Grit; Heroic foes use their Hit Points too
 
 // ---- Health ----------------------------------------------------------------
 const g = averageGrit(getProgression(d.class), d.level);
@@ -68,7 +69,7 @@ const health = gritAvg + hp;
   calc.push({ label: "Hit Points", lines: [
     `Heartiness ${A.heartiness}: ${baseHp} Maximum Hit Points.`,
     ...(d.hpBonus ? [`Bonus: ${signed(d.hpBonus)}.`] : []),
-    ov.hp !== undefined ? `Overridden to ${ov.hp}.` : `Total: ${hp}. Health = Grit ${gritAvg} + Hit Points ${hp} = ${health}.`,
+    ov.hp !== undefined ? `Overridden to ${ov.hp}.` : `Total: ${hp}. Total Health = Grit ${gritAvg} + Hit Points ${hp} = ${health}.`,
   ] });
 }
 
@@ -76,16 +77,19 @@ const health = gritAvg + hp;
 const armor = d.armor ? await byLastSegment("armors", d.armor, "armor") : undefined;
 const shield = d.shield ? await byLastSegment("shields", d.shield, "shield") : undefined;
 const agiAC = attr("Agility", A.agility, "Armor Class and Evadable Saves");
-const acNoShield = (armor?.data.ac ?? d.naturalArmor ?? 8) + agiAC + (d.acBonus ?? 0);
+// Worn armor and natural armor never add together: use whichever is higher.
+const bodyAC = d.naturalArmor ?? 8;
+const usesWornArmor = !!armor && armor.data.ac >= bodyAC;
+const acNoShield = (usesWornArmor ? armor!.data.ac : bodyAC) + agiAC + (d.acBonus ?? 0);
 const ac = ov.ac ?? acNoShield + (shield?.data.acBonus ?? 0);
 calc.push({ label: "Armor Class", lines: [
-  armor ? `${armor.data.title.replace(/Armors$/, "Armor")}: AC ${armor.data.ac}.` : d.naturalArmor ? `Natural armor: AC ${d.naturalArmor}.` : "No armor: AC 8.",
+  usesWornArmor ? `${armor!.data.title.replace(/Armors$/, "Armor")}: AC ${armor!.data.ac}.` : d.naturalArmor ? `Natural armor: AC ${d.naturalArmor}.` : "No armor: AC 8.",
   `Agility ${A.agility}: ${signed(agiAC)}.`,
   ...(d.acBonus ? [`Bonus: ${signed(d.acBonus)}.`] : []),
   ...(shield ? [`${shield.data.title}: ${signed(shield.data.acBonus)} (${acNoShield} without it).`] : []),
   ov.ac !== undefined ? `Overridden to ${ov.ac}.` : `Total: ${ac}.`,
 ] });
-const acSources = [armor?.data.title.replace(/Armors$/, "armor").toLowerCase(), d.naturalArmor ? "natural armor" : undefined, shield?.data.title.toLowerCase()].filter(Boolean).join(", ") || "no armor";
+const acSources = [usesWornArmor ? armor!.data.title.replace(/Armors$/, "armor").toLowerCase() : d.naturalArmor ? "natural armor" : undefined, shield?.data.title.toLowerCase()].filter(Boolean).join(", ") || "no armor";
 
 // ---- Evadable saves --------------------------------------------------------
 // Agility's Armor Class adjustment and the shield's AC bonus apply to the roll, so they lower the number needed (never below 2).
@@ -230,9 +234,9 @@ const traitRows = [
   <div class="gameplay-card__body">
   <div class="green-table cc-tbl"><table>
     <thead><tr><th>AC</th><th>Health</th><th>Speed</th><th>Morale</th></tr></thead>
-    <tbody><tr><td>{ac}</td><td>{health}</td><td>{d.speed} ft</td><td>{morale}</td></tr></tbody>
+    <tbody><tr><td>{ac}</td><td>{heroic ? health : gritAvg}</td><td>{d.speed} ft</td><td>{morale}</td></tr></tbody>
   </table></div>
-  <p class="cc-derive"><strong>AC:</strong> {acSources}{shield && <span class="cc-muted"> ({acNoShield} without shield)</span>} · <strong>Grit:</strong> {gritText} · <strong>Hit Points:</strong> {hp}</p>
+  <p class="cc-derive"><strong>AC:</strong> {acSources}{shield && <span class="cc-muted"> ({acNoShield} without shield)</span>} · <strong>Grit:</strong> {gritText} · <strong>Hit Points:</strong> {hp} · <strong>Total Health if {heroic && "not "}Heroic:</strong> {heroic ? gritAvg : health}</p>
   <div class="powder-blue-table cc-tbl"><table>
     <thead><tr><th>Doom</th><th>Device</th><th>Binding</th><th>Breath</th><th>Spell</th></tr></thead>
     <tbody><tr>{[row.saves.doom, row.saves.device, row.saves.binding, row.saves.breath, row.saves.spell].map((save) => <td>{save}{evadeBonus !== 0 && ` (${evadable(save)})`}</td>)}</tr></tbody>
@@ -331,7 +335,7 @@ const traitRows = [
   .cc-card__tag { font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); white-space: nowrap; }
   .cc-card__cost { padding: 0.25rem 0.75rem; font-size: 0.85rem; font-weight: 700; border-bottom: 1px solid var(--sl-color-gray-5); }
   .cc-card__stats { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--sl-color-gray-5); }
-  .cc-card__stats div { padding: 0.2rem 0.75rem; font-size: 0.85rem; }
+  .cc-card__stats div { padding: 0.2rem 0.75rem; font-size: 0.85rem; text-align: center; }
   .cc-card__stats div + div { border-left: 1px solid var(--sl-color-gray-5); }
   .cc-card__stats span { display: block; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sl-color-gray-3); }
   .cc-card__body { padding: 0.35rem 0.75rem 0.45rem; font-size: 0.88rem; }

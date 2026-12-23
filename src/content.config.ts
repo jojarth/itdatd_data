@@ -352,6 +352,7 @@ const creatureTraits = defineCollection({
         immune: z.array(z.string()).optional(),
         conditionImmunities: z.array(reference("conditions")).optional(),
         moraleNA: z.boolean().optional(),
+        heroic: z.boolean().optional(), // Health on the card counts Hit Points as well as Grit
       })
       .optional(),
     sortOrder: z.number().optional(),
