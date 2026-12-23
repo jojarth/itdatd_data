@@ -1,0 +1,72 @@
+---
+title: Commoners and Journeymen
+description: Statistics for ordinary people who aren't adventurers, and the craftsmen among them.
+sidebar:
+  order: 10
+---
+import GameplayCard from '../../../../components/GameplayCard.astro';
+import FeatureSection from '../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../components/FeatureSubsection.astro';
+
+Most people in the world never take up a sword or a spellbook. Farmers, herders, porters, servants, and the torchbearers adventurers hire for a few silver a day are **commoners**. A commoner who has mastered a craft or profession is a **journeyman**. Both use the Commoner table in place of a class.
+
+## The Commoner
+
+A commoner has a level like any other creature, but you set it: commoners don't earn experience. Their level reflects years of hard living, not deeds.
+
+- **Grit:** a commoner's Grit is the total shown for its level. Add the Grit Contribution from its Heartiness and Presence scores, as a classed character does.
+- **Weapons:** a commoner is Familiar with two weapons of its choice, such as a spear and a sling. These are individual weapons, not weapon groups: with a Combat Bonus of +0, that is the most a commoner can be Familiar with.
+- **Keywords:** the Commoner table grants no Archetype keyword.
+- **Experience value:** a commoner is worth 90% less experience than a creature of its level (see the creature's card).
+
+<div class="green-table compact-table">
+
+| **Level** | **Grit** | **Combat** | **Skill** | **Doom** | **Device** | **Binding** | **Breath** | **Spell** |
+|:---------:|:--------:|:----------:|:---------:|:--------:|:----------:|:-----------:|:----------:|:---------:|
+| **1**     | 1        | 0          | +0        | 18       | 18         | 18          | 18         | 19        |
+| **2**     | 2        | 0          | +0        | 18       | 18         | 18          | 18         | 19        |
+| **3**     | 3        | 0          | +0        | 18       | 18         | 18          | 18         | 19        |
+| **4**     | 4        | 0          | +1        | 17       | 17         | 17          | 17         | 18        |
+| **5**     | 5        | 1          | +1        | 17       | 17         | 17          | 17         | 18        |
+| **6**     | 6        | 1          | +1        | 17       | 17         | 17          | 17         | 18        |
+| **7**     | 7        | 1          | +1        | 16       | 16         | 16          | 16         | 17        |
+| **8**     | 8        | 1          | +2        | 16       | 16         | 16          | 16         | 17        |
+| **9**     | 9        | 1          | +2        | 16       | 16         | 16          | 16         | 17        |
+| **10**    | 10       | 2          | +2        | 15       | 15         | 15          | 15         | 16        |
+
+</div>
+
+:::tip[Beyond 5th Level]{icon="information"}
+A commoner without a trade rarely passes 5th level. If one has lived a life that would take it further, it has probably become something else: build it as a classed character instead. Journeymen can reach 10th level.
+:::
+
+## The Journeyman
+
+A journeyman is a commoner with a trade.
+
+<GameplayCard
+  colorSet="fixedfeature"
+  title="Trade"
+  subeyebrow="1st Level Journeyman Feature"
+  headerOrder={['title', 'subeyebrow']}
+  toc
+>
+Choose one trade or profession, such as smith, mason, scribe, herbalist, sailor, or carpenter. You are Eligible for the tasks of your trade, and your training floor for Attribute Tests in it is 10 (see Training Floors in Chapter 01: Core Rules of the Player's Guide).
+
+A journeyman has only one trade.
+
+  <FeatureSection title="Feature Improvements">
+      <FeatureSubsection title="When you Reach 3rd Level">
+        * Your training floor for your trade increases to 11.
+      </FeatureSubsection>
+      <FeatureSubsection title="When you Reach 5th Level">
+        * Your training floor for your trade increases to 12.
+      </FeatureSubsection>
+      <FeatureSubsection title="When you Reach 7th Level">
+        * Your training floor for your trade increases to 13.
+      </FeatureSubsection>
+      <FeatureSubsection title="When you Reach 9th Level">
+        * Your training floor for your trade increases to 14.
+      </FeatureSubsection>
+  </FeatureSection>
+</GameplayCard>

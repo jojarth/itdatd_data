@@ -1,0 +1,350 @@
+---
+// Shows one creature as a Folio card, calculated from its data file.
+// Usage: <CreatureCard id="goblin" />
+// Variants without a new file: <CreatureCard id="goblin" level={2} class="fighter" title="Goblin Veteran" />
+// (level, class and title on the tag replace the file's; lesser classes exist at 1st level only).
+// The creature file (src/content/data/creaturedata) says what the creature is;
+// everything else comes from the class tables on the class pages, the Attributes
+// page, and the weapon, armor, shield, trait and natural-attack data.
+import { getCollection, getEntry, render } from "astro:content";
+import { resolveCreature } from "../../lib/rules/creatureData";
+import { getLevelRow, getProgression, getAttributeTable, lookup, averageGrit, num, type AttributeName } from "../../lib/rules";
+import { BASE_XP, creatureXp, diceForCombatBonus, toSilver, gearValue, parseWeaponDamage, expandDamageType, signed, plusFlat } from "../../lib/rules/creature";
+
+interface Props { id: string; level?: number; class?: string; title?: string; anchor?: boolean | string }
+const { id, level: levelProp, class: classProp, title: titleProp, anchor = true } = Astro.props as Props;
+// The sidebar plugin (remark-gameplay-card-toc.mjs) adds a hidden heading carrying the anchor, and passes anchor="false".
+const showAnchor = anchor !== false && anchor !== "false";
+const resolved = await resolveCreature(id);
+const entry = resolved.entry;
+const d = { ...resolved.data, level: levelProp ?? resolved.data.level, class: classProp ?? resolved.data.class, title: titleProp ?? resolved.data.title };
+const anchorId = levelProp || classProp || titleProp ? `${entry.id}-${d.level}` : entry.id;
+const calc: { label: string; lines: string[] }[] = [];
+const className = d.class.replace(/(^|-)(\w)/g, (_m: string, p: string, c: string) => (p ? "-" : "") + c.toUpperCase());
+const { Content } = await render(entry);
+const ov = d.overrides ?? {};
+
+// ---- Lookups ---------------------------------------------------------------
+const byLastSegment = async (collection: any, key: string, what: string) => {
+  const all = await getCollection(collection);
+  const hit = all.find((e: any) => e.id === key || e.id.split("/").pop() === key);
+  if (!hit) throw new Error(`CreatureCard (${id}): no ${what} "${key}".`);
+  return hit as any;
+};
+const attr = (name: AttributeName, score: number, column: string) => num(lookup(getAttributeTable(name), score, column));
+const A = d.attributes;
+
+// ---- Class row -------------------------------------------------------------
+const row = getLevelRow(d.class, d.level);
+const combat = ov.combat ?? row.combat;
+const skill = ov.skill ?? row.skill;
+
+// ---- Traits ----------------------------------------------------------------
+const traits = await Promise.all(d.traits.map((t: any) => getEntry(t)));
+const fx = (k: string) => traits.map((t: any) => t?.data.effects?.[k]).filter((v: any) => v !== undefined);
+const noPresenceGrit = fx("noPresenceGrit").some(Boolean);
+const earliestPhase = Math.max(0, ...fx("earliestPhase"));
+const moraleNA = fx("moraleNA").some(Boolean);
+
+// ---- Health ----------------------------------------------------------------
+const g = averageGrit(getProgression(d.class), d.level);
+const gritFlat = g.flat + attr("Heartiness", A.heartiness, "Grit Contribution") + (noPresenceGrit ? 0 : attr("Presence", A.presence, "Grit Contribution"));
+const gritDice = g.formula.join(" + ");
+const gritAvg = ov.grit ?? Math.floor(g.average - g.flat + gritFlat);
+const gritText = gritDice ? `${gritDice}${plusFlat(gritFlat)} (${gritAvg})` : `${gritAvg}`;
+const hp = ov.hp ?? num(lookup(getAttributeTable("Heartiness"), A.heartiness, "Maximum Hit Points")) + (d.hpBonus ?? 0);
+const health = gritAvg + hp;
+{
+  const heartG = attr("Heartiness", A.heartiness, "Grit Contribution");
+  const presG = attr("Presence", A.presence, "Grit Contribution");
+  const lines = [
+    gritDice ? `Class table (${className}, ${d.level === 1 ? "level 1" : `levels 1–${d.level}`}): ${gritDice} + ${g.flat}, average ${g.average}.` : `Class table (${className}, level ${d.level}): ${g.flat}.`,
+    `Heartiness ${A.heartiness}: ${signed(heartG)} Grit Contribution.`,
+    noPresenceGrit ? `Presence ${A.presence}: no contribution (Diminished).` : `Presence ${A.presence}: ${signed(presG)} Grit Contribution.`,
+    ov.grit !== undefined ? `Overridden to ${ov.grit}.` : `Total: ${gritText}.`,
+  ];
+  calc.push({ label: "Grit", lines });
+  const baseHp = num(lookup(getAttributeTable("Heartiness"), A.heartiness, "Maximum Hit Points"));
+  calc.push({ label: "Hit Points", lines: [
+    `Heartiness ${A.heartiness}: ${baseHp} Maximum Hit Points.`,
+    ...(d.hpBonus ? [`Bonus: ${signed(d.hpBonus)}.`] : []),
+    ov.hp !== undefined ? `Overridden to ${ov.hp}.` : `Total: ${hp}. Health = Grit ${gritAvg} + Hit Points ${hp} = ${health}.`,
+  ] });
+}
+
+// ---- Armor Class -----------------------------------------------------------
+const armor = d.armor ? await byLastSegment("armors", d.armor, "armor") : undefined;
+const shield = d.shield ? await byLastSegment("shields", d.shield, "shield") : undefined;
+const agiAC = attr("Agility", A.agility, "Armor Class and Evadable Saves");
+const acNoShield = (armor?.data.ac ?? d.naturalArmor ?? 8) + agiAC + (d.acBonus ?? 0);
+const ac = ov.ac ?? acNoShield + (shield?.data.acBonus ?? 0);
+calc.push({ label: "Armor Class", lines: [
+  armor ? `${armor.data.title.replace(/Armors$/, "Armor")}: AC ${armor.data.ac}.` : d.naturalArmor ? `Natural armor: AC ${d.naturalArmor}.` : "No armor: AC 8.",
+  `Agility ${A.agility}: ${signed(agiAC)}.`,
+  ...(d.acBonus ? [`Bonus: ${signed(d.acBonus)}.`] : []),
+  ...(shield ? [`${shield.data.title}: ${signed(shield.data.acBonus)} (${acNoShield} without it).`] : []),
+  ov.ac !== undefined ? `Overridden to ${ov.ac}.` : `Total: ${ac}.`,
+] });
+const acSources = [armor?.data.title.replace(/Armors$/, "armor").toLowerCase(), d.naturalArmor ? "natural armor" : undefined, shield?.data.title.toLowerCase()].filter(Boolean).join(", ") || "no armor";
+
+// ---- Evadable saves --------------------------------------------------------
+// Agility's Armor Class adjustment and the shield's AC bonus apply to the roll, so they lower the number needed (never below 2).
+const shieldEvade = shield?.data.acBonus ?? 0;
+const evadeBonus = agiAC + shieldEvade;
+const evadable = (save: number) => Math.max(2, save - evadeBonus);
+const evadeSources = [`Agility ${signed(agiAC)}`, ...(shield ? [`shield ${signed(shieldEvade)}`] : [])].join(", ");
+if (evadeBonus !== 0) calc.push({ label: "Evadable Saves", lines: [
+  `Agility ${A.agility}: ${signed(agiAC)}.`,
+  ...(shield ? [`${shield.data.title}: ${signed(shieldEvade)}, against effects it can perceive.`] : []),
+  `Total: ${signed(evadeBonus)} to the roll, shown as a ${evadeBonus > 0 ? "lower" : "higher"} number needed (never below 2).`,
+] });
+
+// ---- Attacks ---------------------------------------------------------------
+const ranks = ["Familiar", "Proficient", "Skilled", "Expert", "Master", "Grand Master"];
+const rankKeys: Record<string, string> = { Proficient: "proficient", Skilled: "skilled", Expert: "expert", Master: "master", "Grand Master": "grandmaster" };
+const phase = (speed: number) => Math.max(speed, earliestPhase);
+const abilityBonus = (ability: "Brawn" | "Precision") => ({
+  hit: attr(ability, ability === "Brawn" ? A.brawn : A.precision, "Attack Rolls"),
+  dmg: attr(ability, ability === "Brawn" ? A.brawn : A.precision, "Damage Rolls"),
+});
+const best = (list: ("Brawn" | "Precision")[]) =>
+  list.map((a) => ({ a, ...abilityBonus(a) })).sort((x, y) => y.hit + y.dmg - (x.hit + x.dmg))[0];
+
+const attacks: any[] = [];
+let gearSilver = (armor ? toSilver(armor.data.cost) : 0) + (shield ? toSilver(shield.data.cost) : 0);
+for (const a of d.attacks as any[]) {
+  if ("custom" in a) {
+    const c = a.custom;
+    attacks.push({ title: c.title, tag: `${c.kind} · Special`, cost: c.cost, hit: signed(c.toHit), reachLabel: c.range ? "Range" : "Reach", reach: c.range ?? c.reach ?? "5 ft", damage: c.damage, lines: c.text ? [c.text] : [] });
+    continue;
+  }
+  let title: string, kind: "Melee" | "Ranged", die: string, type: string, speed: number, reach: string, abilities: ("Brawn" | "Precision")[], lines: string[] = [], tag: string;
+  if ("weapon" in a) {
+    const w = await byLastSegment("weapons", a.weapon, "weapon");
+    gearSilver += toSilver(w.data.cost);
+    const props = w.data.properties.map((p: any) => p.id);
+    const dmg = parseWeaponDamage(w.data.damage);
+    title = w.data.title; die = dmg.die; type = dmg.type; speed = w.data.speed;
+    const hasRange = w.data.range && w.data.range !== "-";
+    kind = hasRange && !props.includes("thrown") ? "Ranged" : "Melee";
+    reach = kind === "Ranged" ? `${w.data.range.replace("/", " / ")} ft` : props.includes("reach") ? "10 ft" : "5 ft";
+    abilities = kind === "Ranged" ? ["Precision"] : props.includes("finesse") ? ["Brawn", "Precision"] : ["Brawn"];
+    if (hasRange && props.includes("thrown")) lines.push(`Can be thrown, range ${w.data.range.replace("/", " / ")} ft.`);
+    tag = `${kind} · Weapon${a.rank ? ` · ${a.rank}` : ""}`;
+    if (a.rank) {
+      const upTo = ranks.slice(1, ranks.indexOf(a.rank) + 1);
+      for (const r of upTo) {
+        for (const ref of w.data[rankKeys[r]] ?? []) {
+          const f = await getEntry(ref as any) as any;
+          if (f) lines.push(`**${f.data.title}.** ${f.data.shortDescription}`);
+        }
+      }
+    }
+  } else {
+    const n = (await getEntry(a.attack)) as any;
+    title = n.data.title; kind = n.data.kind; die = n.data.die; type = expandDamageType(n.data.damageType); speed = n.data.speed;
+    reach = kind === "Ranged" ? (n.data.range ?? "") : (n.data.reach ?? "5 ft");
+    abilities = [n.data.ability]; tag = `${kind} · Natural`;
+    if (n.data.cardText) lines.push(n.data.cardText);
+  }
+  const ab = a.ability ? { a: a.ability, ...abilityBonus(a.ability) } : best(abilities);
+  const dice = Math.max(1, diceForCombatBonus(combat) + (a.dice ?? 0));
+  const flat = combat + ab.dmg + (a.damage ?? 0);
+  {
+    const score = ab.a === "Brawn" ? A.brawn : A.precision;
+    const why = a.ability ? "set on the creature" : abilities.length > 1 ? "Finesse: the better of Brawn and Precision" : kind === "Ranged" ? "ranged" : "melee";
+    calc.push({ label: a.name ?? title, lines: [
+      `To hit: Combat Bonus ${signed(combat)} + ${ab.a} ${score} ${signed(ab.hit)} (${why})${a.toHit ? ` + modifier ${signed(a.toHit)}` : ""} = ${signed(combat + ab.hit + (a.toHit ?? 0))}.`,
+      `Dice: Combat Bonus ${signed(combat)} rolls ${diceForCombatBonus(combat)}${a.die ?? die}${a.dice ? `, modifier ${signed(a.dice)} → ${dice}` : ""}${a.die ? ` (die changed from ${die})` : ""}.`,
+      `Damage bonus: Combat Bonus ${signed(combat)} + ${ab.a} ${signed(ab.dmg)}${a.damage ? ` + modifier ${signed(a.damage)}` : ""} = ${signed(flat)}.`,
+      `Phase: Speed ${speed}${earliestPhase > speed ? `, raised to ${earliestPhase} by a trait` : ""}.`,
+    ] });
+  }
+  if (a.note) lines.unshift(a.note);
+  attacks.push({
+    title: a.name ?? title, tag, cost: `1 Action · Master · Phase ${phase(speed)}`,
+    hit: signed(combat + ab.hit + (a.toHit ?? 0)), reachLabel: kind === "Ranged" ? "Range" : "Reach", reach,
+    damage: `${dice}${a.die ?? die}${plusFlat(flat)} ${type}`, lines,
+  });
+}
+
+// ---- Reactions -------------------------------------------------------------
+const reactions: any[] = [];
+if (shield) {
+  const soak = shield.data.blockValue + Math.floor(combat / 2);
+  calc.push({ label: "Shield Block", lines: [`Soak: Block Value ${shield.data.blockValue} + half Combat Bonus (${signed(combat)} → ${Math.floor(combat / 2)}) = ${soak}; Cinematic doubles it to ${soak * 2}.`] });
+  reactions.push({
+    title: "Shield Block", tag: `Reaction · ${shield.data.title}`, cost: "Reaction",
+    soak, against: "All but psychic", brk: `${shield.data.breakDie}, breaks on ${shield.data.breakChance === 1 ? "1" : `1–${shield.data.breakChance}`}`,
+    lines: ["**Trigger:** hit by an attack it can perceive, or damaged by an effect that calls for an evadable save.", `**Cinematic.** Soak ${soak * 2}, no Break Roll; the shield worsens one step.`],
+  });
+}
+
+// ---- Defenses line, XP, gear ------------------------------------------------
+const defenses = [
+  d.resist.length ? `**Resistant:** ${d.resist.join(", ")}` : "",
+  d.immune.length ? `**Immune:** ${d.immune.join(", ")}` : "",
+  d.vulnerable.length ? `**Vulnerable:** ${d.vulnerable.join(", ")}` : "",
+].filter(Boolean);
+const classXp = ["commoner", "journeyman"].includes(d.class) ? -90 : 0;
+const xpPercent = traits.reduce((s: number, t: any) => s + (t?.data.xp ?? 0), 0) + 5 * (d.resist.length + d.immune.length) - 5 * d.vulnerable.length + d.xpMod + classXp;
+const xp = ov.xp ?? creatureXp(d.level, xpPercent);
+{
+  const parts = [
+    ...traits.filter((t: any) => t?.data.xp).map((t: any) => `${t.data.title} ${signed(t.data.xp)}%`),
+    ...(d.resist.length + d.immune.length ? [`${d.resist.length + d.immune.length} resistance/immunity × 5% = ${signed(5 * (d.resist.length + d.immune.length))}%`] : []),
+    ...(d.vulnerable.length ? [`${d.vulnerable.length} vulnerability × 5% = ${signed(-5 * d.vulnerable.length)}%`] : []),
+    ...(classXp ? [`${className} ${classXp}%`] : []),
+    ...(d.xpMod ? [`modifier ${signed(d.xpMod)}%`] : []),
+  ];
+  const mult = Math.min(3, Math.max(0, 1 + xpPercent / 100));
+  calc.unshift({ label: "XP", lines: [
+    `Base XP for level ${d.level}: ${BASE_XP[d.level]?.toLocaleString("en-US")}.`,
+    parts.length ? `Percentages: ${parts.join(", ")} (total ${signed(xpPercent)}%).` : "No percentages.",
+    `${BASE_XP[d.level]} × ${mult.toFixed(2)} = ${(BASE_XP[d.level] * mult).toFixed(1)}, rounded to the nearest ${BASE_XP[d.level] * mult < 100 ? 5 : 50}${ov.xp !== undefined ? `; overridden to ${ov.xp}` : ""} = ${xp}.`,
+  ] });
+}
+const morale = moraleNA ? "N/A" : (d.morale ?? "—");
+const gear = d.showGearValue && gearSilver > 0 ? gearValue(gearSilver) : 0;
+
+const md = (s: string) => s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+const sizeClass = `Level ${d.level} · ${d.size} · ${className}`;
+const traitRows = [
+  ...traits.map((t: any) => ({ tag: "Trait", title: t.data.title, text: t.data.cardText })),
+  ...d.features.map((f: any) => ({ tag: f.tag, title: f.title, text: f.text })),
+];
+---
+
+<div class="creature-card not-content" id={showAnchor ? anchorId : undefined}>
+<aside class="gameplay-card gameplay-card--card-rules gameplay-card--compact">
+  <header class="gameplay-card__header cc-head">
+    <div class="cc-head__row">
+      <h3>{d.title}</h3>
+      <span class="gameplay-card__eyebrow cc-head__class">{sizeClass}</span>
+    </div>
+    <div class="cc-head__row">
+      <span class="cc-head__keywords">{d.keywords.join(" · ")}</span>
+      <span class="cc-head__xp"><strong>{xp.toLocaleString("en-US")} XP</strong>{xpPercent !== 0 && ov.xp === undefined && <span class="cc-muted"> · base {BASE_XP[d.level]?.toLocaleString("en-US")}</span>}</span>
+    </div>
+  </header>
+  <div class="gameplay-card__body">
+  <div class="green-table cc-tbl"><table>
+    <thead><tr><th>AC</th><th>Health</th><th>Speed</th><th>Morale</th></tr></thead>
+    <tbody><tr><td>{ac}</td><td>{health}</td><td>{d.speed} ft</td><td>{morale}</td></tr></tbody>
+  </table></div>
+  <p class="cc-derive"><strong>AC:</strong> {acSources}{shield && <span class="cc-muted"> ({acNoShield} without shield)</span>} · <strong>Grit:</strong> {gritText} · <strong>Hit Points:</strong> {hp}</p>
+  <div class="powder-blue-table cc-tbl"><table>
+    <thead><tr><th>Doom</th><th>Device</th><th>Binding</th><th>Breath</th><th>Spell</th></tr></thead>
+    <tbody><tr>{[row.saves.doom, row.saves.device, row.saves.binding, row.saves.breath, row.saves.spell].map((save) => <td>{save}{evadeBonus !== 0 && ` (${evadable(save)})`}</td>)}</tr></tbody>
+  </table></div>
+  {evadeBonus !== 0 && <p class="cc-derive"><span class="cc-muted">Evadable saves in parentheses: {evadeSources}.</span></p>}
+  <p><strong>Vision:</strong> {d.vision} · <strong>Languages:</strong> {d.languages}{d.otherSpeeds && <> · <strong>Also:</strong> {d.otherSpeeds}</>}</p>
+  {defenses.length > 0 && <p set:html={md(defenses.join(" · "))} />}
+
+  {attacks.length > 0 && (
+    <section class="feature-section feature-section--compact">
+      <header class="feature-section__header"><h5 class="feature-section__title">Attacks</h5></header>
+      <div class="feature-section__body cc-actions">
+        {attacks.map((x) => (
+          <div class="cc-card">
+            <div class="cc-card__head"><span class="cc-card__title">{x.title}</span><span class="cc-card__tag">{x.tag}</span></div>
+            <div class="cc-card__cost">{x.cost}</div>
+            <div class="cc-card__stats"><div><span>To hit</span>{x.hit}</div><div><span>{x.reachLabel}</span>{x.reach}</div><div><span>Damage</span>{x.damage}</div></div>
+            {x.lines.length > 0 && <div class="cc-card__body">{x.lines.map((l: string) => <p set:html={md(l)} />)}</div>}
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {reactions.length > 0 && (
+    <section class="feature-section feature-section--compact">
+      <header class="feature-section__header"><h5 class="feature-section__title">Reactions</h5></header>
+      <div class="feature-section__body cc-actions">
+        {reactions.map((x) => (
+          <div class="cc-card cc-card--react">
+            <div class="cc-card__head"><span class="cc-card__title">{x.title}</span><span class="cc-card__tag">{x.tag}</span></div>
+            <div class="cc-card__cost">{x.cost}</div>
+            <div class="cc-card__stats"><div><span>Soak</span>{x.soak}</div><div><span>Against</span>{x.against}</div><div><span>Break Roll</span>{x.brk}</div></div>
+            <div class="cc-card__body">{x.lines.map((l: string) => <p set:html={md(l)} />)}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {traitRows.length > 0 && (
+    <section class="feature-section feature-section--compact">
+      <header class="feature-section__header"><h5 class="feature-section__title">Traits</h5></header>
+      <div class="feature-section__body">
+        {traitRows.map((t) => <p class="cc-trait"><span class="cc-tag">{t.tag}</span><span><strong>{t.title}.</strong> {t.text}</span></p>)}
+      </div>
+    </section>
+  )}
+
+  <div class="yellow-table cc-tbl"><table>
+    <thead><tr><th>BRN</th><th>HRT</th><th>AGI</th><th>PRC</th><th>LOG</th><th>REA</th><th>SAV</th><th>PRS</th><th>Skill</th></tr></thead>
+    <tbody><tr><td>{A.brawn}</td><td>{A.heartiness}</td><td>{A.agility}</td><td>{A.precision}</td><td>{A.logic}</td><td>{A.reason}</td><td>{A.savvy}</td><td>{A.presence}</td><td>{signed(skill)}</td></tr></tbody>
+  </table></div>
+  <details class="cc-calc">
+    <summary>Foe Calculations</summary>
+    <dl>
+      {calc.map((c) => (<><dt>{c.label}</dt>{c.lines.map((l) => <dd>{l}</dd>)}</>))}
+    </dl>
+  </details>
+  </div>
+</aside>
+<div class="cc-after">
+  {d.numberAppearing && <p><strong>Number Appearing:</strong> {d.numberAppearing}</p>}
+  {(d.treasure || gear > 0) && <p><strong>Treasure:</strong> {d.treasure}{gear > 0 && ` Gear: about ${gear.toLocaleString("en-US")} silver if sold.`}</p>}
+  <Content />
+</div>
+</div>
+
+<style>
+  /* The card opts out of Starlight's content styles (not-content), so every gap is set here. */
+  .creature-card { margin: 1.5rem 0; }
+  .creature-card :global(p) { margin: 0; }
+  .creature-card :global(.gameplay-card) { margin: 0; }
+  .creature-card :global(.cc-tbl) { width: 100%; }
+  .creature-card :global(.cc-tbl > table) { min-width: 0 !important; font-size: 0.85rem; line-height: 1.35; }
+  .creature-card :global(.cc-tbl th) { border-bottom: 1px solid var(--itdatd-table-border); white-space: normal; }
+  .creature-card :global(.cc-tbl td) { white-space: normal; }
+  .creature-card :global(.cc-tbl th + th), .creature-card :global(.cc-tbl td + td) { border-left: 1px solid color-mix(in srgb, var(--itdatd-table-border) 60%, transparent); }
+  .creature-card :global(.cc-tbl > table) { width: 100% !important; table-layout: fixed; display: table; }
+  .creature-card :global(.cc-tbl th), .creature-card :global(.cc-tbl td) { text-align: center; padding: 0.38rem 0.3rem; }
+  .creature-card :global(.cc-tbl th) { font-size: 0.85rem; letter-spacing: 0.03em; }
+  .cc-derive { font-size: 0.9rem; }
+  .cc-head__row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .cc-head__row + .cc-head__row { margin-top: 0.1rem; }
+  .cc-head h3 { margin: 0; }
+  .cc-head__class { margin: 0; white-space: nowrap; }
+  .cc-head__keywords { font-size: 0.85rem; font-style: italic; color: var(--sl-color-gray-2); }
+  .cc-head__xp { font-size: 0.85rem; white-space: nowrap; }
+  .cc-muted { color: var(--sl-color-gray-3); }
+  .cc-actions { display: grid; gap: 0.5rem; }
+  .cc-card { --acc: var(--itdatd-card-rules); border: 1px solid var(--sl-color-gray-5); border-top: 4px solid var(--acc); border-radius: 6px; overflow: hidden; background: var(--sl-color-bg); }
+  .cc-card--react { --acc: #7a5a1f; }
+  :global(:root[data-theme="dark"]) .cc-card--react { --acc: #d9b36a; }
+  .cc-card__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.3rem 0.75rem; background: color-mix(in srgb, var(--acc) 11%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--acc) 30%, transparent); }
+  .cc-card__title { font-family: Georgia, "Times New Roman", serif; font-size: 1.02rem; font-weight: 700; color: var(--acc); }
+  .cc-card__tag { font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); white-space: nowrap; }
+  .cc-card__cost { padding: 0.25rem 0.75rem; font-size: 0.85rem; font-weight: 700; border-bottom: 1px solid var(--sl-color-gray-5); }
+  .cc-card__stats { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--sl-color-gray-5); }
+  .cc-card__stats div { padding: 0.2rem 0.75rem; font-size: 0.85rem; }
+  .cc-card__stats div + div { border-left: 1px solid var(--sl-color-gray-5); }
+  .cc-card__stats span { display: block; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sl-color-gray-3); }
+  .cc-card__body { padding: 0.35rem 0.75rem 0.45rem; font-size: 0.88rem; }
+  .cc-card__body :global(p) { margin: 0; }
+  .cc-card__body :global(p + p) { margin-top: 0.25rem; }
+  .cc-card__stats:last-child { border-bottom: none; }
+  .cc-trait { display: flex; gap: 0.6rem; align-items: baseline; }
+  .cc-tag { font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sl-color-gray-3); border: 1px solid var(--sl-color-gray-5); border-radius: 4px; padding: 0 0.3rem; white-space: nowrap; }
+  .cc-calc { font-size: 0.82rem; border: 1px dashed var(--sl-color-gray-5); border-radius: 5px; padding: 0.2rem 0.75rem; }
+  .cc-calc summary { cursor: pointer; color: var(--sl-color-gray-3); font-weight: 600; }
+  .cc-calc dl { margin: 0.3rem 0 0.4rem; }
+  .cc-calc dt { font-weight: 700; margin-top: 0.35rem; }
+  .cc-calc dd { margin: 0 0 0 1rem; }
+  .cc-after { display: grid; gap: 0.4rem; margin-top: 0.5rem; }
+  .cc-after :global(p) { margin: 0; }
+</style>

@@ -25,16 +25,27 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Cure Light Wounds">
 
     <FeatureSection title="Spell Effect">
-        Touch a nearby Valid Creature. The target regains 1d8 + 3 Grit.
+        This spell can be cast in two different ways. Choose how you cast it each time you use the spell.
+
+        <FeatureSubsection title="Heal the Living">
+            Touch a nearby Valid Creature. It regains 1d6 + 2 Grit.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="Harm the Severed">
+            Touch a nearby Valid Creature. It must make a Save vs Spell. On a failure, it takes 2d8 + 1 points of Sacred damage. On a success, it takes no damage.
+        </FeatureSubsection>
 
         <SpellOpposition />
     </FeatureSection>
 
     <FeatureSection title="Creature Interactions">
 
-        <FeatureSubsection title="Valid Creatures">
+        <FeatureSubsection title="Valid Creatures: Heal the Living">
             * A creature with the **Aeon**, **Animus**, **Cosmic**, or **Fey** keyword is a Valid Creature.
-            * A creature with the **Necros** or **Umbra** keyword is a Valid Creature. However, it is entitled to a Saving Throw vs Spell. On a success, nothing happens. On a failure, it suffers 1d8 + 3 points of Sacred damage instead of regaining Grit.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="Valid Creatures: Harm the Severed">
+            * A creature with the **Necros** or **Umbra** keyword is a Valid Creature.
         </FeatureSubsection>
 
     </FeatureSection>
@@ -42,11 +53,11 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
     <FeatureSection title="Spell Improvements">
 
         <FeatureSubsection title="When you can cast 3rd-level spells">
-            * Increase the healing provided, as well as the damage to **Necros** and **Umbra** creatures, to 1d8 + 5.
+            * Heal the Living restores 1d6 + 3 Grit, and Harm the Severed deals 3d8 + 1 Sacred damage.
         </FeatureSubsection>
 
         <FeatureSubsection title="When you can cast 5th-level spells">
-            * Increase the healing provided, as well as the damage to **Necros** and **Umbra** creatures, to 1d8 + 7.
+            * Heal the Living restores 1d6 + 4 Grit, and Harm the Severed deals 4d8 + 1 Sacred damage.
         </FeatureSubsection>
 
     </FeatureSection>
@@ -68,16 +79,27 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Inflict Light Wounds" variant="reverse" metadata={props.reverseMetadata}>
 
     <FeatureSection title="Spell Effect">
-        Touch a nearby Valid Creature. The target suffers 1d8 + 3 points of Profane damage. The target is entitled to a Save vs Spell. On a success, it takes no damage.
+        This spell can be cast in two different ways. Choose how you cast it each time you use the spell.
+
+        <FeatureSubsection title="Harm the Living">
+            Touch a nearby Valid Creature. It must make a Save vs Spell. On a failure, it takes 2d8 + 1 points of Profane damage. On a success, it takes no damage.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="Heal the Severed">
+            Touch a nearby Valid Creature. It regains 1d6 + 2 Grit.
+        </FeatureSubsection>
 
         <SpellOpposition reverse />
     </FeatureSection>
 
     <FeatureSection title="Creature Interactions">
 
-        <FeatureSubsection title="Valid Creatures">
+        <FeatureSubsection title="Valid Creatures: Harm the Living">
             * A creature with the **Aeon**, **Animus**, **Cosmic**, or **Fey** keyword is a Valid Creature.
-            * A creature with the **Necros** or **Umbra** keyword is a Valid Creature. Instead of suffering damage, it regains 1d8 + 3 Grit. Such creatures do not require a Saving Throw to gain this benefit.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="Valid Creatures: Heal the Severed">
+            * A creature with the **Necros** or **Umbra** keyword is a Valid Creature.
         </FeatureSubsection>
 
     </FeatureSection>
@@ -85,11 +107,11 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
     <FeatureSection title="Spell Improvements">
 
         <FeatureSubsection title="When you can cast 3rd-level spells">
-            * Increase the damage dealt, as well as the healing to **Necros** and **Umbra** creatures, to 1d8 + 5.
+            * Harm the Living deals 3d8 + 1 Profane damage, and Heal the Severed restores 1d6 + 3 Grit.
         </FeatureSubsection>
 
         <FeatureSubsection title="When you can cast 5th-level spells">
-            * Increase the damage dealt, as well as the healing to **Necros** and **Umbra** creatures, to 1d8 + 7.
+            * Harm the Living deals 4d8 + 1 Profane damage, and Heal the Severed restores 1d6 + 4 Grit.
         </FeatureSubsection>
 
     </FeatureSection>

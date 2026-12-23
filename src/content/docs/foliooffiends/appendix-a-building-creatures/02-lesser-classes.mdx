@@ -1,0 +1,131 @@
+---
+title: Lesser Classes
+description: The Footman, Skulker, Hedge-Wizard, and Hedge-Priest, for 1st-level creatures who fight like a class but aren't destined for one.
+sidebar:
+  order: 20
+---
+import GameplayCard from '../../../../components/GameplayCard.astro';
+import FeatureSection from '../../../../components/FeatureSection.astro';
+import FeatureSubsection from '../../../../components/FeatureSubsection.astro';
+
+Not every armed creature is a Fighter. The goblin in the warband, the cutpurse in the alley, the village wise-woman, and the cult's lowest acolyte fight and cast like the classes in the Player's Guide, but without the training that makes those classes what they are. The four **lesser classes** are for them.
+
+## How Lesser Classes Work
+
+- **1st level only.** A lesser class exists only at 1st level. A creature of 2nd level or higher uses the full class instead: a goblin warrior is a Footman, but its chieftain might be a 3rd-level Fighter.
+- **Each follows a full class.** The Footman follows the Fighter, the Skulker the Thief, the Hedge-Wizard the Magic-User, and the Hedge-Priest the Theurge. Its saving throws are one worse than that class's at 1st level, and it has none of that class's features except as listed below.
+- **Grit and attributes.** A lesser class has the Grit shown, plus the Grit Contribution from its Heartiness and Presence scores, as a classed character does.
+- **Keywords.** A lesser class grants the same Archetype keyword as the class it follows.
+- **Promotion.** When a creature with a lesser class earns enough experience to reach 2nd level in the full class, it instead becomes a 1st-level character of that class, and its experience total drops to 0. Recalculate its Grit for the new class. A henchman promoted this way ends up a level behind those who started as a full class.
+
+<div class="green-table compact-table">
+
+| **Class** | **Follows** | **Grit** | **Combat** | **Skill** | **Doom** | **Device** | **Binding** | **Breath** | **Spell** |
+|:----------|:-----------:|:--------:|:----------:|:---------:|:--------:|:----------:|:-----------:|:----------:|:---------:|
+| **Footman**      | Fighter    | 3       | +2 | +0 | 15 | 16 | 15 | 16 | 16 |
+| **Skulker**      | Thief      | 1       | +2 | +1 | 17 | 16 | 17 | 15 | 17 |
+| **Hedge-Wizard** | Magic-User | 1       | +1 | +1 | 17 | 16 | 17 | 16 | 15 |
+| **Hedge-Priest** | Theurge    | 1       | +1 | +1 | 17 | 16 | 16 | 17 | 15 |
+
+</div>
+
+## The Lesser Classes
+
+<GameplayCard
+  colorSet="fixedfeature"
+  title="Footman"
+  subeyebrow="Lesser Class · Follows the Fighter"
+  headerOrder={['title', 'subeyebrow']}
+  toc
+>
+Levies with some drilling, warband rank-and-file, a merchant's hired guards.
+
+  <FeatureSection title="Proficiencies">
+    <FeatureSubsection title="Armor and Shields">
+      Light and medium armor; all shields except body shields.
+    </FeatureSubsection>
+    <FeatureSubsection title="Weapons">
+      Familiar with three weapon groups or single exotic weapons from the Fighter's list, chosen for the creature.
+    </FeatureSubsection>
+  </FeatureSection>
+</GameplayCard>
+
+<GameplayCard
+  colorSet="fixedfeature"
+  title="Skulker"
+  subeyebrow="Lesser Class · Follows the Thief"
+  headerOrder={['title', 'subeyebrow']}
+  toc
+>
+Cutpurses, lookouts, ambushers, and the knife in the dark.
+
+  <FeatureSection title="Proficiencies">
+    <FeatureSubsection title="Armor and Shields">
+      Light armor; bucklers.
+    </FeatureSubsection>
+    <FeatureSubsection title="Weapons">
+      Familiar with three weapon groups or single exotic weapons from the Thief's list, chosen for the creature.
+    </FeatureSubsection>
+  </FeatureSection>
+
+  <FeatureSection title="Lesser Backstab">
+  When the Skulker attacks with a one-handed melee weapon or a ranged weapon that lacks the Heavy property, it deals an additional 1d2 Ambush damage if either of the following is true:
+
+  * It holds Combat Supremacy over the target.
+  * The target is adjacent to one of its allies.
+
+  When making a ranged or thrown attack, the target must also be within 30 feet or the weapon's first range increment, whichever is shorter.
+  </FeatureSection>
+</GameplayCard>
+
+<GameplayCard
+  colorSet="fixedfeature"
+  title="Hedge-Wizard"
+  subeyebrow="Lesser Class · Follows the Magic-User"
+  headerOrder={['title', 'subeyebrow']}
+  toc
+>
+Village cunning-folk, a warband's fire-caller, the apprentice who never finished.
+
+  <FeatureSection title="Proficiencies">
+    <FeatureSubsection title="Armor and Shields">
+      None.
+    </FeatureSubsection>
+    <FeatureSubsection title="Weapons">
+      Familiar with *Daggers* and *Staves*.
+    </FeatureSubsection>
+  </FeatureSection>
+
+  <FeatureSection title="Spellcasting">
+  The Hedge-Wizard's spells are **Sorcery**, and it uses the **Free-Hand** casting method. It keeps no spellbook and can't learn new spells. Its card lists its spells, chosen from the Magic-User spell list:
+
+  * **Two 1st-level spells**, each in its own slot. It prepares them and regains its slots as a Magic-User does, during a Safe Rest.
+  * **Two cantrips**, with **three** cantrip casts shared between them, regained after a Night's Rest.
+  </FeatureSection>
+</GameplayCard>
+
+<GameplayCard
+  colorSet="fixedfeature"
+  title="Hedge-Priest"
+  subeyebrow="Lesser Class · Follows the Theurge"
+  headerOrder={['title', 'subeyebrow']}
+  toc
+>
+Shrine-keepers, warband shamans, and the lowest rank of a cult.
+
+  <FeatureSection title="Proficiencies">
+    <FeatureSubsection title="Armor and Shields">
+      None.
+    </FeatureSubsection>
+    <FeatureSubsection title="Weapons">
+      Familiar with *Staves* and *Clubs and Maces*.
+    </FeatureSubsection>
+  </FeatureSection>
+
+  <FeatureSection title="Spellcasting">
+  The Hedge-Priest's spells are **Theurgy**, and it uses the **Devotional** casting method. It can't learn new spells. Its card lists its spells, chosen from the Theurge spell list:
+
+  * **One 1st-level spell**, in its one slot. It prepares it and regains the slot as a Theurge does, during a Safe Rest.
+  * **Two cantrips**, with **three** cantrip casts shared between them, regained after a Night's Rest.
+  </FeatureSection>
+</GameplayCard>

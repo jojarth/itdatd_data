@@ -330,6 +330,158 @@ const actions = defineCollection({
   }),
 });
 
+
+// Creature traits: written once, called by id from creature cards (Folio of Fiends).
+// cardText is the line printed on a creature's card; the body holds the full rules.
+// xp is the trait's experience percentage (e.g. 10 or -10), added to the
+// creature's other percentages. effects are what the card calculates from.
+const creatureTraits = defineCollection({
+  schema: z.object({
+    datatype: z.literal("creature-trait"),
+    title: z.string(),
+    cardText: z.string(),
+    xp: z.number().default(0),
+    // Which creatures may take it, in plain words.
+    validFor: z.string().optional(),
+    effects: z
+      .object({
+        noPresenceGrit: z.boolean().optional(),
+        speed: z.number().optional(),
+        earliestPhase: z.number().optional(),
+        resist: z.array(z.string()).optional(),
+        immune: z.array(z.string()).optional(),
+        conditionImmunities: z.array(reference("conditions")).optional(),
+        moraleNA: z.boolean().optional(),
+      })
+      .optional(),
+    sortOrder: z.number().optional(),
+    tags: z.array(z.string()).optional(),
+  }),
+  loader: glob({
+    base: "./src/content/data/creaturetraitdata",
+    pattern: "**/*.mdx",
+    generateId: preserveMdxId,
+  }),
+});
+
+// Natural attacks shared by many creatures (Bite, Claw, Slam, Gore).
+// The card adds the creature's Combat Bonus and attribute bonus, and sets the
+// number of dice from its Combat Bonus, as for a weapon. Natural attacks always
+// count as Familiar.
+const creatureAttacks = defineCollection({
+  schema: z.object({
+    datatype: z.literal("creature-attack"),
+    title: z.string(),
+    kind: z.enum(["Melee", "Ranged"]),
+    die: z.string().regex(/^d\d+$/),
+    damageType: z.string(),
+    speed: z.number(),
+    reach: z.string().optional(),
+    range: z.string().optional(),
+    ability: z.enum(["Brawn", "Precision"]).default("Brawn"),
+    // Short rider printed on the attack card, if any.
+    cardText: z.string().optional(),
+    sortOrder: z.number().optional(),
+  }),
+  loader: glob({
+    base: "./src/content/data/creatureattackdata",
+    pattern: "**/*.mdx",
+    generateId: preserveMdxId,
+  }),
+});
+
+
+// Creatures (Folio of Fiends). A creature file says what the creature is;
+// <CreatureCard id="..."/> calculates the rest from the class tables, the
+// Attributes page, and the weapon, armor, shield and trait data.
+const attackNumberMods = {
+  toHit: z.number().optional(), // added to the calculated to-hit
+  die: z.string().regex(/^d\d+$/).optional(), // replaces the die type
+  dice: z.number().optional(), // added to the number of dice
+  damage: z.number().optional(), // added to the flat damage bonus
+  ability: z.enum(["Brawn", "Precision"]).optional(), // overrides the attribute used
+  name: z.string().optional(), // shown instead of the weapon or attack name
+  note: z.string().optional(), // a short line printed on the attack card
+};
+const creatureAttack = z.union([
+  z.object({
+    weapon: z.string(),
+    rank: z.enum(["Familiar", "Proficient", "Skilled", "Expert", "Master", "Grand Master"]).optional(),
+    ...attackNumberMods,
+  }),
+  z.object({ attack: reference("creatureAttacks"), ...attackNumberMods }),
+  z.object({
+    custom: z.object({
+      title: z.string(),
+      kind: z.enum(["Melee", "Ranged"]),
+      cost: z.string(),
+      toHit: z.number(),
+      damage: z.string(),
+      reach: z.string().optional(),
+      range: z.string().optional(),
+      text: z.string().optional(),
+    }),
+  }),
+]);
+const creatures = defineCollection({
+  // Every field is optional here so a variant can list only what changes.
+  // A creature file with "extends: goblin" starts from the goblin and replaces
+  // what it lists: attributes merge score by score, lists (attacks, traits...)
+  // replace the whole list, and a value of null removes it (e.g. shield: null).
+  // The card checks that the finished creature has every required field.
+  schema: z.object({
+    datatype: z.literal("creature"),
+    extends: z.string().optional(),
+    title: z.string().optional(),
+    level: z.number().int().min(1).optional(),
+    size: z.enum(["Fine", "Diminutive", "Tiny", "Small", "Medium", "Large", "Huge", "Gargantuan", "Colossal"]).optional(),
+    // A class page id (fighter, magic-user...), a lesser class (footman, skulker,
+    // hedge-wizard, hedge-priest), or beast, monster, commoner, journeyman.
+    class: z.string().optional(),
+    keywords: z.array(z.string()).optional(),
+    attributes: z
+      .object({
+        brawn: z.number(), heartiness: z.number(), agility: z.number(), precision: z.number(),
+        logic: z.number(), reason: z.number(), savvy: z.number(), presence: z.number(),
+      })
+      .partial()
+      .optional(),
+    speed: z.number().optional(),
+    otherSpeeds: z.string().nullable().optional(), // e.g. "climb 20 ft"
+    vision: z.string().optional(),
+    languages: z.string().optional(),
+    morale: z.union([z.number(), z.literal("N/A")]).nullable().optional(),
+    armor: z.string().nullable().optional(), // armor id, e.g. munition-light-armor
+    shield: z.string().nullable().optional(), // shield id, e.g. metal-medium-shield
+    naturalArmor: z.number().nullable().optional(), // base AC instead of 8 when unarmored (hide, scales)
+    acBonus: z.number().nullable().optional(),
+    hpBonus: z.number().nullable().optional(), // e.g. Tough to Kill
+    traits: z.array(reference("creatureTraits")).optional(),
+    resist: z.array(z.string()).optional(),
+    immune: z.array(z.string()).optional(),
+    vulnerable: z.array(z.string()).optional(),
+    attacks: z.array(creatureAttack).optional(),
+    // Class features or one-off abilities printed under Traits.
+    features: z.array(z.object({ title: z.string(), text: z.string(), tag: z.string().default("Class Feature") })).optional(),
+    xpMod: z.number().optional(), // extra XP percentage
+    numberAppearing: z.string().nullable().optional(),
+    treasure: z.string().nullable().optional(),
+    showGearValue: z.boolean().optional(),
+    // Replace any calculated value outright.
+    overrides: z
+      .object({
+        ac: z.number(), grit: z.number(), hp: z.number(), xp: z.number(), combat: z.number(), skill: z.number(),
+      })
+      .partial()
+      .optional(),
+  }),
+  loader: glob({
+    base: "./src/content/data/creaturedata",
+    pattern: "**/*.mdx",
+    generateId: preserveMdxId,
+  }),
+});
+
 export const collections = {
   docs: defineCollection({
     loader: docsLoader(),
@@ -360,4 +512,7 @@ export const collections = {
   injuries,
   injuryTables,
   actions,
+  creatureTraits,
+  creatureAttacks,
+  creatures,
 };

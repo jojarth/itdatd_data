@@ -2,10 +2,10 @@
 datatype: spell
 title: Prayer
 level: 3
-casting: 1 Action · Master · Phase 4
+casting: 3 Actions · Master · Phase 4
 range: 30 feet
-duration: Up to 1 minute
-shortDescription: While you lead the prayer, you and your allies roll twice for Saving Throws.
+duration: 1 minute
+shortDescription: You lead a prayer, and you and your allies gain a +2 Magic Bonus to Saving Throws.
 classes:
   - Cleric
   - Theurge
@@ -19,9 +19,7 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Prayer">
 
     <FeatureSection title="Spell Effect">
-        You lead your allies in prayer. For the duration, you and each ally within range who can hear you roll twice for each Saving Throw and use the better result.
-
-        Beginning in the next round, you must spend 1 Action each round to keep praying. If you don't, or if you can't be heard, the spell ends.
+        You lead your allies in prayer. You and each ally within range who can hear you gain a +2 Magic Bonus to Saving Throws for the duration.
     </FeatureSection>
 
     <FeatureSection title="Spell Improvements">

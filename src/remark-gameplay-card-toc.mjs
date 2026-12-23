@@ -31,6 +31,37 @@ const DATA_CARDS = {
   },
 };
 
+// Creature cards (Folio of Fiends) always get a table-of-contents entry, no
+// toc attribute needed, so every foe on a family page shows in the right sidebar.
+const CREATURE_DIR = path.resolve(process.cwd(), 'src/content/data/creaturedata');
+
+function expandCreatureCard(child) {
+  const id = getStringAttribute(child, 'id');
+  if (!id) return undefined;
+  const file = path.join(CREATURE_DIR, `${id}.mdx`);
+  if (!fs.existsSync(file)) return undefined;
+  // Follow "extends" for a title and level the variant doesn't set itself.
+  let fileTitle, fileLevel, current = id;
+  for (let hops = 0; current && hops < 10; hops += 1) {
+    const f = path.join(CREATURE_DIR, `${current}.mdx`);
+    if (!fs.existsSync(f)) break;
+    const fm = fs.readFileSync(f, 'utf8').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
+    fileTitle ??= fm.match(/^title:\s*["']?(.*?)["']?\s*$/m)?.[1];
+    const lv = fm.match(/^level:\s*(\d+)/m)?.[1];
+    if (fileLevel === undefined && lv) fileLevel = Number(lv);
+    current = fm.match(/^extends:\s*["']?(.*?)["']?\s*$/m)?.[1];
+  }
+  fileTitle ??= id;
+  fileLevel ??= 1;
+  const title = getStringAttribute(child, 'title') ?? fileTitle;
+  const isVariant = Boolean(getAttribute(child, 'level') || getAttribute(child, 'class') || getAttribute(child, 'title'));
+  const level = getPositiveIntegerAttribute(child, 'level', fileLevel);
+  const anchorId = isVariant ? `${id}-${level}` : id;
+  child.attributes = child.attributes.filter((a) => a.name !== 'anchor' && a.name !== 'toc');
+  child.attributes.push(stringAttribute('anchor', 'false'));
+  return [tocHeading(title, getNumericAttribute(child, 'tocDepth', 2), anchorId), child];
+}
+
 function dataCardFor(name) {
   return Object.values(DATA_CARDS).find((config) => config.card === name || config.list === name);
 }
@@ -212,6 +243,15 @@ function visitChildren(parent) {
 
   for (let index = 0; index < parent.children.length; index += 1) {
     const child = parent.children[index];
+
+    if (child.type === 'mdxJsxFlowElement' && child.name === 'CreatureCard' && getStringAttribute(child, 'toc') !== 'false') {
+      const replacement = expandCreatureCard(child);
+      if (replacement) {
+        parent.children.splice(index, 1, ...replacement);
+        index += replacement.length - 1;
+        continue;
+      }
+    }
 
     const dataCard = child.type === 'mdxJsxFlowElement' ? dataCardFor(child.name) : undefined;
     if (dataCard && hasTruthyAttribute(child, 'toc')) {

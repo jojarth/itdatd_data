@@ -1,0 +1,72 @@
+---
+// Lists every creature card placed on a Chapter 03 page, built automatically.
+// Usage: <CreatureIndex by="level" />  or  <CreatureIndex by="essence" />
+// It reads each <CreatureCard id="..." level={...} class="..." title="..." /> tag
+// on the pages in foliooffiends/03-creatures, so new cards appear here on their own.
+import { getEntry } from "astro:content";
+import { resolveCreature } from "../../lib/rules/creatureData";
+import { creatureXp, creatureXpPercent, ESSENCES, FORMS } from "../../lib/rules/creature";
+
+interface Props { by: "level" | "essence" }
+const { by } = Astro.props as Props;
+
+const pages = import.meta.glob("/src/content/docs/foliooffiends/03-creatures/*.mdx", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+
+type Row = { name: string; family: string; href: string; level: number; essence: string; form: string; xp: number };
+const rows: Row[] = [];
+for (const [path, raw] of Object.entries(pages)) {
+  const slug = path.split("/").pop()!.replace(/\.mdx$/, "");
+  if (slug === "index") continue;
+  const family = raw.match(/^title:\s*(.+)$/m)?.[1].trim() ?? slug;
+  for (const m of raw.matchAll(/<CreatureCard\b([^>]*)\/>/g)) {
+    const attrs = m[1];
+    const get = (k: string) => attrs.match(new RegExp(`${k}=(?:"([^"]*)"|\\{([^}]*)\\})`))?.slice(1).find((v) => v !== undefined);
+    const id = get("id");
+    if (!id) continue;
+    const { entry, data: d } = await resolveCreature(id);
+    const level = get("level") ? parseInt(get("level")!, 10) : d.level;
+    const cls = get("class") ?? d.class;
+    const name = get("title") ?? d.title;
+    const traits = await Promise.all(d.traits.map((t: any) => getEntry(t)));
+    const pct = creatureXpPercent({ ...d, class: cls }, traits.map((t: any) => t?.data.xp ?? 0));
+    const anchor = get("level") || get("class") || get("title") ? `${entry.id}-${level}` : entry.id;
+    rows.push({
+      name, family, href: `/foliooffiends/03-creatures/${slug}/#${anchor}`, level,
+      essence: d.keywords.find((k: string) => ESSENCES.includes(k)) ?? "—",
+      form: d.keywords.filter((k: string) => FORMS.includes(k)).join(", ") || "—",
+      xp: d.overrides?.xp ?? creatureXp(level, pct),
+    });
+  }
+}
+const sorted = rows.sort((a, b) =>
+  by === "level" ? a.level - b.level || a.name.localeCompare(b.name) : a.essence.localeCompare(b.essence) || a.level - b.level || a.name.localeCompare(b.name),
+);
+const groups = new Map<string, Row[]>();
+for (const r of sorted) {
+  const key = by === "level" ? `Level ${r.level}` : r.essence;
+  groups.set(key, [...(groups.get(key) ?? []), r]);
+}
+---
+
+{[...groups].map(([group, list]) => (
+  <>
+    <h3>{group}</h3>
+    <div class="green-table">
+      <table>
+        <thead><tr><th>Creature</th><th>Family</th>{by === "essence" && <th>Level</th>}<th>{by === "level" ? "Essence" : "Form"}</th>{by === "level" && <th>Form</th>}<th>XP</th></tr></thead>
+        <tbody>
+          {list.map((r) => (
+            <tr>
+              <td><a href={r.href}>{r.name}</a></td>
+              <td>{r.family}</td>
+              {by === "essence" && <td>{r.level}</td>}
+              <td>{by === "level" ? r.essence : r.form}</td>
+              {by === "level" && <td>{r.form}</td>}
+              <td>{r.xp.toLocaleString("en-US")}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </>
+))}

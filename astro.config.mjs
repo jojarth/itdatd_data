@@ -157,6 +157,34 @@ export default defineConfig({
                 { autogenerate: { directory: "foliooffiends/01-essences" } },
               ],
             },
+            {
+              label: "Chapter 02: Forms and Species",
+              collapsed: true,
+              items: [
+                { autogenerate: { directory: "foliooffiends/02-forms-and-species" } },
+              ],
+            },
+            {
+              label: "Chapter 03: Creatures A–Z",
+              collapsed: true,
+              items: [
+                { autogenerate: { directory: "foliooffiends/03-creatures" } },
+              ],
+            },
+            {
+              label: "Appendix A: Building Creatures",
+              collapsed: true,
+              items: [
+                { autogenerate: { directory: "foliooffiends/appendix-a-building-creatures" } },
+              ],
+            },
+            {
+              label: "Appendix B: Creature Indexes",
+              collapsed: true,
+              items: [
+                { autogenerate: { directory: "foliooffiends/appendix-b-creature-indexes" } },
+              ],
+            },
           ],
         },
         {

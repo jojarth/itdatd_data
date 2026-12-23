@@ -25,25 +25,35 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Cure Serious Wounds">
 
     <FeatureSection title="Spell Effect">
-        Touch a nearby Valid Creature. The target regains 3d8 + 5 Grit.
+        This spell can be cast in two different ways. Choose how you cast it each time you use the spell.
+
+        <FeatureSubsection title="Heal the Living">
+            Touch a nearby Valid Creature. It regains 3d6 + 3 Grit.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="Harm the Severed">
+            Touch a nearby Valid Creature. It must make a Save vs Spell. On a failure, it takes 5d8 + 3 points of Sacred damage. On a success, it takes no damage.
+        </FeatureSubsection>
 
         <SpellOpposition />
     </FeatureSection>
 
     <FeatureSection title="Creature Interactions">
 
-        <FeatureSubsection title="Valid Creatures">
+        <FeatureSubsection title="Valid Creatures: Heal the Living">
             * A creature with the **Aeon**, **Animus**, **Cosmic**, or **Fey** keyword is a Valid Creature.
-            * A creature with the **Necros** or **Umbra** keyword is a Valid Creature. However, it is entitled to a Saving Throw vs Spell. On a success, nothing happens. On a failure, it suffers 3d8 + 5 points of Sacred damage instead of regaining Grit.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="Valid Creatures: Harm the Severed">
+            * A creature with the **Necros** or **Umbra** keyword is a Valid Creature.
         </FeatureSubsection>
 
     </FeatureSection>
 
     <FeatureSection title="Spell Improvements">
 
-
         <FeatureSubsection title="When you can cast 5th-level spells">
-            * Increase the healing provided, as well as the damage to **Necros** and **Umbra** creatures, to 3d8 + 7.
+            * Heal the Living restores 3d6 + 4 Grit, and Harm the Severed deals 6d8 + 3 Sacred damage.
         </FeatureSubsection>
 
     </FeatureSection>
@@ -65,25 +75,35 @@ import SpellEntry from '../../../../../components/SpellEntry.astro';
 <SpellEntry title="Inflict Serious Wounds" variant="reverse" metadata={props.reverseMetadata}>
 
     <FeatureSection title="Spell Effect">
-        Touch a nearby Valid Creature. The target suffers 3d8 + 5 points of Profane damage. The target is entitled to a Save vs Spell. On a success, it takes no damage.
+        This spell can be cast in two different ways. Choose how you cast it each time you use the spell.
+
+        <FeatureSubsection title="Harm the Living">
+            Touch a nearby Valid Creature. It must make a Save vs Spell. On a failure, it takes 5d8 + 3 points of Profane damage. On a success, it takes no damage.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="Heal the Severed">
+            Touch a nearby Valid Creature. It regains 3d6 + 3 Grit.
+        </FeatureSubsection>
 
         <SpellOpposition reverse />
     </FeatureSection>
 
     <FeatureSection title="Creature Interactions">
 
-        <FeatureSubsection title="Valid Creatures">
+        <FeatureSubsection title="Valid Creatures: Harm the Living">
             * A creature with the **Aeon**, **Animus**, **Cosmic**, or **Fey** keyword is a Valid Creature.
-            * A creature with the **Necros** or **Umbra** keyword is a Valid Creature. Instead of suffering damage, it regains 3d8 + 5 Grit. Such creatures do not require a Saving Throw to gain this benefit.
+        </FeatureSubsection>
+
+        <FeatureSubsection title="Valid Creatures: Heal the Severed">
+            * A creature with the **Necros** or **Umbra** keyword is a Valid Creature.
         </FeatureSubsection>
 
     </FeatureSection>
 
     <FeatureSection title="Spell Improvements">
 
-
         <FeatureSubsection title="When you can cast 5th-level spells">
-            * Increase the damage dealt, as well as the healing to **Necros** and **Umbra** creatures, to 3d8 + 7.
+            * Harm the Living deals 6d8 + 3 Profane damage, and Heal the Severed restores 3d6 + 4 Grit.
         </FeatureSubsection>
 
     </FeatureSection>
