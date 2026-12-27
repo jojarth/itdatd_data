@@ -1,0 +1,23 @@
+---
+datatype: creature
+title: Human Skulker
+level: 1
+size: Medium
+class: skulker
+keywords: [Animus, Humanoid, Human, Adept]
+attributes: { brawn: 9, heartiness: 10, agility: 13, precision: 13, logic: 10, reason: 11, savvy: 12, presence: 9 }
+speed: 25
+languages: Common
+morale: 10
+armor: munition-light-armor
+attacks:
+  - weapon: dagger
+    ambush: { feature: Lesser Backstab, dice: 1d2 }
+  - weapon: sling
+    ambush: { feature: Lesser Backstab, dice: 1d2 }
+features:
+  - title: Lesser Backstab
+    text: Adds 1d2 Ambush damage with any one-handed melee weapon, or any ranged weapon that isn't Heavy.
+numberAppearing: 1d4 (cutpurses), 2d4 (gang).
+treasure: 2d6 silver each.
+---

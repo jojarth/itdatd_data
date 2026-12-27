@@ -1,0 +1,22 @@
+---
+datatype: creature
+title: Zombie
+level: 2
+size: Medium
+class: monster
+keywords: [Necros, Humanoid, Zombie]
+attributes: { brawn: 14, heartiness: 14, agility: 6, precision: 6, logic: 1, reason: 5, savvy: 1, presence: 4 }
+speed: 15
+vision: Infravision
+traits: [mindless, shambling]
+attacks:
+  - attack: slam
+  - attack: bite
+    note: Carries Grave Rot (see below).
+features:
+  - title: Grave Rot
+    tag: Disease
+    text: "After the fight, each creature bitten by a zombie makes one Save vs Doom, however many times it was bitten. On a failure, it contracts Grave Rot at stage 1 (see the Cause Disease spell)."
+numberAppearing: 1d6 (crypt), 3d6 (plague pit).
+treasure: 1d6 silver in grave goods each.
+---

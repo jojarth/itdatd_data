@@ -53,9 +53,17 @@ export const signed = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
 export const plusFlat = (n: number) => (n === 0 ? "" : n > 0 ? ` + ${n}` : ` − ${Math.abs(n)}`);
 
 /** A creature's total XP percentage: traits, +5% per resistance or immunity, -5% per vulnerability, xpMod, and -90% for Commoners and Journeymen. */
-export function creatureXpPercent(d: { class: string; resist: string[]; immune: string[]; vulnerable: string[]; xpMod: number }, traitXp: number[]): number {
+export function creatureXpPercent(d: { class: string; resist: string[]; immune: string[]; vulnerable: string[]; xpMod: number }, traitXp: number[], sizeXp = 0): number {
   const classXp = ["commoner", "journeyman"].includes(d.class) ? -90 : 0;
-  return traitXp.reduce((a, b) => a + b, 0) + 5 * (d.resist.length + d.immune.length) - 5 * d.vulnerable.length + d.xpMod + classXp;
+  return traitXp.reduce((a, b) => a + b, 0) + 5 * (d.resist.length + d.immune.length) - 5 * d.vulnerable.length + d.xpMod + classXp + sizeXp;
+}
+
+/** Moves a die along the damage dice steps (Chapter 08, Damage). Steps past either end are lost. "1" means a flat 1 per die. */
+const DIE_STEPS = ["1", "d2", "d4", "d6", "d8", "d10", "d12"];
+export function stepDie(die: string, steps: number): string {
+  const i = DIE_STEPS.indexOf(die);
+  if (i < 0 || !steps) return die;
+  return DIE_STEPS[Math.min(DIE_STEPS.length - 1, Math.max(0, i + steps))];
 }
 
 export const ESSENCES = ["Aeon", "Animus", "Cosmic", "Fey", "Construct", "Elemental", "Necros", "Umbra"];

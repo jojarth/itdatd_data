@@ -8,8 +8,8 @@
 // page, and the weapon, armor, shield, trait and natural-attack data.
 import { getCollection, getEntry, render } from "astro:content";
 import { resolveCreature } from "../../lib/rules/creatureData";
-import { getLevelRow, getProgression, getAttributeTable, lookup, averageGrit, num, type AttributeName } from "../../lib/rules";
-import { BASE_XP, creatureXp, diceForCombatBonus, toSilver, gearValue, parseWeaponDamage, expandDamageType, signed, plusFlat } from "../../lib/rules/creature";
+import { getLevelRow, getProgression, getSizeRow, getAttributeTable, lookup, averageGrit, num, type AttributeName } from "../../lib/rules";
+import { BASE_XP, creatureXp, diceForCombatBonus, stepDie, toSilver, gearValue, parseWeaponDamage, expandDamageType, signed, plusFlat } from "../../lib/rules/creature";
 
 interface Props { id: string; level?: number; class?: string; title?: string; anchor?: boolean | string }
 const { id, level: levelProp, class: classProp, title: titleProp, anchor = true } = Astro.props as Props;
@@ -34,6 +34,9 @@ const byLastSegment = async (collection: any, key: string, what: string) => {
 const attr = (name: AttributeName, score: number, column: string) => num(lookup(getAttributeTable(name), score, column));
 const A = d.attributes;
 
+// ---- Size (Building Creatures page) ----------------------------------------
+const sz = getSizeRow(d.size);
+
 // ---- Class row -------------------------------------------------------------
 const row = getLevelRow(d.class, d.level);
 const combat = ov.combat ?? row.combat;
@@ -41,7 +44,12 @@ const skill = ov.skill ?? row.skill;
 
 // ---- Traits ----------------------------------------------------------------
 const traits = await Promise.all(d.traits.map((t: any) => getEntry(t)));
-const fx = (k: string) => traits.map((t: any) => t?.data.effects?.[k]).filter((v: any) => v !== undefined);
+// Essence traits come from the creature's Essence keyword, not from its file.
+const essenceTraits = (await getCollection("creatureTraits"))
+  .filter((t: any) => (t.data.essences ?? []).some((e: string) => d.keywords.includes(e)))
+  .sort((a: any, b: any) => (a.data.sortOrder ?? 0) - (b.data.sortOrder ?? 0));
+const essenceName = ["Aeon", "Animus", "Cosmic", "Fey", "Construct", "Elemental", "Necros", "Umbra"].find((e) => d.keywords.includes(e)) ?? "Essence";
+const fx = (k: string) => [...traits, ...essenceTraits].map((t: any) => t?.data.effects?.[k]).filter((v: any) => v !== undefined);
 const noPresenceGrit = fx("noPresenceGrit").some(Boolean);
 const earliestPhase = Math.max(0, ...fx("earliestPhase"));
 const moraleNA = fx("moraleNA").some(Boolean);
@@ -49,11 +57,11 @@ const heroic = fx("heroic").some(Boolean); // most foes die at 0 Grit; Heroic fo
 
 // ---- Health ----------------------------------------------------------------
 const g = averageGrit(getProgression(d.class), d.level);
-const gritFlat = g.flat + attr("Heartiness", A.heartiness, "Grit Contribution") + (noPresenceGrit ? 0 : attr("Presence", A.presence, "Grit Contribution"));
+const gritFlat = g.flat + attr("Heartiness", A.heartiness, "Grit Contribution") + (noPresenceGrit ? 0 : attr("Presence", A.presence, "Grit Contribution")) + sz.grit;
 const gritDice = g.formula.join(" + ");
-const gritAvg = ov.grit ?? Math.floor(g.average - g.flat + gritFlat);
+const gritAvg = ov.grit ?? Math.max(1, Math.floor(g.average - g.flat + gritFlat));
 const gritText = gritDice ? `${gritDice}${plusFlat(gritFlat)} (${gritAvg})` : `${gritAvg}`;
-const hp = ov.hp ?? num(lookup(getAttributeTable("Heartiness"), A.heartiness, "Maximum Hit Points")) + (d.hpBonus ?? 0);
+const hp = ov.hp ?? Math.max(1, num(lookup(getAttributeTable("Heartiness"), A.heartiness, "Maximum Hit Points")) + (d.hpBonus ?? 0) + sz.hp);
 const health = gritAvg + hp;
 {
   const heartG = attr("Heartiness", A.heartiness, "Grit Contribution");
@@ -62,6 +70,7 @@ const health = gritAvg + hp;
     gritDice ? `Class table (${className}, ${d.level === 1 ? "level 1" : `levels 1–${d.level}`}): ${gritDice} + ${g.flat}, average ${g.average}.` : `Class table (${className}, level ${d.level}): ${g.flat}.`,
     `Heartiness ${A.heartiness}: ${signed(heartG)} Grit Contribution.`,
     noPresenceGrit ? `Presence ${A.presence}: no contribution (Diminished).` : `Presence ${A.presence}: ${signed(presG)} Grit Contribution.`,
+    ...(sz.grit ? [`Size ${d.size}: ${signed(sz.grit)}${sz.grit < 0 ? " (never below 1)" : ""}.`] : []),
     ov.grit !== undefined ? `Overridden to ${ov.grit}.` : `Total: ${gritText}.`,
   ];
   calc.push({ label: "Grit", lines });
@@ -69,6 +78,7 @@ const health = gritAvg + hp;
   calc.push({ label: "Hit Points", lines: [
     `Heartiness ${A.heartiness}: ${baseHp} Maximum Hit Points.`,
     ...(d.hpBonus ? [`Bonus: ${signed(d.hpBonus)}.`] : []),
+    ...(sz.hp ? [`Size ${d.size}: ${signed(sz.hp)}${sz.hp < 0 ? " (never below 1)" : ""}.`] : []),
     ov.hp !== undefined ? `Overridden to ${ov.hp}.` : `Total: ${hp}. Total Health = Grit ${gritAvg} + Hit Points ${hp} = ${health}.`,
   ] });
 }
@@ -94,12 +104,13 @@ const acSources = [usesWornArmor ? armor!.data.title.replace(/Armors$/, "armor")
 // ---- Evadable saves --------------------------------------------------------
 // Agility's Armor Class adjustment and the shield's AC bonus apply to the roll, so they lower the number needed (never below 2).
 const shieldEvade = shield?.data.acBonus ?? 0;
-const evadeBonus = agiAC + shieldEvade;
+const evadeBonus = agiAC + shieldEvade + sz.evade;
 const evadable = (save: number) => Math.max(2, save - evadeBonus);
-const evadeSources = [`Agility ${signed(agiAC)}`, ...(shield ? [`shield ${signed(shieldEvade)}`] : [])].join(", ");
+const evadeSources = [`Agility ${signed(agiAC)}`, ...(shield ? [`shield ${signed(shieldEvade)}`] : []), ...(sz.evade ? [`size ${signed(sz.evade)}`] : [])].join(", ");
 if (evadeBonus !== 0) calc.push({ label: "Evadable Saves", lines: [
   `Agility ${A.agility}: ${signed(agiAC)}.`,
   ...(shield ? [`${shield.data.title}: ${signed(shieldEvade)}, against effects it can perceive.`] : []),
+  ...(sz.evade ? [`Size ${d.size}: ${signed(sz.evade)}.`] : []),
   `Total: ${signed(evadeBonus)} to the roll, shown as a ${evadeBonus > 0 ? "lower" : "higher"} number needed (never below 2).`,
 ] });
 
@@ -122,12 +133,13 @@ for (const a of d.attacks as any[]) {
     attacks.push({ title: c.title, tag: `${c.kind} · Special`, cost: c.cost, hit: signed(c.toHit), reachLabel: c.range ? "Range" : "Reach", reach: c.range ?? c.reach ?? "5 ft", damage: c.damage, lines: c.text ? [c.text] : [] });
     continue;
   }
-  let title: string, kind: "Melee" | "Ranged", die: string, type: string, speed: number, reach: string, abilities: ("Brawn" | "Precision")[], lines: string[] = [], tag: string;
+  let title: string, kind: "Melee" | "Ranged", die: string, type: string, speed: number, reach: string, abilities: ("Brawn" | "Precision")[], lines: string[] = [], tag: string, actionCost = 1, treacherous = false;
   if ("weapon" in a) {
     const w = await byLastSegment("weapons", a.weapon, "weapon");
     gearSilver += toSilver(w.data.cost);
     const props = w.data.properties.map((p: any) => p.id);
     const dmg = parseWeaponDamage(w.data.damage);
+    treacherous = props.includes("treacherous");
     title = w.data.title; die = dmg.die; type = dmg.type; speed = w.data.speed;
     const hasRange = w.data.range && w.data.range !== "-";
     kind = hasRange && !props.includes("thrown") ? "Ranged" : "Melee";
@@ -146,7 +158,7 @@ for (const a of d.attacks as any[]) {
     }
   } else {
     const n = (await getEntry(a.attack)) as any;
-    title = n.data.title; kind = n.data.kind; die = n.data.die; type = expandDamageType(n.data.damageType); speed = n.data.speed;
+    title = n.data.title; kind = n.data.kind; die = n.data.die; type = expandDamageType(n.data.damageType); speed = n.data.speed; actionCost = n.data.actions ?? 1;
     reach = kind === "Ranged" ? (n.data.range ?? "") : (n.data.reach ?? "5 ft");
     abilities = [n.data.ability]; tag = `${kind} · Natural`;
     if (n.data.cardText) lines.push(n.data.cardText);
@@ -154,21 +166,37 @@ for (const a of d.attacks as any[]) {
   const ab = a.ability ? { a: a.ability, ...abilityBonus(a.ability) } : best(abilities);
   const dice = Math.max(1, diceForCombatBonus(combat) + (a.dice ?? 0));
   const flat = combat + ab.dmg + (a.damage ?? 0);
+  const baseDie = a.die ?? die;
+  const finalDie = stepDie(baseDie, sz.steps);
+  const diceText = finalDie === "1" ? `${dice}` : `${dice}${finalDie}`; // a die reduced to 1 deals a flat 1 each
   {
     const score = ab.a === "Brawn" ? A.brawn : A.precision;
     const why = a.ability ? "set on the creature" : abilities.length > 1 ? "Finesse: the better of Brawn and Precision" : kind === "Ranged" ? "ranged" : "melee";
     calc.push({ label: a.name ?? title, lines: [
       `To hit: Combat Bonus ${signed(combat)} + ${ab.a} ${score} ${signed(ab.hit)} (${why})${a.toHit ? ` + modifier ${signed(a.toHit)}` : ""} = ${signed(combat + ab.hit + (a.toHit ?? 0))}.`,
-      `Dice: Combat Bonus ${signed(combat)} rolls ${diceForCombatBonus(combat)}${a.die ?? die}${a.dice ? `, modifier ${signed(a.dice)} → ${dice}` : ""}${a.die ? ` (die changed from ${die})` : ""}.`,
+      `Dice: Combat Bonus ${signed(combat)} rolls ${diceForCombatBonus(combat)}${a.die ?? die}${a.dice ? `, modifier ${signed(a.dice)} → ${dice}` : ""}${a.die ? ` (die changed from ${die})` : ""}${sz.steps ? `; size ${d.size} moves the die ${signed(sz.steps)} → ${finalDie}` : ""}.`,
       `Damage bonus: Combat Bonus ${signed(combat)} + ${ab.a} ${signed(ab.dmg)}${a.damage ? ` + modifier ${signed(a.damage)}` : ""} = ${signed(flat)}.`,
       `Phase: Speed ${speed}${earliestPhase > speed ? `, raised to ${earliestPhase} by a trait` : ""}.`,
     ] });
   }
   if (a.note) lines.unshift(a.note);
+  if (a.ambush) {
+    // One line with the full Ambush damage. Treacherous raises the weapon's own dice by 1 step
+    // when it deals Ambush damage; Ambush dice never change with size.
+    const ambushDie = stepDie(baseDie, sz.steps + (treacherous ? 1 : 0));
+    const ambushDice = ambushDie === "1" ? `${dice}` : `${dice}${ambushDie}`;
+    // Backstab also works beside an ally; Sudden Strike needs Combat Supremacy.
+    const when = /backstab/i.test(a.ambush.feature)
+      ? "holds Combat Supremacy over the target, or the target is adjacent to one of its allies"
+      : "holds Combat Supremacy over the target";
+    const far = kind === "Ranged" ? Math.min(30, parseInt(reach, 10) || 30) : 0;
+    lines.push(`**${a.ambush.feature}.** Deals **${ambushDice} + ${a.ambush.dice}${plusFlat(flat)}** instead when it ${when}${far ? `. The target must be within ${far} feet` : ""}.`);
+    calc[calc.length - 1].lines.push(`${a.ambush.feature}: ${treacherous ? `Treacherous raises the weapon's die 1 step, ${finalDie} → ${ambushDie}; ` : ""}adds ${a.ambush.dice} Ambush damage.`);
+  }
   attacks.push({
-    title: a.name ?? title, tag, cost: `1 Action · Master · Phase ${phase(speed)}`,
+    title: a.name ?? title, tag, cost: `${actionCost} Action${actionCost > 1 ? "s" : ""} · Master · Phase ${phase(speed)}`,
     hit: signed(combat + ab.hit + (a.toHit ?? 0)), reachLabel: kind === "Ranged" ? "Range" : "Reach", reach,
-    damage: `${dice}${a.die ?? die}${plusFlat(flat)} ${type}`, lines,
+    damage: `${diceText}${plusFlat(flat)} ${type}`, lines,
   });
 }
 
@@ -185,13 +213,15 @@ if (shield) {
 }
 
 // ---- Defenses line, XP, gear ------------------------------------------------
+// An Essence immunity shows on the card but adds no XP.
+const allImmune = [...new Set([...d.immune, ...essenceTraits.flatMap((t: any) => t.data.effects?.immune ?? [])])];
 const defenses = [
   d.resist.length ? `**Resistant:** ${d.resist.join(", ")}` : "",
-  d.immune.length ? `**Immune:** ${d.immune.join(", ")}` : "",
+  allImmune.length ? `**Immune:** ${allImmune.join(", ")}` : "",
   d.vulnerable.length ? `**Vulnerable:** ${d.vulnerable.join(", ")}` : "",
 ].filter(Boolean);
 const classXp = ["commoner", "journeyman"].includes(d.class) ? -90 : 0;
-const xpPercent = traits.reduce((s: number, t: any) => s + (t?.data.xp ?? 0), 0) + 5 * (d.resist.length + d.immune.length) - 5 * d.vulnerable.length + d.xpMod + classXp;
+const xpPercent = traits.reduce((s: number, t: any) => s + (t?.data.xp ?? 0), 0) + 5 * (d.resist.length + d.immune.length) - 5 * d.vulnerable.length + d.xpMod + classXp + sz.xp;
 const xp = ov.xp ?? creatureXp(d.level, xpPercent);
 {
   const parts = [
@@ -199,6 +229,7 @@ const xp = ov.xp ?? creatureXp(d.level, xpPercent);
     ...(d.resist.length + d.immune.length ? [`${d.resist.length + d.immune.length} resistance/immunity × 5% = ${signed(5 * (d.resist.length + d.immune.length))}%`] : []),
     ...(d.vulnerable.length ? [`${d.vulnerable.length} vulnerability × 5% = ${signed(-5 * d.vulnerable.length)}%`] : []),
     ...(classXp ? [`${className} ${classXp}%`] : []),
+    ...(sz.xp ? [`size ${d.size} ${signed(sz.xp)}%`] : []),
     ...(d.xpMod ? [`modifier ${signed(d.xpMod)}%`] : []),
   ];
   const mult = Math.min(3, Math.max(0, 1 + xpPercent / 100));
@@ -245,9 +276,9 @@ const traitRows = [
   <p><strong>Vision:</strong> {d.vision} · <strong>Languages:</strong> {d.languages}{d.otherSpeeds && <> · <strong>Also:</strong> {d.otherSpeeds}</>}</p>
   {defenses.length > 0 && <p set:html={md(defenses.join(" · "))} />}
 
-  {attacks.length > 0 && (
+  {attacks.length + d.actions.length > 0 && (
     <section class="feature-section feature-section--compact">
-      <header class="feature-section__header"><h5 class="feature-section__title">Attacks</h5></header>
+      <header class="feature-section__header"><h5 class="feature-section__title">Actions</h5></header>
       <div class="feature-section__body cc-actions">
         {attacks.map((x) => (
           <div class="cc-card">
@@ -255,6 +286,13 @@ const traitRows = [
             <div class="cc-card__cost">{x.cost}</div>
             <div class="cc-card__stats"><div><span>To hit</span>{x.hit}</div><div><span>{x.reachLabel}</span>{x.reach}</div><div><span>Damage</span>{x.damage}</div></div>
             {x.lines.length > 0 && <div class="cc-card__body">{x.lines.map((l: string) => <p set:html={md(l)} />)}</div>}
+          </div>
+        ))}
+        {d.actions.map((x: any) => (
+          <div class="cc-card">
+            <div class="cc-card__head"><span class="cc-card__title">{x.title}</span><span class="cc-card__tag">{x.tag}</span></div>
+            <div class="cc-card__cost">{x.cost}</div>
+            <div class="cc-card__body"><p set:html={md(x.text)} /></div>
           </div>
         ))}
       </div>
@@ -277,11 +315,22 @@ const traitRows = [
     </section>
   )}
 
-  {traitRows.length > 0 && (
+  {traitRows.length + essenceTraits.length > 0 && (
     <section class="feature-section feature-section--compact">
       <header class="feature-section__header"><h5 class="feature-section__title">Traits</h5></header>
-      <div class="feature-section__body">
-        {traitRows.map((t) => <p class="cc-trait"><span class="cc-tag">{t.tag}</span><span><strong>{t.title}.</strong> {t.text}</span></p>)}
+      <div class="feature-section__body cc-actions">
+        {essenceTraits.length > 0 && (
+          <div class="cc-card cc-card--essence">
+            <div class="cc-card__head"><span class="cc-card__title">Essence Traits</span><span class="cc-card__tag">{essenceName}</span></div>
+            <div class="cc-card__body">{essenceTraits.map((t: any) => <p><strong>{t.data.title}.</strong> {t.data.cardText}</p>)}</div>
+          </div>
+        )}
+        {traitRows.length > 0 && (
+          <div class="cc-card">
+            <div class="cc-card__head"><span class="cc-card__title">Creature Traits</span></div>
+            <div class="cc-card__body">{traitRows.map((t) => <p><strong>{t.title}.</strong> {t.tag !== "Trait" && <span class="cc-muted">({t.tag}) </span>}{t.text}</p>)}</div>
+          </div>
+        )}
       </div>
     </section>
   )}
@@ -329,6 +378,7 @@ const traitRows = [
   .cc-actions { display: grid; gap: 0.5rem; }
   .cc-card { --acc: var(--itdatd-card-rules); border: 1px solid var(--sl-color-gray-5); border-top: 4px solid var(--acc); border-radius: 6px; overflow: hidden; background: var(--sl-color-bg); }
   .cc-card--react { --acc: #7a5a1f; }
+  .cc-card--essence { --acc: var(--itdatd-color-arcane-violet); }
   :global(:root[data-theme="dark"]) .cc-card--react { --acc: #d9b36a; }
   .cc-card__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.3rem 0.75rem; background: color-mix(in srgb, var(--acc) 11%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--acc) 30%, transparent); }
   .cc-card__title { font-family: Georgia, "Times New Roman", serif; font-size: 1.02rem; font-weight: 700; color: var(--acc); }
@@ -342,8 +392,6 @@ const traitRows = [
   .cc-card__body :global(p) { margin: 0; }
   .cc-card__body :global(p + p) { margin-top: 0.25rem; }
   .cc-card__stats:last-child { border-bottom: none; }
-  .cc-trait { display: flex; gap: 0.6rem; align-items: baseline; }
-  .cc-tag { font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sl-color-gray-3); border: 1px solid var(--sl-color-gray-5); border-radius: 4px; padding: 0 0.3rem; white-space: nowrap; }
   .cc-calc { font-size: 0.82rem; border: 1px dashed var(--sl-color-gray-5); border-radius: 5px; padding: 0.2rem 0.75rem; }
   .cc-calc summary { cursor: pointer; color: var(--sl-color-gray-3); font-weight: 600; }
   .cc-calc dl { margin: 0.3rem 0 0.4rem; }

@@ -11,6 +11,7 @@ const DEFAULTS = {
   immune: [],
   vulnerable: [],
   attacks: [],
+  actions: [],
   features: [],
   xpMod: 0,
   showGearValue: true,

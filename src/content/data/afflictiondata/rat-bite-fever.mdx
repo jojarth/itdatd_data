@@ -1,0 +1,17 @@
+---
+datatype: affliction
+title: Rat-Bite Fever
+shortDescription: A shivering sickness carried in the mouths of rats.
+type: disease
+save: Doom
+exposure:
+- Injury (a rat's bite)
+onset: 1 day
+maxDuration: 1 week
+---
+
+import ConditionLink from '../../../components/conditions/ConditionLink.astro';
+
+**Stage 1 (1 day):** **Fevered.** You sweat and shiver. This stage impairs rest.
+
+**Stage 2 (1 day):** **Aching.** As Stage 1, and you are <ConditionLink id="exhausted" /> (1). This level of Exhausted can't be removed while you have Rat-Bite Fever.

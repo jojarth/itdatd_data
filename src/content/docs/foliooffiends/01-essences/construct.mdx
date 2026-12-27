@@ -4,6 +4,7 @@ description: Made beings, such as golems, animated statues, and crafted guardian
 ---
 import GameplayCard from '../../../../components/GameplayCard.astro';
 import FeatureSection from '../../../../components/FeatureSection.astro';
+import EssenceTraitText from '../../../../components/creatures/EssenceTraitText.astro';
 
 To most people, a Construct is a tool: a very large, very dangerous tool that some wizard built and then probably lost control of. The bronze guardian outside the old temple has been killing grave robbers for three hundred years, and nobody alive remembers how to tell it to stop.
 
@@ -16,6 +17,14 @@ All Construct creatures share the following traits.
 
   <FeatureSection title="Family">
   **Wrought.** Constructs are neither alive nor dead. Most healing magic has no effect on them.
+  </FeatureSection>
+
+  <FeatureSection title="Unliving">
+  <EssenceTraitText id="unliving" />
+  </FeatureSection>
+
+  <FeatureSection title="Cold">
+  <EssenceTraitText id="cold" />
   </FeatureSection>
 
   <FeatureSection title="The Question">

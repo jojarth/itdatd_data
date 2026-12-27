@@ -1,0 +1,28 @@
+---
+datatype: creature
+title: Dwarf Skulker
+level: 1
+size: Medium
+class: skulker
+keywords: [Animus, Humanoid, Dwarf, Adept]
+attributes: { brawn: 11, heartiness: 13, agility: 11, precision: 13, logic: 10, reason: 12, savvy: 11, presence: 9 }
+speed: 20
+vision: Low-light, Infravision
+languages: Common, Dwarvish
+morale: 12
+armor: munition-light-armor
+hpBonus: 1   # Dwarven Toughness
+attacks:
+  - weapon: hand-axe
+    ambush: { feature: Lesser Backstab, dice: 1d2 }
+  - weapon: light-crossbow
+    ambush: { feature: Lesser Backstab, dice: 1d2 }
+features:
+  - title: Dwarven Fortitude
+    tag: Ancestry
+    text: "+4 to Saves vs Doom, and to Saves vs Spell against Sorcery."
+  - title: Lesser Backstab
+    text: Adds 1d2 Ambush damage with any one-handed melee weapon, or any ranged weapon that isn't Heavy.
+numberAppearing: 1d4 (scouts).
+treasure: 2d6 silver each.
+---

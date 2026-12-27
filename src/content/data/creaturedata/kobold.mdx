@@ -1,0 +1,25 @@
+---
+datatype: creature
+title: Kobold
+level: 1
+size: Small
+class: skulker
+keywords: [Animus, Humanoid, Kobold, Adept]
+attributes: { brawn: 6, heartiness: 6, agility: 16, precision: 11, logic: 9, reason: 11, savvy: 11, presence: 6 }
+speed: 20
+vision: Infravision
+languages: Orcish
+morale: 10
+naturalArmor: 9
+traits: [diminished]
+attacks:
+  - weapon: dagger
+    ambush: { feature: Lesser Backstab, dice: 1d2 }
+  - weapon: javelin
+    ambush: { feature: Lesser Backstab, dice: 1d2 }
+features:
+  - title: Lesser Backstab
+    text: Adds 1d2 Ambush damage with any one-handed melee weapon, or any ranged weapon that isn't Heavy.
+numberAppearing: 3d4 (pack), 6d6 (den).
+treasure: 1d4 silver each.
+---

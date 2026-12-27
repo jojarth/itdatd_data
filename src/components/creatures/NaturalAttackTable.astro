@@ -1,0 +1,23 @@
+---
+// Lists every shared natural attack in src/content/data/creatureattackdata.
+// Usage: <NaturalAttackTable />
+import { getCollection } from "astro:content";
+import { expandDamageType } from "../../lib/rules/creature";
+const list = (await getCollection("creatureAttacks")).sort((a: any, b: any) => (a.data.sortOrder ?? 0) - (b.data.sortOrder ?? 0) || a.data.title.localeCompare(b.data.title));
+---
+<div class="green-table compact-table">
+  <table>
+    <thead><tr><th>Attack</th><th>Damage</th><th>Cost</th><th>Phase</th><th>Reach or Range</th></tr></thead>
+    <tbody>
+      {list.map((a: any) => (
+        <tr>
+          <td><strong>{a.data.title}</strong></td>
+          <td>{a.data.die} {expandDamageType(a.data.damageType)}</td>
+          <td>{a.data.actions} Action{a.data.actions > 1 ? "s" : ""}</td>
+          <td>{a.data.speed}</td>
+          <td>{a.data.kind === "Ranged" ? a.data.range : a.data.reach ?? "5 ft"}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

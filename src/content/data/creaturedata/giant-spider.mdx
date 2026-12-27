@@ -1,0 +1,28 @@
+---
+datatype: creature
+title: Giant Spider
+level: 3
+size: Large
+class: beast
+keywords: [Animus, Beast, Spider]
+attributes: { brawn: 14, heartiness: 11, agility: 16, precision: 12, logic: 1, reason: 13, savvy: 3, presence: 6 }
+speed: 30
+otherSpeeds: climb 30 ft
+vision: Low-light
+morale: 12
+naturalArmor: 11
+attacks:
+  - attack: bite
+    note: The target is exposed to Giant Spider Venom.
+actions:
+  - title: Cast Web
+    cost: 2 Actions · Master · Phase 4
+    text: "One creature within 30 feet must make an evadable Save vs Binding or become Entangled. It can spend 1 Action to make a Brawn or Agility test, and breaks free on a success. The webs are flammable. The spider can't do this two rounds in a row."
+features:
+  - title: Web-Walker
+    tag: Special
+    text: "Webs never hinder it, and it feels anything that touches its web."
+xpMod: 25
+numberAppearing: 1d3 (lair).
+treasure: 2d6 × 10 silver on the husks of earlier meals.
+---

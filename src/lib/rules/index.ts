@@ -2,7 +2,7 @@
 // Classes: any page with a "Class Table" heading in the class folders, plus the
 // Folio's appendix tables (Commoner, and later Beast and Monster).
 // The id is the page's file name, e.g. "fighter", "magic-user", "01-commoners-and-journeymen".
-import { parseProgression, parseLesserRow, parseAttribute, type AttributeName, type ProgressionRow } from "./tables";
+import { parseProgression, parseLesserRow, parseAttribute, parseTables, num, type AttributeName, type ProgressionRow } from "./tables";
 
 const classPages = import.meta.glob(
   [
@@ -64,6 +64,21 @@ export function getAttributeTable(name: AttributeName) {
     attributeTables.set(name, parseAttribute(raw, name));
   }
   return attributeTables.get(name)!;
+}
+
+/** What a creature's size changes, from the Size table on the Building Creatures page. */
+export function getSizeRow(size: string) {
+  const path = Object.keys(classPages).find((p) => p.endsWith("/appendix-a-building-creatures/index.mdx"));
+  const t = path && parseTables(classPages[path]).find((x) => x.headers[0]?.toLowerCase() === "size");
+  if (!t) throw new Error("No Size table found on the Building Creatures page");
+  const row = t.rows.find((r) => r[0].toLowerCase() === size.toLowerCase());
+  if (!row) throw new Error(`No size "${size}" in the Size table on the Building Creatures page`);
+  const cell = (name: string) => {
+    const i = t.headers.findIndex((h) => h.toLowerCase() === name.toLowerCase());
+    if (i < 0) throw new Error(`The Size table has no "${name}" column`);
+    return num(row[i].replace("\u2212", "-"));
+  };
+  return { grit: cell("Grit"), hp: cell("Hit Points"), steps: cell("Damage Dice"), evade: cell("Evadable Saves"), xp: cell("Experience") };
 }
 
 export * from "./tables";

@@ -1,0 +1,23 @@
+---
+datatype: creature
+title: Bandit
+level: 2
+size: Medium
+class: thief
+keywords: [Animus, Humanoid, Human, Adept]
+attributes: { brawn: 11, heartiness: 11, agility: 13, precision: 13, logic: 9, reason: 11, savvy: 12, presence: 10 }
+speed: 25
+languages: Common
+morale: 11
+armor: munition-light-armor
+attacks:
+  - weapon: messer
+    ambush: { feature: Backstab, dice: 1d4 }
+  - weapon: shortbow
+    ambush: { feature: Backstab, dice: 1d4 }
+features:
+  - title: Backstab
+    text: Adds 1d4 Ambush damage with any one-handed melee weapon, or any ranged weapon that isn't Heavy.
+numberAppearing: 2d4 (ambush), 3d6 (camp).
+treasure: 2d6 silver each. A camp also holds 2d6 × 10 silver in stolen goods.
+---

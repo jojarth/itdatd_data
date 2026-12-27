@@ -343,6 +343,9 @@ const creatureTraits = defineCollection({
     xp: z.number().default(0),
     // Which creatures may take it, in plain words.
     validFor: z.string().optional(),
+    // Essence traits: every creature with one of these Essence keywords has the
+    // trait automatically. It adds no XP. Don't list it on the creature.
+    essences: z.array(z.enum(["Aeon", "Animus", "Cosmic", "Fey", "Construct", "Elemental", "Necros", "Umbra"])).optional(),
     effects: z
       .object({
         noPresenceGrit: z.boolean().optional(),
@@ -380,6 +383,7 @@ const creatureAttacks = defineCollection({
     reach: z.string().optional(),
     range: z.string().optional(),
     ability: z.enum(["Brawn", "Precision"]).default("Brawn"),
+    actions: z.number().int().min(1).max(3).default(1), // how many Actions it costs
     // Short rider printed on the attack card, if any.
     cardText: z.string().optional(),
     sortOrder: z.number().optional(),
@@ -403,6 +407,9 @@ const attackNumberMods = {
   ability: z.enum(["Brawn", "Precision"]).optional(), // overrides the attribute used
   name: z.string().optional(), // shown instead of the weapon or attack name
   note: z.string().optional(), // a short line printed on the attack card
+  // Prints a line on the attack with a feature's Ambush damage worked in, e.g. { feature: Lesser Backstab, dice: 1d2 }.
+  // A Treacherous weapon's own die goes up 1 step in that line.
+  ambush: z.object({ feature: z.string(), dice: z.string().regex(/^\d+d\d+$/) }).optional(),
 };
 const creatureAttack = z.union([
   z.object({
@@ -462,6 +469,8 @@ const creatures = defineCollection({
     immune: z.array(z.string()).optional(),
     vulnerable: z.array(z.string()).optional(),
     attacks: z.array(creatureAttack).optional(),
+    // Actions that aren't attacks, printed after the attacks under Actions.
+    actions: z.array(z.object({ title: z.string(), cost: z.string(), text: z.string(), tag: z.string().default("Special") })).optional(),
     // Class features or one-off abilities printed under Traits.
     features: z.array(z.object({ title: z.string(), text: z.string(), tag: z.string().default("Class Feature") })).optional(),
     xpMod: z.number().optional(), // extra XP percentage

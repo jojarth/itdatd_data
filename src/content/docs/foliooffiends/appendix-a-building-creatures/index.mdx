@@ -4,6 +4,7 @@ description: Rules for making your own creatures and the ordinary folk of the wo
 sidebar:
   order: 0
 ---
+import NaturalAttackTable from '../../../../components/creatures/NaturalAttackTable.astro';
 
 The creatures in this book are ready to use as written. This appendix is for when you need something the book doesn't have: a new monster for your own dungeon, or the smith, the farmhand, and the torchbearer who fill the world between the dungeons.
 
@@ -40,3 +41,41 @@ Choose the closest match:
 **Worn armor.** A creature wearing armor uses the armor's AC or its body's, whichever is higher. They never add together.
 
 **Choose hard bodies with care.** Before 5th level, a party will struggle to hurt anything with an AC of 16 or more, and the fight can drag. Use such a creature on purpose: as something to outwit, avoid, or flee.
+
+## Size
+A big creature takes more killing, hits harder, and has a worse time getting out of the way. A tiny one is the reverse. Size changes a creature's numbers as shown here. The cards in this book already include these changes.
+
+<div class="green-table compact-table">
+
+| **Size** | **Grit** | **Hit Points** | **Damage Dice** | **Evadable Saves** | **Experience** |
+|:---------|:--------:|:--------------:|:---------------:|:------------------:|:--------------:|
+| **Fine** | -30 | -15 | -3 steps | +3 | -60% |
+| **Diminutive** | -20 | -10 | -2 steps | +2 | -40% |
+| **Tiny** | -10 | -5 | -1 step | +1 | -20% |
+| **Small** | +0 | +0 | +0 | +0 | +0% |
+| **Medium** | +0 | +0 | +0 | +0 | +0% |
+| **Large** | +10 | +5 | +1 step | -1 | +25% |
+| **Huge** | +20 | +10 | +2 steps | -2 | +60% |
+| **Gargantuan** | +30 | +15 | +3 steps | -3 | +100% |
+| **Colossal** | +40 | +20 | +4 steps | -4 | +150% |
+
+</div>
+
+**Grit and Hit Points** never drop below 1.
+
+**Damage dice.** Move the dice of the creature's weapons and natural attacks along the [damage dice steps](/playersguide/08-combat/02-damage/#damage-dice-steps). As always, a die can't rise above d12 or fall below 1.
+
+**Evadable saves.** This changes the creature's roll, along with its Agility and shield. A colossal body is very hard to miss with a bolt of lightning.
+
+**Armor Class** doesn't change. It comes from the creature's hide, whatever its size.
+
+**Large creatures should be at least 2nd level.** A 1st-level creature has so little Grit that being Large would double it, for almost no extra experience.
+
+## Natural Attacks
+Creatures that fight with their bodies use the attacks below. Each uses the creature's Master Action, as a weapon attack does, and always counts as Familiar: add the creature's Combat Bonus to the attack and damage rolls, along with its bonuses from Brawn. Its Combat Bonus also sets how many dice it rolls.
+
+<NaturalAttackTable />
+
+These are for Small and Medium creatures. Move the die for a larger or smaller one, as described under [Size](#size).
+
+**Venom, disease, and the rest.** Give the creature an ordinary attack, then say what else happens to a target it hits. A viper has a bite that also exposes its target to a poison. See [Afflictions](/playersguide/07-adventuring/05-afflictions-and-conditions/#afflictions).

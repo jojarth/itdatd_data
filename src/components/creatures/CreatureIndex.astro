@@ -5,6 +5,7 @@
 // on the pages in foliooffiends/03-creatures, so new cards appear here on their own.
 import { getEntry } from "astro:content";
 import { resolveCreature } from "../../lib/rules/creatureData";
+import { getSizeRow } from "../../lib/rules";
 import { creatureXp, creatureXpPercent, ESSENCES, FORMS } from "../../lib/rules/creature";
 
 interface Props { by: "level" | "essence" }
@@ -28,7 +29,7 @@ for (const [path, raw] of Object.entries(pages)) {
     const cls = get("class") ?? d.class;
     const name = get("title") ?? d.title;
     const traits = await Promise.all(d.traits.map((t: any) => getEntry(t)));
-    const pct = creatureXpPercent({ ...d, class: cls }, traits.map((t: any) => t?.data.xp ?? 0));
+    const pct = creatureXpPercent({ ...d, class: cls }, traits.map((t: any) => t?.data.xp ?? 0), getSizeRow(d.size).xp);
     const anchor = get("level") || get("class") || get("title") ? `${entry.id}-${level}` : entry.id;
     rows.push({
       name, family, href: `/foliooffiends/03-creatures/${slug}/#${anchor}`, level,

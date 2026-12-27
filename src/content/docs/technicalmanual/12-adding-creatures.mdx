@@ -25,7 +25,7 @@ keywords: [Animus, Beast, Wolf]
 attributes: { brawn: 13, heartiness: 13, agility: 16, precision: 10, logic: 3, reason: 14, savvy: 8, presence: 8 }
 speed: 40
 vision: Low-light
-morale: 8
+morale: 12
 naturalArmor: 9
 attacks:
   - attack: bite
@@ -62,7 +62,7 @@ The page appears in the sidebar by itself, and the creature is added to the inde
 | `datatype` | Always `creature` |
 | `title` | The name on the card |
 | `level` | 1 to 13. Base experience isn't set above 13, so a higher level stops the build |
-| `size` | `Fine`, `Diminutive`, `Tiny`, `Small`, `Medium`, `Large`, `Huge`, `Gargantuan`, or `Colossal` |
+| `size` | `Fine`, `Diminutive`, `Tiny`, `Small`, `Medium`, `Large`, `Huge`, `Gargantuan`, or `Colossal`. The card changes Grit, Hit Points, damage dice, evadable saves, and experience to match, using the table on [Building Creatures](/foliooffiends/appendix-a-building-creatures/#size) |
 | `class` | A class (`fighter`, `magic-user`), a lesser class (`footman`, `skulker`, `hedge-wizard`, `hedge-priest`; 1st level only), or `beast`, `monster`, `commoner`, `journeyman` |
 | `keywords` | Essence first, then Form, then kind |
 | `attributes` | All eight scores |
@@ -75,9 +75,10 @@ The page appears in the sidebar by itself, and the creature is added to the inde
 | `morale` | A number, or `N/A` |
 | `naturalArmor` | The AC of its body. Without it, the body counts as AC 8 |
 | `armor`, `shield` | The filename of an armor or shield, such as `munition-light-armor`. The card uses worn or natural armor, whichever is higher |
-| `attacks` | See below |
-| `traits` | A list of trait filenames, such as `[diminished, heroic]` |
-| `features` | A list of class features or one-off abilities, each with a `title` and `text` |
+| `attacks` | See below. The card lists them under Actions |
+| `actions` | Actions that aren't attacks, each with a `title`, `cost`, and `text` |
+| `traits` | A list of trait filenames, such as `[diminished, heroic]`. Shown in the Creature Traits box |
+| `features` | A list of class features or one-off abilities, each with a `title` and `text`, and an optional `tag`. Also shown under Creature Traits |
 | `resist`, `immune`, `vulnerable` | Lists of damage types. Each changes the experience value by 5% |
 | `vision`, `languages` | Shown as `Normal` and `None` if left out |
 | `otherSpeeds` | Free text, such as `climb 20 ft` |
@@ -97,7 +98,7 @@ attacks:
     rank: Expert              # shows its weapon features up to this rank
   - attack: bite              # a natural attack
     damage: 2                 # an adjustment (see below)
-  - custom:                   # typed in full; nothing is calculated
+  - custom:                   # typed in full; nothing is calculated, size included
       title: Tail Sweep
       kind: Melee
       cost: 2 Actions · Master · Phase 7
@@ -118,6 +119,7 @@ Weapons and natural attacks can be adjusted:
 | `ability` | Uses `Brawn` or `Precision`, whatever is usual |
 | `name` | Replaces the attack's name |
 | `note` | Prints a short line on the attack |
+| `ambush` | Prints a line on the attack with the full Ambush damage worked in, such as `{ feature: Lesser Backstab, dice: 1d2 }`. If the weapon is Treacherous, its die goes up 1 step there |
 
 ## Variants
 
@@ -162,7 +164,13 @@ sortOrder: 30
 The full rules text goes here.
 ```
 
-`cardText` is the line printed on the card, and `xp` is a percentage. The card itself acts on only four `effects`: `noPresenceGrit`, `earliestPhase`, `moraleNA`, and `heroic`. Anything else, such as a resistance, must also be set on the creature.
+`cardText` is the line printed on the card, and `xp` is a percentage. The card itself acts on only four `effects`: `noPresenceGrit`, `earliestPhase`, `moraleNA`, and `heroic`. For an ordinary trait, anything else, such as a resistance, must also be set on the creature.
+
+### Essence traits
+
+A trait with an `essences` list, such as `[Necros, Construct, Elemental]`, belongs to every creature with one of those Essence keywords. The card adds it by itself, in an Essence Traits box at the top of the Traits section, at no extra experience. Don't list it on the creature. Its `effects` can include `immune`, which the card adds to the creature's immunities.
+
+To print the same text on an Essence page, use `<EssenceTraitText id="unliving" />`.
 
 ## Adding a natural attack
 
@@ -181,7 +189,49 @@ sortOrder: 10
 ---
 ```
 
-`damageType` uses the same letters as weapons, and `speed` is the attack's phase. Use `range` instead of `reach` for a ranged attack. Attacks use Brawn unless you add `ability: Precision`.
+`damageType` uses the same letters as weapons, and `speed` is the attack's phase. Use `range` instead of `reach` for a ranged attack. Attacks use Brawn unless you add `ability: Precision`, and cost 1 Action unless you add `actions: 2`. Write the die for a Medium creature, since the card changes it for size. New attacks join the list on [Building Creatures](/foliooffiends/appendix-a-building-creatures/#natural-attacks) by themselves.
+
+## A bite with venom
+
+Venom, disease, and similar extras belong to the creature, not the shared attack. The giant spider does it in three steps.
+
+**1. Write the poison** in `src/content/data/afflictiondata/giant-spider-venom.mdx`:
+
+```mdx
+---
+datatype: affliction
+title: Giant Spider Venom
+shortDescription: A burning venom that weakens prey until it stops struggling.
+type: poison
+save: Doom
+exposure:
+- Injury (a giant spider's bite)
+onset: None
+maxDuration: 10 minutes
+---
+
+**Stage 1 (1 round):** You take 1d4 poison damage. The wound burns.
+```
+
+Add a line for each further stage.
+
+**2. Add a note to the bite** in the creature's file:
+
+```yaml
+attacks:
+  - attack: bite
+    note: The target is exposed to Giant Spider Venom.
+```
+
+**3. Show the poison's card** on the family page, below the creature:
+
+```mdx
+import AfflictionCard from '../../../../components/afflictions/AfflictionCard.astro';
+
+<AfflictionCard id="giant-spider-venom" />
+```
+
+For something simpler, put the whole effect in the note and skip the other steps: `note: The target must make a Save vs Doom or take 1d6 poison damage.`
 
 ## If the build stops
 

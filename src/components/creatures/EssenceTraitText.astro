@@ -1,0 +1,10 @@
+---
+// Prints a creature trait's full rules text, so an Essence page and the creature
+// cards share one source. Usage: <EssenceTraitText id="unliving" />
+import { getEntry, render } from "astro:content";
+const { id } = Astro.props as { id: string };
+const entry = await getEntry("creatureTraits", id);
+if (!entry) throw new Error(`EssenceTraitText: no trait "${id}" in src/content/data/creaturetraitdata.`);
+const { Content } = await render(entry);
+---
+<Content />

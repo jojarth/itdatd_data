@@ -38,6 +38,19 @@ Check, in order:
 2. Does the field the list page filters on (`group` for weapons, `category` for shields/items) match **exactly**, including spacing and capitalization?
 3. Is the file actually inside the right collection folder (e.g. `weapon_list/`, not just anywhere under `weapondata/`)?
 
+## A card or page still shows old information after a restart
+
+Astro keeps a saved copy of your data files in the `.astro` folder, and reads a file again only when that file changes. If you add a field to `src/content.config.ts` while the site is running, a data file that uses it can be saved without the new field, and restarting reuses that copy.
+
+Stop the server, then clear the saved copy and start again:
+
+```bash
+rm -rf .astro
+npm run dev
+```
+
+This is safe. Astro rebuilds the folder from your files.
+
 ## A `toc` prop on a card isn't appearing in the table of contents
 
 `toc` only works when the card's `title` (or a reusable block's `tocTitle`) is written as a plain quoted string, e.g. `title="Spellcasting"` — not a variable or expression. See [Gameplay Cards & Reusable Blocks](/technicalmanual/06-gameplay-cards/#behind-the-scenes-the-automatic-table-of-contents).

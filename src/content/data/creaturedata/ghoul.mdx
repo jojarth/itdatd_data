@@ -1,0 +1,24 @@
+---
+datatype: creature
+title: Ghoul
+level: 3
+size: Medium
+class: monster
+keywords: [Necros, Humanoid, Ghoul, Defiled]
+attributes: { brawn: 13, heartiness: 11, agility: 14, precision: 11, logic: 8, reason: 12, savvy: 7, presence: 7 }
+speed: 25
+vision: Infravision
+languages: Common (what it remembers)
+morale: 13
+naturalArmor: 10
+attacks:
+  - attack: claw
+  - attack: bite
+features:
+  - title: Paralyzing Touch
+    tag: Special
+    text: "A living creature hit by its claw must make a Save vs Binding or be Paralyzed until the end of the next round. A creature that succeeds can't be paralyzed by any ghoul's touch for the rest of the fight."
+xpMod: 25
+numberAppearing: 1d4 (hunting), 2d4 (nest).
+treasure: 2d6 silver each, taken from the dead.
+---
