@@ -480,7 +480,7 @@ const creatures = defineCollection({
     // Replace any calculated value outright.
     overrides: z
       .object({
-        ac: z.number(), grit: z.number(), hp: z.number(), xp: z.number(), combat: z.number(), skill: z.number(),
+        ac: z.number(), grit: z.number(), hp: z.number(), xp: z.number(), combat: z.number(),
       })
       .partial()
       .optional(),

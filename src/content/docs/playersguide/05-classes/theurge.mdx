@@ -93,22 +93,22 @@ Below is a list of information needed to play a Theurge at the various levels of
 ### Class Table
 
 <div class="green-table compact-table">
-| **Level** | **XP To Level** | **Grit** | **Combat** | **Skill** | **Doom** | **Device** | **Binding** | **Breath** | **Spell** |
-|:---------:|:---------------:|:--------:|:----------:|:---------:|:--------:|:----------:|:-----------:|:----------:|:---------:|
-| **1**     | 0               | 1        |  +1        |  +1       | 16       | 15         | 15          | 16         | 14        |
-| **2**     | 750             | 4        |  +1        |  +1       | 15       | 15         | 15          | 16         | 13        |
-| **3**     | 2,250           | 7        |  +1        |  +1       | 15       | 14         | 14          | 16         | 13        |
-| **4**     | 4,875           | 10       |  +2        |  +1       | 15       | 14         | 14          | 16         | 12        |
-| **5**     | 9,750           | 12       |  +2        |  +1       | 14       | 14         | 13          | 15         | 12        |
-| **6**     | 18,750          | 14       |  +2        |  +1       | 14       | 13         | 13          | 15         | 11        |
-| **7**     | 35,625          | 16       |  +3        |  +2       | 14       | 13         | 13          | 15         | 11        |
-| **8**     | 67,500          | 18       |  +3        |  +2       | 13       | 13         | 12          | 15         | 10        |
-| **9**     | 127,500         | 20       |  +3        |  +2       | 13       | 12         | 12          | 14         | 10        |
-| **10**    | 202,500         | 22       |  +4        |  +2       | 13       | 12         | 11          | 14         | 9         |
-| **11**    | 285,000         | 24       |  +4        |  +2       | 12       | 12         | 11          | 14         | 9         |
-| **12**    | 375,000         | 26       |  +4        |  +2       | 12       | 11         | 11          | 14         | 8         |
-| **13**    | 525,000         | 28       |  +5        |  +2       | 12       | 11         | 10          | 13         | 8         |
-| **14**    | 750,000         | 30       |  +5        |  +3       | 11       | 11         | 10          | 13         | 8         |
+| **Level** | **XP To Level** | **Grit** | **Combat** | **Doom** | **Device** | **Binding** | **Breath** | **Spell** |
+|:---------:|:---------------:|:--------:|:----------:|:--------:|:----------:|:-----------:|:----------:|:---------:|
+| **1**     | 0               | 1        |  +1        | 16       | 15         | 15          | 16         | 14        |
+| **2**     | 750             | 4        |  +1        | 15       | 15         | 15          | 16         | 13        |
+| **3**     | 2,250           | 7        |  +1        | 15       | 14         | 14          | 16         | 13        |
+| **4**     | 4,875           | 10       |  +2        | 15       | 14         | 14          | 16         | 12        |
+| **5**     | 9,750           | 12       |  +2        | 14       | 14         | 13          | 15         | 12        |
+| **6**     | 18,750          | 14       |  +2        | 14       | 13         | 13          | 15         | 11        |
+| **7**     | 35,625          | 16       |  +3        | 14       | 13         | 13          | 15         | 11        |
+| **8**     | 67,500          | 18       |  +3        | 13       | 13         | 12          | 15         | 10        |
+| **9**     | 127,500         | 20       |  +3        | 13       | 12         | 12          | 14         | 10        |
+| **10**    | 202,500         | 22       |  +4        | 13       | 12         | 11          | 14         | 9         |
+| **11**    | 285,000         | 24       |  +4        | 12       | 12         | 11          | 14         | 9         |
+| **12**    | 375,000         | 26       |  +4        | 12       | 11         | 11          | 14         | 8         |
+| **13**    | 525,000         | 28       |  +5        | 12       | 11         | 10          | 13         | 8         |
+| **14**    | 750,000         | 30       |  +5        | 11       | 11         | 10          | 13         | 8         |
 </div>
 
 ### Spell Progression Table
@@ -126,6 +126,7 @@ As a theurge, you gain the following class features.
 | **4**     | Keyword Feature |
 | **8**     | Keyword Feature |
 | **10**    | Establishment |
+| **12**    | Keyword Feature |
 </div>
 
 <OrderFeatureCard
@@ -157,7 +158,7 @@ Your spells are **Theurgy**, and you use the **Devotional** casting method. You 
   </FeatureSection>
 
   <FeatureSection title="Spell Scrolls">
-  You can cast a spell from a Spell Scroll if it appears on the Theurge spell list or on the spell list of any other class that casts Theurgy.
+  You can cast any spell from a Theurgy scroll, as well as any spell on the Theurge spell list from a scroll of either type.
   </FeatureSection>
 
   <FeatureSection title="Reversible Spells">
@@ -194,6 +195,8 @@ Starting at 3rd level, you can spend one uninterrupted hour in prayer to replace
 <KeywordFeatureCard level={8} toc />
 
 <Establishment toc />
+
+<KeywordFeatureCard level={12} toc />
 
 ## Theurge Spell List
 <Tabs>

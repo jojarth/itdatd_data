@@ -40,7 +40,6 @@ const sz = getSizeRow(d.size);
 // ---- Class row -------------------------------------------------------------
 const row = getLevelRow(d.class, d.level);
 const combat = ov.combat ?? row.combat;
-const skill = ov.skill ?? row.skill;
 
 // ---- Traits ----------------------------------------------------------------
 const traits = await Promise.all(d.traits.map((t: any) => getEntry(t)));
@@ -91,7 +90,8 @@ const agiAC = attr("Agility", A.agility, "Armor Class and Evadable Saves");
 const bodyAC = d.naturalArmor ?? 8;
 const usesWornArmor = !!armor && armor.data.ac >= bodyAC;
 const acNoShield = (usesWornArmor ? armor!.data.ac : bodyAC) + agiAC + (d.acBonus ?? 0);
-const ac = ov.ac ?? acNoShield + (shield?.data.acBonus ?? 0);
+// The Limit of Armor: AC never goes above 20 (Chapter 02).
+const ac = ov.ac ?? Math.min(20, acNoShield + (shield?.data.acBonus ?? 0));
 calc.push({ label: "Armor Class", lines: [
   usesWornArmor ? `${armor!.data.title.replace(/Armors$/, "Armor")}: AC ${armor!.data.ac}.` : d.naturalArmor ? `Natural armor: AC ${d.naturalArmor}.` : "No armor: AC 8.",
   `Agility ${A.agility}: ${signed(agiAC)}.`,
@@ -336,8 +336,8 @@ const traitRows = [
   )}
 
   <div class="yellow-table cc-tbl"><table>
-    <thead><tr><th>BRN</th><th>HRT</th><th>AGI</th><th>PRC</th><th>LOG</th><th>REA</th><th>SAV</th><th>PRS</th><th>Skill</th></tr></thead>
-    <tbody><tr><td>{A.brawn}</td><td>{A.heartiness}</td><td>{A.agility}</td><td>{A.precision}</td><td>{A.logic}</td><td>{A.reason}</td><td>{A.savvy}</td><td>{A.presence}</td><td>{signed(skill)}</td></tr></tbody>
+    <thead><tr><th>BRN</th><th>HRT</th><th>AGI</th><th>PRC</th><th>LOG</th><th>REA</th><th>SAV</th><th>PRS</th></tr></thead>
+    <tbody><tr><td>{A.brawn}</td><td>{A.heartiness}</td><td>{A.agility}</td><td>{A.precision}</td><td>{A.logic}</td><td>{A.reason}</td><td>{A.savvy}</td><td>{A.presence}</td></tr></tbody>
   </table></div>
   <details class="cc-calc">
     <summary>Foe Calculations</summary>

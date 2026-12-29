@@ -3,6 +3,7 @@ title: Spellcasting
 description: Rules for learning, preparing, and casting spells.
 ---
 import { getCollection } from 'astro:content';
+import GameplayCard from '../../../../components/GameplayCard.astro';
 
 export const spellcastingClassTableColor = 'arcane-violet-table';
 
@@ -369,3 +370,36 @@ A Spellsong is **detrimental** if its description calls for a Saving Throw to re
 A Spellsong ends when its Lingering count runs out, when it reaches its Maximum, or at the end of a round in which you can't be heard. You can end it early at any time (no Action required).
 
 You can perform only one Spellsong at a time. When you start a new one, the effects of your previous Spellsong end immediately, including any Lingering duration it has left.
+
+## Scrolls and Devices
+
+Magic can be set down on a page or bound into an object, to be used later by other hands. An item that holds a spell is marked as **Sorcery** or **Theurgy**, such as a *Scroll of Command (Theurgy)* or a *Wand of Fan of Flame (Sorcery)*.
+
+### Spell Scrolls
+
+A scroll holds one spell. If the spell is reversible, the scroll holds only one of its forms, chosen when it was written. Spellsongs can't be written on scrolls. Your class tells you which scrolls you can use.
+
+**Reading a Scroll.** You need both hands free to hold a scroll open. Doing so fulfills all of the spell's components, though you still make its gestures with the scroll in hand, such as touching a creature with it. The spell takes the same Actions as usual, but it doesn't need to be prepared, and it uses no spell slot.
+
+**Whose Magic It Is.** You cast the spell as the type written on the scroll. The exception is a spell on your own spell list, which you cast as your own type. If you have classes of both types and the spell is on both of their lists, choose when you read it.
+
+**Spent.** Once the spell is cast, the magic fades and the scroll crumbles to dust, even if the spell is countered or has no effect.
+
+**Trusting a Scroll.** You don't need to know what a scroll holds to read it, but it does what it does, not what you were told. Say what you expect and where you aim it. If you could have cast the spell it really holds, that spell is cast instead, aimed the same way, and the scroll is spent. If you couldn't, nothing happens. Your Actions are lost, but the scroll is unharmed.
+
+Only *Read Magic* tells you for certain what a scroll holds.
+
+<GameplayCard
+  colorSet="example"
+  title="Trusting a Scroll Example"
+>
+A Thief is handed a scroll and told it is a *Scroll of Cure Light Wounds (Theurgy)*. He reaches toward his bleeding friend and reads it. It is really a *Scroll of Fan of Flame (Sorcery)*. The Thief can use that scroll, so a cone of fire pours over his friend.
+
+Had the Cleric read it instead, nothing would have happened. *Fan of Flame* is Sorcery, and it isn't on the Cleric spell list. She loses her Actions, and the scroll is unharmed.
+
+But if the scroll had held *Inflict Light Wounds*, the reverse of a spell on her own list, she would have harmed her friend herself.
+</GameplayCard>
+
+### Wands, Staves, and Rods
+
+The magic in a device is its own, not yours. Its type never changes, whoever uses it, and it calls for a Save vs Device.

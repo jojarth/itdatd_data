@@ -68,22 +68,22 @@ Below is a list of information needed to play a ulfhednar at the various levels 
 ### Class Table
 
 <div class="green-table compact-table">
-| **Level** | **XP To Level** | **Grit** | **Combat** | **Skill** | **Doom** | **Device** | **Binding** | **Breath** | **Spell** |
-|:---------:|:---------------:|:--------:|:----------:|:---------:|:--------:|:----------:|:-----------:|:----------:|:---------:|
-| **1** | 0 | 4        | +2 | +1 | 16 | 14 | 16 | 15 | 16 |
-| **2** | 1,150 | 9        | +2 | +1 | 16 | 13 | 16 | 14 | 16 |
-| **3** | 3,450 | 13       | +3 | +1 | 16 | 13 | 16 | 14 | 16 |
-| **4** | 7,475 | 17       | +3 | +1 | 15 | 12 | 15 | 13 | 15 |
-| **5** | 14,950 | 20       | +4 | +1 | 15 | 12 | 15 | 13 | 15 |
-| **6** | 28,750 | 23       | +4 | +1 | 15 | 11 | 15 | 12 | 15 |
-| **7** | 54,625 | 26       | +5 | +1 | 14 | 11 | 14 | 12 | 14 |
-| **8** | 103,500 | 29       | +5 | +2 | 14 | 10 | 14 | 11 | 14 |
-| **9** | 195,500 | 32       | +6 | +2 | 14 | 10 | 14 | 11 | 14 |
-| **10** | 310,500 | 35 | +6 | +2 | 13 | 9 | 13 | 10 | 13 |
-| **11** | 437,000 | 38 | +7 | +2 | 13 | 9 | 13 | 10 | 13 |
-| **12** | 575,000 | 41 | +7 | +2 | 13 | 8 | 13 | 9 | 13 |
-| **13** | 805,000 | 43 | +8 | +2 | 12 | 8 | 12 | 9 | 12 |
-| **14** | 1,150,000 | 45 | +8 | +2 | 12 | 8 | 12 | 9 | 12 |
+| **Level** | **XP To Level** | **Grit** | **Combat** | **Doom** | **Device** | **Binding** | **Breath** | **Spell** |
+|:---------:|:---------------:|:--------:|:----------:|:--------:|:----------:|:-----------:|:----------:|:---------:|
+| **1** | 0 | 4        | +2 | 16 | 14 | 16 | 15 | 16 |
+| **2** | 1,150 | 9        | +2 | 16 | 13 | 16 | 14 | 16 |
+| **3** | 3,450 | 13       | +3 | 16 | 13 | 16 | 14 | 16 |
+| **4** | 7,475 | 17       | +3 | 15 | 12 | 15 | 13 | 15 |
+| **5** | 14,950 | 20       | +4 | 15 | 12 | 15 | 13 | 15 |
+| **6** | 28,750 | 23       | +4 | 15 | 11 | 15 | 12 | 15 |
+| **7** | 54,625 | 26       | +5 | 14 | 11 | 14 | 12 | 14 |
+| **8** | 103,500 | 29       | +5 | 14 | 10 | 14 | 11 | 14 |
+| **9** | 195,500 | 32       | +6 | 14 | 10 | 14 | 11 | 14 |
+| **10** | 310,500 | 35 | +6 | 13 | 9 | 13 | 10 | 13 |
+| **11** | 437,000 | 38 | +7 | 13 | 9 | 13 | 10 | 13 |
+| **12** | 575,000 | 41 | +7 | 13 | 8 | 13 | 9 | 13 |
+| **13** | 805,000 | 43 | +8 | 12 | 8 | 12 | 9 | 12 |
+| **14** | 1,150,000 | 45 | +8 | 12 | 8 | 12 | 9 | 12 |
 </div>
 
 ## Ulfhednar Features
@@ -92,15 +92,15 @@ As an ulfhednar, you gain the following class features.
 <div class="powder-blue-table compact-table">
 | **Level** | **Features** |
 |:---------:|:-------------|
-| **1**     | Pack Fury |
+| **1**     | Pack Fury, Tracker |
 | **3**     | Sniff 'em Out |
 | **4**     | Keyword Feature |
 | **5**     | Pack Fury (improvement), Primeval Hunter |
-| **6**     | Tracker |
 | **7**     | Move in Utter Silence |
 | **8**     | Keyword Feature |
 | **9**     | Pack Fury (improvement) |
 | **10**    | Establishment |
+| **12**    | Keyword Feature |
 | **13**    | Pack Fury (improvement) |
 </div>
 
@@ -143,6 +143,39 @@ As an activity costing 2 Actions, starting in Phase 2, you can enter a Pack Fury
 
 <GameplayCard
   colorSet="fixedfeature"
+  title="Tracker"
+  subeyebrow="1st Level Ulfhednar Feature"
+  headerOrder={['title', 'subeyebrow']}
+  toc
+>
+An Ulfhednar is skilled at tracking quarry and at avoiding being tracked. You are Fully Eligible to track creatures. When you make an Attribute Test to track, your Skill Floor is 10 (see Skill Floors in Chapter 01: Core Rules of the Player's Guide).
+
+You also know how to cover your trail. Any creature trying to track you or your party has a −2 Situation Penalty.
+
+  <FeatureSection title="Feature Improvements">
+      <FeatureSubsection title="When you Reach 3rd Level">
+        * Your Skill Floor for tracking increases to 11.
+      </FeatureSubsection>
+      <FeatureSubsection title="When you Reach 5th Level">
+        * Your Skill Floor for tracking increases to 12.
+      </FeatureSubsection>
+      <FeatureSubsection title="When you Reach 7th Level">
+        * Your Skill Floor for tracking increases to 13.
+      </FeatureSubsection>
+      <FeatureSubsection title="When you Reach 9th Level">
+        * Your Skill Floor for tracking increases to 14.
+      </FeatureSubsection>
+      <FeatureSubsection title="When you Reach 11th Level">
+        * Your Skill Floor for tracking increases to 15.
+      </FeatureSubsection>
+      <FeatureSubsection title="When you Reach 13th Level">
+        * Your Skill Floor for tracking increases to 16.
+      </FeatureSubsection>
+  </FeatureSection>
+</GameplayCard>
+
+<GameplayCard
+  colorSet="fixedfeature"
   title="Sniff 'em Out"
   subeyebrow="3rd Level Ulfhednar Feature"
   headerOrder={['title', 'subeyebrow']}
@@ -160,50 +193,9 @@ Upon reaching 3rd level, if you are ever caught by Surprise, the one Action you 
   headerOrder={['title', 'subeyebrow']}
   toc
 >
-Upon reaching 5th level, You are Eligible to forage. When you make an Attribute Test to forage, your training floor is 12 (see Training Floors in Chapter 01: Core Rules). You also gain a +2 Situation Bonus, which applies after your floor.
-
-  <FeatureSection title="Feature Improvements">
-      <FeatureSubsection title="When you Reach 7th Level">
-        * Your training floor for foraging increases to 13.
-      </FeatureSubsection>
-      <FeatureSubsection title="When you Reach 9th Level">
-        * Your training floor for foraging increases to 14.
-      </FeatureSubsection>
-      <FeatureSubsection title="When you Reach 11th Level">
-        * Your training floor for foraging increases to 15.
-      </FeatureSubsection>
-      <FeatureSubsection title="When you Reach 13th Level">
-        * Your training floor for foraging increases to 16.
-      </FeatureSubsection>
-  </FeatureSection>
+Upon reaching 5th level, you know how to live off the land. You are Fully Eligible to forage, with the same Skill Floor as your Tracker feature.
 </GameplayCard>
 
-<GameplayCard
-  colorSet="fixedfeature"
-  title="Tracker"
-  subeyebrow="6th Level Ulfhednar Feature"
-  headerOrder={['title', 'subeyebrow']}
-  toc
->
-Upon reaching 6th level, an Ulfhednar is skilled at tracking quarry and at avoiding being tracked. You are Eligible to track creatures. When you make an Attribute Test to track, your training floor is 12 (see Training Floors in Chapter 01: Core Rules). You also gain a +2 Situation Bonus, which applies after your floor, like any other modifier.
-
-You also know how to cover your trail. Any creature trying to track you or your party has a −2 Situation Penalty.
-
-  <FeatureSection title="Feature Improvements">
-      <FeatureSubsection title="When you Reach 7th Level">
-        * Your training floor for tracking increases to 13.
-      </FeatureSubsection>
-      <FeatureSubsection title="When you Reach 9th Level">
-        * Your training floor for tracking increases to 14.
-      </FeatureSubsection>
-      <FeatureSubsection title="When you Reach 11th Level">
-        * Your training floor for tracking increases to 15.
-      </FeatureSubsection>
-      <FeatureSubsection title="When you Reach 13th Level">
-        * Your training floor for tracking increases to 16.
-      </FeatureSubsection>
-  </FeatureSection>
-</GameplayCard>
 
 <GameplayCard
   colorSet="fixedfeature"
@@ -220,3 +212,5 @@ Ulfhednar who meet these conditions can stealth around while making absolutely n
 <KeywordFeatureCard level={8} toc />
 
 <Establishment toc />
+
+<KeywordFeatureCard level={12} toc />

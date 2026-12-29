@@ -19,7 +19,6 @@ export interface ProgressionRow {
   level: number;
   grit: GritStep;
   combat: number;
-  skill: number;
   saves: { doom: number; device: number; binding: number; breath: number; spell: number };
 }
 
@@ -89,14 +88,13 @@ export function parseProgression(raw: string, source = "page"): ProgressionRow[]
     tables.find((x) => x.headers[0]?.toLowerCase() === "level" && x.headers.some((h) => /^grit$/i.test(h)));
   if (!t) throw new Error(`No class table found on ${source}`);
   const c = {
-    level: col(t, "Level"), grit: col(t, "Grit"), combat: col(t, "Combat"), skill: col(t, "Skill"),
+    level: col(t, "Level"), grit: col(t, "Grit"), combat: col(t, "Combat"),
     doom: col(t, "Doom"), device: col(t, "Device"), binding: col(t, "Binding"), breath: col(t, "Breath"), spell: col(t, "Spell"),
   };
   return t.rows.map((r) => ({
     level: num(r[c.level]),
     grit: gritStep(r[c.grit]),
     combat: num(r[c.combat]),
-    skill: num(r[c.skill]),
     saves: { doom: num(r[c.doom]), device: num(r[c.device]), binding: num(r[c.binding]), breath: num(r[c.breath]), spell: num(r[c.spell]) },
   }));
 }
@@ -147,7 +145,6 @@ export function parseLesserRow(raw: string, classId: string): ProgressionRow {
     level: 1,
     grit: gritStep(c("Grit")),
     combat: num(c("Combat")),
-    skill: num(c("Skill")),
     saves: { doom: num(c("Doom")), device: num(c("Device")), binding: num(c("Binding")), breath: num(c("Breath")), spell: num(c("Spell")) },
   };
 }

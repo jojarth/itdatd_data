@@ -99,22 +99,22 @@ Below is a list of information needed to play a Druid at the various levels of p
 ### Class Table
 
 <div class="green-table compact-table">
-| **Level** | **XP To Level** | **Grit** | **Combat** | **Skill** | **Doom** | **Device** | **Binding** | **Breath** | **Spell** |
-|:---------:|:---------------:|:--------:|:----------:|:---------:|:--------:|:----------:|:-----------:|:----------:|:---------:|
-| **1**     | 0               | 3        |  +2        |  +1       | 15       | 15         | 14          | 16         | 16        |
-| **2**     | 1,900           | 7        |  +2        |  +1       | 15       | 15         | 13          | 16         | 16        |
-| **3**     | 5,700           | 11       |  +2        |  +1       | 14       | 14         | 13          | 16         | 16        |
-| **4**     | 12,350           | 14       |  +3        |  +1       | 14       | 14         | 12          | 15         | 15        |
-| **5**     | 24,700          | 17       |  +3        |  +1       | 13       | 14         | 12          | 15         | 15        |
-| **6**     | 47,500          | 20       |  +3        |  +1       | 13       | 13         | 11          | 15         | 15        |
-| **7**     | 90,250          | 23       |  +4        |  +1       | 13       | 13         | 11          | 15         | 14        |
-| **8**     | 171,000         | 26       |  +4        |  +2       | 12       | 13         | 10          | 14         | 14        |
-| **9**     | 323,000         | 29       |  +4        |  +2       | 12       | 12         | 10          | 14         | 14        |
-| **10**    | 513,000         | 32       |  +5        |  +2       | 11       | 12         | 9           | 14         | 13        |
-| **11**    | 722,000         | 34       |  +5        |  +2       | 11       | 12         | 9           | 14         | 13        |
-| **12**    | 950,000         | 36       |  +5        |  +2       | 11       | 11         | 8           | 13         | 13        |
-| **13**    | 1,330,000       | 38       |  +6        |  +2       | 10       | 11         | 8           | 13         | 12        |
-| **14**    | 1,900,000       | 40       |  +6        |  +2       | 10       | 11         | 8           | 13         | 12        |
+| **Level** | **XP To Level** | **Grit** | **Combat** | **Doom** | **Device** | **Binding** | **Breath** | **Spell** |
+|:---------:|:---------------:|:--------:|:----------:|:--------:|:----------:|:-----------:|:----------:|:---------:|
+| **1**     | 0               | 3        |  +2        | 15       | 15         | 14          | 16         | 16        |
+| **2**     | 1,900           | 7        |  +2        | 15       | 15         | 13          | 16         | 16        |
+| **3**     | 5,700           | 11       |  +2        | 14       | 14         | 13          | 16         | 16        |
+| **4**     | 12,350           | 14       |  +3        | 14       | 14         | 12          | 15         | 15        |
+| **5**     | 24,700          | 17       |  +3        | 13       | 14         | 12          | 15         | 15        |
+| **6**     | 47,500          | 20       |  +3        | 13       | 13         | 11          | 15         | 15        |
+| **7**     | 90,250          | 23       |  +4        | 13       | 13         | 11          | 15         | 14        |
+| **8**     | 171,000         | 26       |  +4        | 12       | 13         | 10          | 14         | 14        |
+| **9**     | 323,000         | 29       |  +4        | 12       | 12         | 10          | 14         | 14        |
+| **10**    | 513,000         | 32       |  +5        | 11       | 12         | 9           | 14         | 13        |
+| **11**    | 722,000         | 34       |  +5        | 11       | 12         | 9           | 14         | 13        |
+| **12**    | 950,000         | 36       |  +5        | 11       | 11         | 8           | 13         | 13        |
+| **13**    | 1,330,000       | 38       |  +6        | 10       | 11         | 8           | 13         | 12        |
+| **14**    | 1,900,000       | 40       |  +6        | 10       | 11         | 8           | 13         | 12        |
 </div>
 
 ### Spell Progression Table
@@ -134,6 +134,7 @@ As a druid, you gain the following class features.
 | **8**     | Keyword Feature |
 | **10**    | Establishment |
 | **11**    | The Eternal Journey, The Inner Journey (improvement), The Worldly Journey (improvement) |
+| **12**    | Keyword Feature |
 </div>
 
 <GameplayCard
@@ -194,7 +195,7 @@ The Worldly Journey teaches the truths of mortal existence. Through meditation a
 To change your selected Worldly Journey Contemplation, you must spend 21 consecutive days in Downtime to contemplate another. You cannot contemplate multiple Journey types at the same time. 
 
   <FeatureSection title="Contemplation of The Sage">
-    While you are Contemplating the Sage, you gain a +1 bonus to Attribute Tests where your Class Skill Bonus would apply.
+    While you are Contemplating the Sage, you gain a +1 bonus to Attribute Tests that draw on your training as a Druid.
     
     <FeatureSubsection title="Invocation">
       You can use this invocation after failing any Attribute Test. You can reroll the failed test, but must use the new result.
@@ -226,7 +227,7 @@ To change your selected Worldly Journey Contemplation, you must spend 21 consecu
   </FeatureSection>
 
   <FeatureSection title="Contemplation of The Hierophant">
-    While you are Contemplating the Hierophant, any ally who can see and hear you that would not normally be able to participate in an Attribute Test can, but they participate with no Skill Bonus.
+    While you are Contemplating the Hierophant, any Ineligible ally who can see and hear you is Partially Eligible instead.
 
     <FeatureSubsection title="Invocation">
       When an ally that can see and hear you fails a Attribute Test, you can use a Reaction and allow them to reroll the failed test, but must use the new result.
@@ -379,6 +380,8 @@ To change your selected Inner Journey Contemplation, you must spend 21 consecuti
 <KeywordFeatureCard level={8} toc />
 
 <Establishment toc />
+
+<KeywordFeatureCard level={12} toc />
 
 <GameplayCard
   colorSet="choicefeature"
