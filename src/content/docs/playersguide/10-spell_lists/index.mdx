@@ -1,6 +1,6 @@
 ---
 title: Spell Lists
-description: The chapter hub for building a player character.
+description: A list of spells for all classes.
 ---
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 import { getCollection } from "astro:content";
@@ -8,6 +8,100 @@ import SpellList from "../../../../components/SpellList.astro";
 export const allEntries = await getCollection("data");
 
 <Tabs>
+    <TabItem label="Bard">
+        <Tabs>
+            <TabItem label="Cantrips">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={0}
+                        className="Bard"
+                        sortBy="title"
+                        sortDir="asc"
+                        showReverse
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+            <TabItem label="1st Level">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={1}
+                        className="Bard"
+                        sortBy="title"
+                        sortDir="asc"
+                        showReverse
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+            <TabItem label="2nd Level">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={2}
+                        className="Bard"
+                        sortBy="title"
+                        sortDir="asc"
+                        showReverse
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+            <TabItem label="3rd Level">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={3}
+                        className="Bard"
+                        sortBy="title"
+                        sortDir="asc"
+                        showReverse
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+            <TabItem label="4th Level">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={4}
+                        className="Bard"
+                        sortBy="title"
+                        sortDir="asc"
+                        showReverse
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+            <TabItem label="5th Level">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={5}
+                        className="Bard"
+                        sortBy="title"
+                        sortDir="asc"
+                        showReverse
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+        </Tabs>
+    </TabItem>
     <TabItem label="Cleric">
         <Tabs>
             <TabItem label="Cantrips">
@@ -186,6 +280,348 @@ export const allEntries = await getCollection("data");
                         datatype="spell"
                         level={5}
                         className="Druid"
+                        sortBy="title"
+                        sortDir="asc"
+                        showReverse
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+        </Tabs>
+    </TabItem>
+    <TabItem label="Magic-User">
+        <Tabs>
+            <TabItem label="Cantrips">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={0}
+                        className="Magic-User"
+                        sortBy="title"
+                        sortDir="asc"
+                        showReverse
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+            <TabItem label="1st Level">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={1}
+                        className="Magic-User"
+                        sortBy="title"
+                        sortDir="asc"
+                        showReverse
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+            <TabItem label="2nd Level">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={2}
+                        className="Magic-User"
+                        sortBy="title"
+                        sortDir="asc"
+                        showReverse
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+            <TabItem label="3rd Level">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={3}
+                        className="Magic-User"
+                        sortBy="title"
+                        sortDir="asc"
+                        showReverse
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+            <TabItem label="4th Level">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={4}
+                        className="Magic-User"
+                        sortBy="title"
+                        sortDir="asc"
+                        showReverse
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+            <TabItem label="5th Level">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={5}
+                        className="Magic-User"
+                        sortBy="title"
+                        sortDir="asc"
+                        showReverse
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+            <TabItem label="6th Level">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={6}
+                        className="Magic-User"
+                        sortBy="title"
+                        sortDir="asc"
+                        showReverse
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+        </Tabs>
+    </TabItem>
+    <TabItem label="Paladin">
+        <Tabs>
+            <TabItem label="Cantrips">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={0}
+                        className="Paladin"
+                        sortBy="title"
+                        sortDir="asc"
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+            <TabItem label="1st Level">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={1}
+                        className="Paladin"
+                        sortBy="title"
+                        sortDir="asc"
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+            <TabItem label="2nd Level">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={2}
+                        className="Paladin"
+                        sortBy="title"
+                        sortDir="asc"
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+            <TabItem label="3rd Level">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={3}
+                        className="Paladin"
+                        sortBy="title"
+                        sortDir="asc"
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+        </Tabs>
+    </TabItem>
+    <TabItem label="Skald">
+        <Tabs>
+            <TabItem label="Cantrips">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={0}
+                        className="Skald"
+                        sortBy="title"
+                        sortDir="asc"
+                        showReverse
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+            <TabItem label="1st Level">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={1}
+                        className="Skald"
+                        sortBy="title"
+                        sortDir="asc"
+                        showReverse
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+            <TabItem label="2nd Level">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={2}
+                        className="Skald"
+                        sortBy="title"
+                        sortDir="asc"
+                        showReverse
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+            <TabItem label="3rd Level">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={3}
+                        className="Skald"
+                        sortBy="title"
+                        sortDir="asc"
+                        showReverse
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+            <TabItem label="4th Level">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={4}
+                        className="Skald"
+                        sortBy="title"
+                        sortDir="asc"
+                        showReverse
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+        </Tabs>
+    </TabItem>
+    <TabItem label="Theurge">
+        <Tabs>
+            <TabItem label="Cantrips">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={0}
+                        className="Theurge"
+                        sortBy="title"
+                        sortDir="asc"
+                        showReverse
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+            <TabItem label="1st Level">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={1}
+                        className="Theurge"
+                        sortBy="title"
+                        sortDir="asc"
+                        showReverse
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+            <TabItem label="2nd Level">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={2}
+                        className="Theurge"
+                        sortBy="title"
+                        sortDir="asc"
+                        showReverse
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+            <TabItem label="3rd Level">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={3}
+                        className="Theurge"
+                        sortBy="title"
+                        sortDir="asc"
+                        showReverse
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+            <TabItem label="4th Level">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={4}
+                        className="Theurge"
+                        sortBy="title"
+                        sortDir="asc"
+                        showReverse
+                        showHeading={false}
+                        displayFields={['classes', 'shortDescription']}
+                    />
+                </main>
+            </TabItem>
+            <TabItem label="5th Level">
+                <main>
+                    <SpellList
+                        entries={allEntries}
+                        datatype="spell"
+                        level={5}
+                        className="Theurge"
                         sortBy="title"
                         sortDir="asc"
                         showReverse
