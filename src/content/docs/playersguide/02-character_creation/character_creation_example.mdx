@@ -4,108 +4,432 @@ sidebar:
   order: 80
 ---
 
-import GameplayCard from "../../../../components/GameplayCard.astro";
-import FeatureSection from "../../../../components/FeatureSection.astro";
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 
-The 4 example characters (Astril, Brynjolf, Cerrig, and Derrian) have been included below to see character creation being done for a variety of classes. Use the tabs below to navigate to each character's class.
+Below are five characters, each made one step at a time: Astril, Brynjolf, Cerrig, Derrian, and Elowen. If you've never made a character before, start with Astril. The others move a little faster, and spend their time on whatever makes that character different.
 
-Our example players are Sarah, Maria, James, and Ronnie. Our example GM is Clint.
+Our players are Sarah, Maria, James, Ronnie, and Lynn. Our GM is Clint.
 
 ## Character List
 
 <Tabs>
-  <TabItem label="Astril the Half-Elven Cleric">
-    Sarah is starting to play ITD&TD with her partner, Maria, an experienced player, but is otherwise a complete beginer. 
+  <TabItem label="Astril the Half-Elf Cleric">
+    Sarah has never played ITD&TD before. Her partner, Maria, has, and talked her into it. We'll go through every step with Sarah, so if this is your first character too, start here.
 
     ### Step 1. Determine Attributes
-    Sarah rolls 4d6 and gets a 3, 6, 3, and 1. She must select a dice to discard, and she discards the 1. She then adds the remaining 3, 6 and 3 to get 12. This is her character's brawn score. She repeats the process 7 times to get her abiliy scores in order: brawn, heartiness, agility, precision, logic, reason, savvy, and presence. 
+    Sarah rolls 4d6 for Brawn and gets a 1, 5, 3, and 5. She throws out the lowest die, the 1, and adds up the other three for a 13. She does this seven more times, writing each total down in order.
 
     <div class="orange-table">
-    | **Score**      | **Roll 1** | **Roll 2** | **Roll 3** | **Roll 4** | **Discard** | **Total** |
-    |:--------------:|:----------:|:----------:|:----------:|:----------:|:-----------:|:---------:|
-    | **Brawn**      | 3          | 6          | 3          | 1          | Roll 4 (1)  | 12        |
-    | **Heartiness** | 1          | 5          | 3          | 2          | Roll 1 (1)  | 10        |
-    | **Agility**    | 4          | 4          | 3          | 4          | Roll 3 (3)  | 12        |
-    | **Precision**  | 3          | 1          | 5          | 3          | Roll 2 (1)  | 11        |
-    | **Logic**      | 4          | 6          | 4          | 4          | Roll 1 (4)  | 14        |
-    | **Reason**     | 3          | 6          | 2          | 5          | Roll 3 (2)  | 14        |
-    | **Savvy**      | 1          | 3          | 4          | 3          | Roll 1 (1)  | 10        |
-    | **Presence**   | 1          | 3          | 1          | 4          | Roll 1(1)   | 8         |
+    | **Score** | **Roll 1** | **Roll 2** | **Roll 3** | **Roll 4** | **Discard** | **Total** |
+    |:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+    | **Brawn** | 1 | 5 | 3 | 5 | Roll 1 (1) | 13 |
+    | **Heartiness** | 2 | 5 | 4 | 4 | Roll 1 (2) | 13 |
+    | **Agility** | 6 | 2 | 4 | 1 | Roll 4 (1) | 12 |
+    | **Precision** | 6 | 5 | 4 | 4 | Roll 3 (4) | 15 |
+    | **Logic** | 6 | 4 | 3 | 4 | Roll 3 (3) | 14 |
+    | **Reason** | 3 | 1 | 3 | 6 | Roll 2 (1) | 12 |
+    | **Savvy** | 3 | 3 | 2 | 2 | Roll 3 (2) | 8 |
+    | **Presence** | 3 | 6 | 2 | 3 | Roll 3 (2) | 12 |
     </div>
 
-    Sarah is very happy with these scores, with no poor scores (a roll of 8 still constitutes no penalties). This set of rolls would make all classes be great. However, Sarah doesn't need to select her class quite yet, she has a little time to think. 
+    She doesn't get to move these around, and that's fine. She has nothing terrible here. Looking each score up on its table, she writes down what it gives her:
 
-    She records her scores on her Character sheet.  
-    * Her Brawn Score of 12 gives her no bonuses or penalties to attack rolls, damage rolls, or encumbrance.
-    * Her heartiness score of 10 gives her 4 hit points, and contributes 3 points to her Grit. 
-    * Her agility score of 12 gives her no bonuses or penalties to movement speed or armor class.
-    * Her precision score of 11 gives her no bonuses or penalties to attack rolls, damage rolls, or encumbrance.
-    * Her logic score of 14 means she can speak her naitive languages just fine, but does not start play literate unless her class allows her to.
-    * Her reason score of 14 means she has no bonuses or penalties to spells that alter the mind.
-    * Her Savvy score of 10 means she has no impact on NPC reactions, she increases the maximum number of henchmen she can hire by +2, and any henchmen she hires has a loyalty base of 9. 
-    * Her presence score of 8 gives her an additional +3 contribution to her grit, increases the maximum number of henchmen she can hire by +2, and increases her henchment's loyalty base by +1.
+    * **Brawn 13:** nothing for attack or damage rolls, but each of her encumbrance thresholds is 1 EP higher.
+    * **Heartiness 13:** 6 maximum hit points, +4 Grit, and a Healing Rate of 2.
+    * **Agility 12** and **Precision 15:** no bonuses or penalties.
+    * **Logic 14:** high enough to read and write one of her native languages.
+    * **Reason 12:** a Mind Mending Rate of 2.
+    * **Savvy 8:** up to 2 henchmen, with a base loyalty of 9.
+    * **Presence 12:** +3 Grit, 2 more henchmen, and +1 to their loyalty.
 
     ### Step 2. Determine ABCs
-    Looking at all the ancestries, Sarah is torn between playing an elf and a human. She decides to simply be a half-elf. Her ancestry is decided, and she writes down several peices of information on her character sheet:
+    **Ancestry.** Sarah can't decide between an elf and a human, so she plays a half-elf. She writes down:
 
-    * She has the **Animus, Humanoid, Elf,** and **Human** ancestry keywords.
-    * Her base move speed is 25 feet. Her agility does not change this.
-    * She notes she is of medium size.
-    * She notes her naitive languages are common and elvish. She gains no additional languages based on her logic.
-    * She notes that she has low-light vision.
-    * She notes that she has the Dual Heritage, and Silver Heart ancestry features.
-    * Upon selecting her class, she will gain access to an Ancestral Training feature, but she has not selected a class yet.
+    * The **Animus**, **Humanoid**, **Elf**, and **Human** keywords.
+    * A move speed of 25 feet, and Medium size.
+    * Elvish and Common as her native languages. She can only read one of them, and picks Common.
+    * Low-light vision.
+    * The Dual Heritage and Silver Heart features.
 
-    For a background, she decides her half-elf was a farmer. Her GM should take that into account when having her preform attribute tests. 
+    There's also an Ancestral Training feature waiting for her, but it depends on her class.
 
-    Finally, she can select a class. She had no poor rolls for her attributes, but being either a magic-user or cleric would give her a bonus to experience points earned, due to her high logic and reason scores. She settles on Cleric. She does the following
+    **Background.** Astril was a hunter. When the party needs somebody to follow a trail or dress a deer, the GM will look at her.
 
-    * First, she handles her class gameplay
-      * She adds the **Priest** archetype keyword to her list of keywords.
-      * She notes her reason attribute is high enough to grant her a +5% bonus to XP gains.
-    * Next, she deals with her proficiencies.
-      * She is proficient with light, medium, and heavy armor, noting it on her sheet.
-      * She is also proficient with bucklers, small, and medium shields, noting it on her sheet.
-      * **[DRAFT]** For her Order, she chooses the Devotional tradition of the Confraternity of the Iron Crown.
-      * She starts play Familiar with Daggers, Clubs and Maces, and Hammers and Picks from her class, and Flails from her Order. Her class lets her make 4 weapon upgrades, and because her Combat Bonus (listed below) is +2, she can have a maximum Proficiency Level of Proficient.
-        * She spends 1 point to upgrade Clubs and Maces from Familiar to Proficient.
-        * She spends 1 point to upgrade her flails from familiar to proficient. 
-        * She spends 1 point to upgrade her bows from non-proficient to familiar. 
-        * She spends 1 point to upgrade her bows from familiar to proficient. 
-    * Looking at the Cleric Class table, she notes:
-      * Her class gives her 3 Grit at 1st level (the Grit column of the Cleric table). 
-      * She has a Combat Bonus of +2. 
-      * Her Save vs Doom is 12.
-      * Her Save vs Device is 14.
-      * Her Save vs Binding is 12.
-      * Her Save vs Breath is 14.
-      * Her Save vs Spell is 12. 
-    * She also gains the Turn Undead feature.
+    **Class.** Her Logic of 14 would earn her a +5% XP bonus as a Magic-User. As a Cleric, a Reason of 12 earns her nothing. Sarah wants to play a Cleric anyway, so she plays a Cleric. She writes down:
 
-  Now that she has selected a class, she goes back to her half-elf ancestry to button up a few items. First off, she gains an additional benefit based on the keyword she gained by her class (**Priest**). As a half-elf, she can select if she wants the human or elven feature. She selected the human feature, allowing her to upgrade her armor or shield proficiency by 1 step heavier. She selects armor, allowing her to become proficient with plate armor. 
+    * The **Priest** keyword.
+    * Proficiency with light, medium, and heavy armor, and with bucklers, small, and medium shields.
+    * A Combat Bonus of +2, and her five Saving Throws.
+    * The Turn Undead feature. Clerics don't cast spells until 2nd level, so she can skip that part for now.
 
-  Next, she has to roll for her age. A Half-Elf priest has a base age of 18, and rolls 3d8 to add to that. She rolls a 3, 6, and 2 (11). 18 + 11 = 29. Her cleric is 29 years old, putting her in her Prime, and allowing for some attribute adjustments. 
+    A Cleric also picks an Order. Sarah chooses the Confraternity of the Iron Crown, in its Devotional tradition, which makes Astril one of the Voices of Authority. That gives her the **Confraternity of the Iron Crown** keyword, the Unyielding Authority feature, and Familiarity with Flails.
 
-  * When she was young, she was allowed to increase 1 attribute by +1 in exchange for a -1 to a different attribute, if she wished to. She selects reason for a +1, and precision for -1. She now has a 15 Reason and 10 Precision. 
-  * When she reached her Prime, she was able to select 2 attributes for a +1 each. She selected reason and heartiness. This brings her Reason up to 16, and her heartiness up to 11. 
-    * With her Reason score reaching 16, as a cleric, she gains +10% bonus to all XP earned (up from 5%).
-    * With her Heartiness reaching 11, she increases her maximum hit points to 5. Her grit contribution remains the same. 
+    Her class already made her Familiar with Daggers, Clubs and Maces, and Hammers and Picks, and it gives her 4 weapon upgrades to spend:
+
+    * One takes Clubs and Maces from Familiar to Proficient.
+    * One takes Flails from Familiar to Proficient.
+    * Two take Bows from Non-Proficient to Proficient. She was a hunter, after all.
+
+    Now she can go back for her Ancestral Training. Half-elves pick from either the elf or the human list, and she takes the human **Priest** feature, Militant Faith. It makes her proficient with one heavier step of armor or shield. She picks armor, which gets her plate. She can't afford plate, but she will someday.
+
+    **Age.** A half-elf **Priest** starts at 18 and adds 3d8. She rolls a 3, 6, and 2, so Astril is 29. That puts her in her Prime, and she works through each age up to it:
+
+    * **Young:** she can raise one attribute by 1 if she lowers another by 1. She raises Reason to 13 and lowers Savvy to 7.
+    * **Prime:** she can raise two different attributes by 1. She picks Reason again, for a 14, and Heartiness, also for a 14.
+
+    Reaching 13 Reason earns her the Cleric's +5% XP bonus after all. The lower Savvy costs her a little: she can have 1 fewer henchman, and their base loyalty drops from 9 to 7.
+
+    ### Step 3. Select Starting Equipment
+    A **Priest** rolls 5d6 and multiplies by 10. Sarah gets a 24, so Astril has 240 silver to spend.
+
+    <div class="green-table">
+    | **Item** | **Cost** | **EP** |
+    |:--|--:|:--:|
+    | Light armor | 25 Silver | 0 |
+    | Reinforced medium shield | 20 Silver | 2 |
+    | Military flail | 15 Silver | 1 |
+    | Longbow | 10 Silver | 2 |
+    | Arrows (20) | 7 Silver | 1 |
+    | Holy emblem, worn | 15 Silver | 0 |
+    | Backpack | 5 Silver | - |
+    | Iron rations (2) | 6 Silver | 1 |
+    | Waterskin | 1 Silver | 1 |
+    | Holy water (2) | 50 Silver | 1 |
+    | Coins left over: 86 Silver | | 1 |
+    | **Total** | | **10** |
+    </div>
+
+    She could have bought munition medium armor for 150 silver, but it's 3 EP and only 1 AC better. She'd rather save her money.
+
+    ### Step 4. Finalize Gameplay Math
+    * **Grit:** 3 from her class, 4 from Heartiness, and 3 from Presence, for 10.
+    * **Hit points:** 6.
+    * **Armor Class:** 10 from light armor and 2 from her shield, for 12. When she needs both hands for her bow, it's 10.
+    * **Attacks:** her Brawn and Precision add nothing, so she attacks at +2 with either weapon. Both deal 1d6 + 2.
+    * **Shield Block:** her shield's Block Value of 3, plus half her Combat Bonus, soaks 4 damage.
+    * **Encumbrance:** with her Brawn, she's Lightly Encumbered at 7 EP and Moderately Encumbered at 13. She's carrying 10, so she's Lightly Encumbered. That doesn't slow her down, and her speed stays at 25 feet.
+
+    Her Saving Throws come straight from the Cleric table. Her shield makes each of them 2 easier when the save is evadable.
+
+    <div class="blue-table">
+    | **Doom** | **Device** | **Binding** | **Breath** | **Spell** |
+    |:--:|:--:|:--:|:--:|:--:|
+    | 15 | 16 | 14 | 16 | 15 |
+    </div>
+
+    ### Step 5. Finalize Roleplay
+    Sarah rolls 2d8 for a 9 and 2d4 for a 3. That makes Astril 5 feet 2 inches tall and 102 lbs.
+
+    Maria's character is going to be a farmer, and the two of them decide their characters are married. Astril kept the farm fed through the lean years with her bow. Then she joined the Iron Crown, and her husband wasn't about to let her go off without him. That's plenty of backstory to start playing.
   </TabItem>
 
   <TabItem label="Brynjolf the Human Fighter">
-    Maria has been playing ITD&TD for a while, and this will be her third character for a major campaign.
+    Maria has been playing for a while, and this will be her third character in a major campaign. She knows the steps, so we'll stick to the choices she makes.
+
+    ### Step 1. Determine Attributes
+    <div class="orange-table">
+    | **Score** | **Roll 1** | **Roll 2** | **Roll 3** | **Roll 4** | **Discard** | **Total** |
+    |:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+    | **Brawn** | 4 | 5 | 6 | 1 | Roll 4 (1) | 15 |
+    | **Heartiness** | 5 | 6 | 1 | 6 | Roll 3 (1) | 17 |
+    | **Agility** | 6 | 5 | 5 | 1 | Roll 4 (1) | 16 |
+    | **Precision** | 4 | 5 | 4 | 1 | Roll 4 (1) | 13 |
+    | **Logic** | 3 | 3 | 2 | 1 | Roll 4 (1) | 8 |
+    | **Reason** | 6 | 1 | 5 | 6 | Roll 2 (1) | 17 |
+    | **Savvy** | 4 | 1 | 4 | 3 | Roll 2 (1) | 11 |
+    | **Presence** | 1 | 4 | 4 | 4 | Roll 1 (1) | 12 |
+    </div>
+
+    Those are great rolls. A 17 Heartiness gives him 7 maximum hit points, +5 Grit, and a Healing Rate of 3. His 16 Agility is good for +1 to his Armor Class and to evadable saves. The 8 Logic means he can't read, but it doesn't carry a penalty.
+
+    ### Step 2. Determine ABCs
+    **Ancestry.** Maria picks human. Brynjolf has a move speed of 25 feet, normal vision, and speaks Common. His Ambition feature gives him +10% to all the XP he earns.
+
+    **Background.** He was a farmer.
+
+    **Class.** His best score is his 17 Reason, which is what a Cleric wants. Maria doesn't want a Cleric. She wants somebody with a very big sword, so she picks Fighter. Brynjolf gains the **Soldier** keyword, proficiency with all armor and shields, and the Laden Fighting and Weapon Master features.
+
+    Fighters start Familiar with every weapon group, so her 6 upgrades all go toward Proficient: Great Swords, Single-Handed Swords, Long-Gripped Swords, Spears, Bows, and Daggers.
+
+    For his Ancestral Training, a human **Soldier** gets Survivor's Instinct, a +1 bonus to one Saving Throw. She picks Spell, since it's tied for his worst.
+
+    **Age.** A human **Soldier** starts at 13 and adds 2d6. Maria rolls a 4 and a 6, so Brynjolf is 23. That's Young, so she may raise one attribute by 1 and lower another by 1. She raises Brawn from 15 to 16 and lowers Presence from 12 to 11.
+
+    That one point of Brawn does a lot. He now deals +1 damage, can carry another 1 EP, and his Fighter XP bonus goes from +5% to +10%. With Ambition, that's +20%. The lost point of Presence changes nothing.
+
+    ### Step 3. Select Starting Equipment
+    A **Soldier** rolls 5d8 and multiplies by 10. Maria gets a 29, for 290 silver.
+
+    <div class="green-table">
+    | **Item** | **Cost** | **EP** |
+    |:--|--:|:--:|
+    | Munition medium armor | 150 Silver | 3 |
+    | Great sword | 45 Silver | 2 |
+    | Viking sword | 15 Silver | 1 |
+    | Reinforced small shield, on his back | 2 Silver | 2 |
+    | Javelins (2) | 2 Silver | 1 |
+    | Explorer's Kit | 14 Silver | 4 |
+    | Tinder box | 1 Silver | 1 |
+    | Coins left over: 61 Silver | | 1 |
+    | **Total** | | **15** |
+    </div>
+
+    The great sword is what he wants to use. The Viking sword and shield are for when things go badly, or the hallway is too narrow. The Explorer's Kit also makes him the only one in the party who thought to bring torches.
+
+    ### Step 4. Finalize Gameplay Math
+    * **Grit:** 5 from his class, 5 from Heartiness, and 3 from Presence, for 13.
+    * **Hit points:** 7.
+    * **Armor Class:** 11 from his armor and 1 from Agility, for 12. With his shield in hand, it's 13.
+    * **Great sword:** +2 to attack, and 1d10 + 3 damage (+2 from his Combat Bonus and +1 from Brawn).
+    * **Viking sword or javelin:** +2 to attack, and 1d6 + 3 damage.
+    * **Encumbrance:** his Brawn and Laden Fighting each raise his thresholds by 2, so he isn't Moderately Encumbered until 16 EP. He's carrying 15, so his speed is still 25 feet. The first good pile of silver will change that.
+
+    His Spell save would be 15, but Survivor's Instinct makes it 14.
+
+    <div class="blue-table">
+    | **Doom** | **Device** | **Binding** | **Breath** | **Spell** |
+    |:--:|:--:|:--:|:--:|:--:|
+    | 14 | 15 | 14 | 15 | 14 |
+    </div>
+
+    ### Step 5. Finalize Roleplay
+    You can roll your height and weight, or just pick them. Maria picks 6 feet 1 inch and 195 lbs., because she knows what she wants him to look like. Brynjolf is married to Astril, and he's here because she is.
   </TabItem>
 
-  <TabItem label="Cerrig the Dwarven Thief">
-    James hasn't played yet, but walked through character creation with Clint several times, creating a few example characters on the way, he thinks he's ready to play for real.
+  <TabItem label="Cerrig the Dwarf Thief">
+    James hasn't played yet, but he's walked through character creation with Clint several times and made a few practice characters along the way. He thinks he's ready to play for real.
+
+    ### Step 1. Determine Attributes
+    <div class="orange-table">
+    | **Score** | **Roll 1** | **Roll 2** | **Roll 3** | **Roll 4** | **Discard** | **Total** |
+    |:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+    | **Brawn** | 4 | 4 | 2 | 1 | Roll 4 (1) | 10 |
+    | **Heartiness** | 4 | 4 | 4 | 2 | Roll 4 (2) | 12 |
+    | **Agility** | 4 | 4 | 6 | 1 | Roll 4 (1) | 14 |
+    | **Precision** | 4 | 1 | 5 | 4 | Roll 2 (1) | 13 |
+    | **Logic** | 3 | 1 | 5 | 1 | Roll 2 (1) | 9 |
+    | **Reason** | 2 | 2 | 5 | 4 | Roll 1 (2) | 11 |
+    | **Savvy** | 3 | 4 | 2 | 3 | Roll 3 (2) | 10 |
+    | **Presence** | 1 | 3 | 2 | 4 | Roll 1 (1) | 9 |
+    </div>
+
+    There's nothing special here, and not one of these scores gives him a bonus to an attack or damage roll. James is a little disappointed until Clint points out that nothing gives him a penalty either. The differences are small, and Cerrig will do just fine.
+
+    ### Step 2. Determine ABCs
+    **Ancestry.** James picks dwarf, which comes with a long list of features. The big ones are Dwarven Fortitude, which gives him +4 to Saves vs Doom, and Dwarven Toughness, which gives him 1 more hit point. His speed is only 20 feet, he has low-light vision and Infravision, and he speaks Common and Dwarvish.
+
+    **Background.** Cerrig was an architect. It isn't on the list of example backgrounds, but Clint is happy with it. It should come in handy when somebody asks if the ceiling is going to hold.
+
+    **Class.** An architect knows how buildings go together, and where people hide things in them. James picks Thief. Cerrig gains the **Adept** keyword, proficiency with light and medium armor and with bucklers and small shields, and the Backstab and Thief Skills features. His Savvy of 10 doesn't earn him an XP bonus.
+
+    He has 4 weapon upgrades. One makes him Proficient with Daggers, and one makes him Proficient with Crossbows. Thieves don't start Familiar with Single-Handed Axes, so it takes the last two to make him Proficient with those.
+
+    Why spend half of his upgrades on axes? His Ancestral Training. A dwarf **Adept** gets Underhanded, which makes a hand axe Treacherous in Cerrig's hands, and that means more damage when he Backstabs with it.
+
+    **Age.** A dwarf **Adept** starts at 15 and adds 5d10. James rolls a 24, so Cerrig is 39, still a youthful dwarf. He could raise his Brawn or Precision by 1, but he'd have to lower his Presence by 1. Neither would change any of his bonuses, so James leaves his attributes alone.
+
+    ### Step 3. Select Starting Equipment
+    An **Adept** rolls 4d6 and multiplies by 10. James gets a 17, for 170 silver.
+
+    <div class="green-table">
+    | **Item** | **Cost** | **EP** |
+    |:--|--:|:--:|
+    | Light armor | 25 Silver | 0 |
+    | Thieves' Kit | 66 Silver | 4 |
+    | Light crossbow | 35 Silver | 1 |
+    | Bolts (20) | 7 Silver | 1 |
+    | Daggers (3) | 6 Silver | 1 |
+    | Hand axe | 1 Silver | 1 |
+    | Iron rations (1) | 3 Silver | 1 |
+    | Waterskin | 1 Silver | 1 |
+    | Coins left over: 26 Silver | | 1 |
+    | **Total** | | **11** |
+    </div>
+
+    The Thieves' Kit is most of the bill, but it comes with the thieves' tools he needs to pick a lock.
+
+    ### Step 4. Finalize Gameplay Math
+    * **Grit:** 2 from his class, 3 from Heartiness, and 3 from Presence, for 8.
+    * **Hit points:** 5 from Heartiness and 1 from Dwarven Toughness, for 6.
+    * **Armor Class:** 10.
+    * **Light crossbow:** +2 to attack, and 1d6 + 2 damage.
+    * **Dagger or hand axe:** +2 to attack, and 1d4 + 2 damage.
+    * **Backstab:** another 1d4 damage when he has Combat Supremacy, or when one of his allies is next to the target.
+    * **Skill Floor:** 10 for sneaking and other thief work, and 7 for delicate work like picking a lock.
+    * **Encumbrance:** he's carrying 11 EP, so he's Lightly Encumbered. At 12 he'd be Moderately Encumbered, which would slow most characters down, but not a dwarf.
+
+    His Doom save would be 16, but Dwarven Fortitude makes it 12. He gets the same +4 on any other save against Sorcery.
+
+    <div class="blue-table">
+    | **Doom** | **Device** | **Binding** | **Breath** | **Spell** |
+    |:--:|:--:|:--:|:--:|:--:|
+    | 12 | 15 | 16 | 14 | 16 |
+    </div>
+
+    ### Step 5. Finalize Roleplay
+    James rolls 2d4 for a 6 and 2d6 for a 7, so Cerrig is 4 feet 3 inches tall and 172 lbs. He used to draw up plans for vaults. Eventually he noticed how much more the things inside them were worth than he was being paid.
   </TabItem>
 
   <TabItem label="Derrian the Halfling Magic-User">
-  Ronnie has played once before, and is hoping he can roll good enough to play a magic-user, like he did last time. 
+    Ronnie has played once before, and he's hoping he can roll well enough to play a Magic-User like he did last time.
+
+    ### Step 1. Determine Attributes
+    <div class="orange-table">
+    | **Score** | **Roll 1** | **Roll 2** | **Roll 3** | **Roll 4** | **Discard** | **Total** |
+    |:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+    | **Brawn** | 1 | 2 | 4 | 2 | Roll 1 (1) | 8 |
+    | **Heartiness** | 4 | 5 | 1 | 4 | Roll 3 (1) | 13 |
+    | **Agility** | 1 | 2 | 1 | 6 | Roll 1 (1) | 9 |
+    | **Precision** | 4 | 4 | 4 | 1 | Roll 4 (1) | 12 |
+    | **Logic** | 5 | 3 | 1 | 5 | Roll 3 (1) | 13 |
+    | **Reason** | 3 | 5 | 1 | 6 | Roll 3 (1) | 14 |
+    | **Savvy** | 4 | 3 | 5 | 1 | Roll 4 (1) | 12 |
+    | **Presence** | 3 | 5 | 4 | 4 | Roll 1 (3) | 13 |
+    </div>
+
+    Magic-Users care about Logic, and he rolled a 13. That's just enough for a +5% XP bonus, so Ronnie gets his Magic-User. The 13 Heartiness is a nice surprise too, since Magic-Users don't get much Grit from their class.
+
+    ### Step 2. Determine ABCs
+    **Ancestry.** Ronnie picks halfling. Derrian is Small, has a speed of 20 feet and low-light vision, and speaks Common. Being Small limits his weapons: he can't use anything Heavy or Two-Handed, so there's no wizard's staff for him. Sling Training makes up for some of it, since he starts Familiar with the Sling.
+
+    **Background.** He was an innkeeper, which means he's heard every rumor there is.
+
+    **Class.** As a Magic-User, he gains the **Arcanist** keyword and the Spellcasting feature. He isn't proficient with any armor or shields, and he couldn't cast in them if he were. His class also teaches him to read and write one native language, since his Logic is at least 8. He takes Common.
+
+    He starts Familiar with Daggers and Staves, and gets 2 weapon upgrades. Magic-Users can't go past Familiar during character creation, so he spends them on two new groups: Throwing Darts, and Clubs and Maces.
+
+    For his Ancestral Training, a halfling **Arcanist** gets Folk Wisdom. He counts as having the **Priest** keyword when he's working out if he can use a magical item.
+
+    **Spells.** Derrian starts with a spellbook of his own, and it needs some spells in it. Every Magic-User gets *Read Magic*. The next two are random, so Ronnie rolls a 69 and an 18 on the Random Starting Spells table, for *Read Languages* and *Entangle*. Then he picks two himself, *Charm Person* and *Magic Missile*, along with five cantrips: *Candle Light*, *Daze*, *Keen Ear*, *Weoca*, and *Whisper*.
+
+    Knowing a spell isn't the same as having it ready. At 1st level he can prepare three 1st-level spells and three cantrips at a time, and he can cast cantrips four times a day. He starts with *Charm Person*, *Magic Missile*, and *Entangle* prepared, along with *Candle Light*, *Daze*, and *Whisper*.
+
+    **Age.** A halfling **Arcanist** starts at 22 and adds 3d6. Ronnie rolls a 14, so Derrian is 36.
+
+    * **Young:** the trade here is optional, and Ronnie skips it. He'd have to lower Brawn or Logic, and he isn't touching that Logic.
+    * **Prime:** this one isn't optional. He raises Precision from 12 to 13 and Reason from 14 to 15.
+
+    ### Step 3. Select Starting Equipment
+    An **Arcanist** rolls 3d6 and multiplies by 10. Ronnie gets a 12, for 120 silver.
+
+    <div class="green-table">
+    | **Item** | **Cost** | **EP** |
+    |:--|--:|:--:|
+    | Spellbook (his own) | - | 3 |
+    | Component Kit | 10 Silver | 2 |
+    | Sling | 1 Copper | 1 |
+    | Sling bullets (20) | 5 Copper | 1 |
+    | Daggers (2) | 4 Silver | 1 |
+    | Backpack | 5 Silver | - |
+    | Iron rations (2) | 6 Silver | 1 |
+    | Waterskin | 1 Silver | 1 |
+    | Coins left over: 93 Silver, 4 Copper | | 1 |
+    | **Total** | | **11** |
+    </div>
+
+    His spellbook is free, since he made it himself, but it still weighs 3 EP. The sling and all of its bullets cost him less than a single silver. He holds on to the rest of his silver, because copying new spells into his book gets expensive.
+
+    ### Step 4. Finalize Gameplay Math
+    * **Grit:** 1 from his class, 4 from Heartiness, and 4 from Presence, for 9.
+    * **Hit points:** 6.
+    * **Armor Class:** 8. That's what you get for wearing no armor.
+    * **Sling or dagger:** +1 to attack, and 1d4 + 1 damage.
+    * **Encumbrance:** he's carrying 11 EP, so he's Lightly Encumbered and keeps his speed of 20 feet. One more EP would make him Moderately Encumbered, so somebody else can carry the rope.
+
+    <div class="blue-table">
+    | **Doom** | **Device** | **Binding** | **Breath** | **Spell** |
+    |:--:|:--:|:--:|:--:|:--:|
+    | 16 | 15 | 16 | 15 | 14 |
+    </div>
+
+    ### Step 5. Finalize Roleplay
+    Ronnie rolls 2d8 for a 13 and 1d4 for a 4. That makes Derrian 3 feet 7 inches tall and 82 lbs. One of his guests skipped out on the bill and left a crate of books behind. Derrian read them all, and then he sold the inn.
   </TabItem>
 
-  <TabItem label="Estelle the Elf Fighter\Magic-User">
-  Lynn plays often, and is looking forward to trying out a multi-class character if she can. 
+  <TabItem label="Elowen the Elf Fighter\Magic-User">
+    Lynn plays often, and is looking forward to trying out a multi-class character if she can. If you're new, look at one of the other characters first. This one has two of everything.
+
+    ### Step 1. Determine Attributes
+    <div class="orange-table">
+    | **Score** | **Roll 1** | **Roll 2** | **Roll 3** | **Roll 4** | **Discard** | **Total** |
+    |:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+    | **Brawn** | 4 | 3 | 5 | 4 | Roll 2 (3) | 13 |
+    | **Heartiness** | 6 | 1 | 3 | 4 | Roll 2 (1) | 13 |
+    | **Agility** | 3 | 4 | 2 | 4 | Roll 3 (2) | 11 |
+    | **Precision** | 4 | 3 | 5 | 1 | Roll 4 (1) | 12 |
+    | **Logic** | 5 | 5 | 1 | 5 | Roll 3 (1) | 15 |
+    | **Reason** | 1 | 3 | 3 | 3 | Roll 1 (1) | 9 |
+    | **Savvy** | 4 | 3 | 2 | 1 | Roll 4 (1) | 9 |
+    | **Presence** | 2 | 1 | 3 | 1 | Roll 2 (1) | 6 |
+    </div>
+
+    That 6 in Presence hurts. Two scores of 6 or lower would have let her throw the character out and start over, but she only has the one. The 15 Logic is what she was hoping for.
+
+    ### Step 2. Determine ABCs
+    **Ancestry.** Lynn knows where she's going with this, and picks elf. Elowen has a speed of 25 feet, low-light vision, and Ultravision. She speaks Elvish and Common. She also has the **Fey** keyword instead of **Animus**, which matters for some spells.
+
+    The feature Lynn is after is Wanderer. It gives a Fighter\Magic-User +5% XP, and lets her take two Ancestral Training features instead of one.
+
+    **Background.** Elowen was a nurse.
+
+    **Classes.** She gains the **Soldier** keyword from Fighter and the **Arcanist** keyword from Magic-User. Two classes can't both give you the same archetype keyword, so this pairing is allowed. Here's how she puts them together:
+
+    * **Armor and shields:** she's proficient with anything either class allows, so the Fighter gives her all of them.
+    * **Weapons:** she only starts Familiar with groups that both classes list, which leaves Daggers and Staves. She does get the Fighter's 6 upgrades, though. One each makes her Proficient with Daggers and Staves, and two each make her Proficient with Single-Handed Swords and Bows.
+    * **Features:** she gets both sets, so she has Laden Fighting, Weapon Master, and Spellcasting.
+    * **XP:** she tracks each class separately, and splits what she earns evenly between them. She'll level up slower than everyone else.
+
+    For her Ancestral Training, she takes both Mail and Mantle, which lets her cast spells in light, medium, or heavy armor, and Elven Accuracy, which helps when she's shooting at long range or into melee.
+
+    **Spells.** Like any Magic-User, she starts with *Read Magic* in her spellbook. She rolls an 88 and a 60 for her random spells, getting *Unseen Porter* and *Locate Plant or Animal*, and then picks *Sleep* and *Shield*. Her cantrips are *Candle Light*, *Daze*, *Keen Ear*, *Magic Strike*, and *Roving*.
+
+    She prepares *Sleep*, *Shield*, and *Unseen Porter*, along with *Candle Light*, *Keen Ear*, and *Magic Strike*. Preparing *Unseen Porter* uses up a piece of string, so she marks off 1 use of her Component Kit.
+
+    **Age.** With more than one archetype keyword, you use the highest base age and roll the dice for all of them. For an elf, that's 50, plus 2d100 + 5d10 for **Arcanist**, plus 1d100 + 3d12 for **Soldier**. Lynn rolls 97 and 116, so Elowen is 263 and in her Prime.
+
+    * **Young:** she raises Logic to 16 and lowers Brawn to 12.
+    * **Prime:** she raises Logic again, to 17, and Presence to 7.
+
+    The lost point of Brawn costs her 1 EP on each of her thresholds. In return, her Magic-User XP bonus goes up to +10%, and she can read and write both of her native languages. With Wanderer, that comes to +15% for Magic-User. Her Brawn doesn't earn a Fighter bonus, so she gets +5% there.
+
+    ### Step 3. Select Starting Equipment
+    With more than one archetype keyword, she picks which one to roll for. **Soldier** pays better than **Arcanist**, so she rolls 5d8 and gets a 20, for 200 silver.
+
+    <div class="green-table">
+    | **Item** | **Cost** | **EP** |
+    |:--|--:|:--:|
+    | Spellbook (her own) | - | 3 |
+    | Component Kit | 10 Silver | 2 |
+    | Light armor | 25 Silver | 0 |
+    | Arming sword | 20 Silver | 1 |
+    | Recurve bow | 30 Silver | 2 |
+    | Arrows (20) | 7 Silver | 1 |
+    | Backpack | 5 Silver | - |
+    | Iron rations (2) | 6 Silver | 1 |
+    | Waterskin | 1 Silver | 1 |
+    | Coins left over: 96 Silver | | 1 |
+    | **Total** | | **12** |
+    </div>
+
+    She can cast in armor, but a Free-Hand caster still needs an empty hand, so she skips the shield.
+
+    ### Step 4. Finalize Gameplay Math
+    * **Grit:** she adds the Grit from both classes and divides by two. That's 5 and 1, for 3. Heartiness adds 4 and Presence adds 2, for 9.
+    * **Hit points:** 6.
+    * **Armor Class:** 10.
+    * **Combat Bonus:** she uses the better of her two classes, which is the Fighter's +2.
+    * **Arming sword or recurve bow:** +2 to attack, and 1d6 + 2 damage.
+    * **Encumbrance:** Laden Fighting raises her thresholds by 2, so she isn't Moderately Encumbered until 14 EP. She's carrying 12, and keeps her speed of 25 feet.
+
+    For each Saving Throw, she compares her two classes and uses the lower number. Only her Spell save comes from Magic-User.
+
+    <div class="blue-table">
+    | **Doom** | **Device** | **Binding** | **Breath** | **Spell** |
+    |:--:|:--:|:--:|:--:|:--:|
+    | 14 | 15 | 14 | 15 | 14 |
+    </div>
+
+    ### Step 5. Finalize Roleplay
+    Lynn picks 4 feet 11 inches and 104 lbs. Elowen spent decades patching up people who came back from adventures. She's curious to see what keeps doing that to them.
   </TabItem>
 </Tabs>

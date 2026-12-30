@@ -9,7 +9,7 @@
 import { getCollection, getEntry, render } from "astro:content";
 import { resolveCreature } from "../../lib/rules/creatureData";
 import { getLevelRow, getProgression, getSizeRow, getAttributeTable, lookup, averageGrit, num, type AttributeName } from "../../lib/rules";
-import { BASE_XP, creatureXp, diceForCombatBonus, stepDie, toSilver, gearValue, parseWeaponDamage, expandDamageType, signed, plusFlat } from "../../lib/rules/creature";
+import { baseXp, creatureXp, diceForCombatBonus, stepDie, toSilver, gearValue, parseWeaponDamage, expandDamageType, signed, plusFlat } from "../../lib/rules/creature";
 
 interface Props { id: string; level?: number; class?: string; title?: string; anchor?: boolean | string }
 const { id, level: levelProp, class: classProp, title: titleProp, anchor = true } = Astro.props as Props;
@@ -220,23 +220,22 @@ const defenses = [
   allImmune.length ? `**Immune:** ${allImmune.join(", ")}` : "",
   d.vulnerable.length ? `**Vulnerable:** ${d.vulnerable.join(", ")}` : "",
 ].filter(Boolean);
-const classXp = ["commoner", "journeyman"].includes(d.class) ? -90 : 0;
-const xpPercent = traits.reduce((s: number, t: any) => s + (t?.data.xp ?? 0), 0) + 5 * (d.resist.length + d.immune.length) - 5 * d.vulnerable.length + d.xpMod + classXp + sz.xp;
-const xp = ov.xp ?? creatureXp(d.level, xpPercent);
+const base = baseXp(d.level, d.class);
+const xpPercent = traits.reduce((s: number, t: any) => s + (t?.data.xp ?? 0), 0) + 5 * (d.resist.length + d.immune.length) - 5 * d.vulnerable.length + d.xpMod + sz.xp;
+const xp = ov.xp ?? creatureXp(d.level, xpPercent, d.class);
 {
   const parts = [
     ...traits.filter((t: any) => t?.data.xp).map((t: any) => `${t.data.title} ${signed(t.data.xp)}%`),
     ...(d.resist.length + d.immune.length ? [`${d.resist.length + d.immune.length} resistance/immunity × 5% = ${signed(5 * (d.resist.length + d.immune.length))}%`] : []),
     ...(d.vulnerable.length ? [`${d.vulnerable.length} vulnerability × 5% = ${signed(-5 * d.vulnerable.length)}%`] : []),
-    ...(classXp ? [`${className} ${classXp}%`] : []),
     ...(sz.xp ? [`size ${d.size} ${signed(sz.xp)}%`] : []),
     ...(d.xpMod ? [`modifier ${signed(d.xpMod)}%`] : []),
   ];
   const mult = Math.min(3, Math.max(0, 1 + xpPercent / 100));
   calc.unshift({ label: "XP", lines: [
-    `Base XP for level ${d.level}: ${BASE_XP[d.level]?.toLocaleString("en-US")}.`,
+    `Base XP for ${["commoner", "journeyman"].includes(d.class) ? `a ${className}, equal to its level` : `level ${d.level}`}: ${base.toLocaleString("en-US")}.`,
     parts.length ? `Percentages: ${parts.join(", ")} (total ${signed(xpPercent)}%).` : "No percentages.",
-    `${BASE_XP[d.level]} × ${mult.toFixed(2)} = ${(BASE_XP[d.level] * mult).toFixed(1)}, rounded to the nearest ${BASE_XP[d.level] * mult < 100 ? 5 : 50}${ov.xp !== undefined ? `; overridden to ${ov.xp}` : ""} = ${xp}.`,
+    `${base} × ${mult.toFixed(2)} = ${(base * mult).toFixed(1)}, rounded to the nearest ${base * mult < 100 ? 5 : 50}${ov.xp !== undefined ? `; overridden to ${ov.xp}` : ""} = ${xp}.`,
   ] });
 }
 const morale = moraleNA ? "N/A" : (d.morale ?? "—");
@@ -259,7 +258,7 @@ const traitRows = [
     </div>
     <div class="cc-head__row">
       <span class="cc-head__keywords">{d.keywords.join(" · ")}</span>
-      <span class="cc-head__xp"><strong>{xp.toLocaleString("en-US")} XP</strong>{xpPercent !== 0 && ov.xp === undefined && <span class="cc-muted"> · base {BASE_XP[d.level]?.toLocaleString("en-US")}</span>}</span>
+      <span class="cc-head__xp"><strong>{xp.toLocaleString("en-US")} XP</strong>{xpPercent !== 0 && ov.xp === undefined && <span class="cc-muted"> · base {base.toLocaleString("en-US")}</span>}</span>
     </div>
   </header>
   <div class="gameplay-card__body">

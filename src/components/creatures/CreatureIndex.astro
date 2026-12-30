@@ -35,7 +35,7 @@ for (const [path, raw] of Object.entries(pages)) {
       name, family, href: `/foliooffiends/03-creatures/${slug}/#${anchor}`, level,
       essence: d.keywords.find((k: string) => ESSENCES.includes(k)) ?? "—",
       form: d.keywords.filter((k: string) => FORMS.includes(k)).join(", ") || "—",
-      xp: d.overrides?.xp ?? creatureXp(level, pct),
+      xp: d.overrides?.xp ?? creatureXp(level, pct, cls),
     });
   }
 }

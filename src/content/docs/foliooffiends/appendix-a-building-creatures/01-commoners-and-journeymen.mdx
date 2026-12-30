@@ -8,41 +8,43 @@ import GameplayCard from '../../../../components/GameplayCard.astro';
 import FeatureSection from '../../../../components/FeatureSection.astro';
 import FeatureSubsection from '../../../../components/FeatureSubsection.astro';
 
-Most people in the world never take up a sword or a spellbook. Farmers, herders, porters, servants, and the torchbearers adventurers hire for a few silver a day are **commoners**. A commoner who has mastered a craft or profession is a **journeyman**. Both use the Commoner table in place of a class.
+Most people in the world never take up a sword or a spellbook. Farmers, herders, porters, servants, and the torchbearers adventurers hire for a few silver a day are **commoners**. A commoner who has learned a craft or profession is a **journeyman**. Both use the Journeyman table below in place of a class.
 
 ## The Commoner
 
-A commoner has a level like any other creature, but you set it: commoners don't earn experience. Their level reflects years of hard living, not deeds.
+A commoner exists only at 1st level. Someone who grows beyond that has become something else: a journeyman, or a classed character. Use the 1st-level row of the Journeyman table.
 
-- **Grit:** a commoner's Grit is the total shown for its level. Add the Grit Contribution from its Heartiness and Presence scores, as a classed character does.
-- **Weapons:** a commoner is Familiar with two weapons of its choice, such as a spear and a sling. These are individual weapons, not weapon groups: with a Combat Bonus of +0, that is the most a commoner can be Familiar with.
-- **Keywords:** the Commoner table grants no Archetype keyword.
-- **Experience value:** a commoner is worth 90% less experience than a creature of its level (see the creature's card).
+These rules apply to commoners and journeymen alike:
+
+- **Grit:** their Grit is the total shown for their level. Add the Grit Contribution from their Heartiness and Presence scores, as a classed character does.
+- **Weapons:** they are Familiar with two weapons of their choice, such as a spear and a sling. These are individual weapons, not weapon groups.
+- **Keywords:** the Journeyman table grants no Archetype keyword.
+- **Experience value:** their base experience value is equal to their level, instead of the usual value for a creature of that level. Round it to the nearest 5 as normal, so a commoner is worth nothing.
+
+## The Journeyman
+
+A journeyman is a commoner with a trade, and can reach 14th level. You set their level, because journeymen don't earn experience. It reflects years at their craft, not deeds. Mastery makes them better at their work, not much harder to kill.
 
 <div class="green-table compact-table">
 
 | **Level** | **Grit** | **Combat** | **Doom** | **Device** | **Binding** | **Breath** | **Spell** |
 |:---------:|:--------:|:----------:|:--------:|:----------:|:-----------:|:----------:|:---------:|
 | **1**     | 1        | 0          | 18       | 18         | 18          | 18         | 19        |
-| **2**     | 2        | 0          | 18       | 18         | 18          | 18         | 19        |
-| **3**     | 3        | 0          | 18       | 18         | 18          | 18         | 19        |
-| **4**     | 4        | 0          | 17       | 17         | 17          | 17         | 18        |
-| **5**     | 5        | 1          | 17       | 17         | 17          | 17         | 18        |
-| **6**     | 6        | 1          | 17       | 17         | 17          | 17         | 18        |
-| **7**     | 7        | 1          | 16       | 16         | 16          | 16         | 17        |
-| **8**     | 8        | 1          | 16       | 16         | 16          | 16         | 17        |
-| **9**     | 9        | 1          | 16       | 16         | 16          | 16         | 17        |
-| **10**    | 10       | 2          | 15       | 15         | 15          | 15         | 16        |
+| **2**     | 1        | 0          | 18       | 18         | 18          | 18         | 19        |
+| **3**     | 1        | 0          | 18       | 18         | 18          | 18         | 19        |
+| **4**     | 2        | 0          | 17       | 17         | 17          | 17         | 18        |
+| **5**     | 2        | 1          | 17       | 17         | 17          | 17         | 18        |
+| **6**     | 2        | 1          | 17       | 17         | 17          | 17         | 18        |
+| **7**     | 3        | 1          | 16       | 16         | 16          | 16         | 17        |
+| **8**     | 3        | 1          | 16       | 16         | 16          | 16         | 17        |
+| **9**     | 3        | 1          | 16       | 16         | 16          | 16         | 17        |
+| **10**    | 4        | 2          | 15       | 15         | 15          | 15         | 16        |
+| **11**    | 4        | 2          | 15       | 15         | 15          | 15         | 16        |
+| **12**    | 4        | 2          | 15       | 15         | 15          | 15         | 16        |
+| **13**    | 5        | 2          | 14       | 14         | 14          | 14         | 15        |
+| **14**    | 5        | 2          | 14       | 14         | 14          | 14         | 15        |
 
 </div>
-
-:::tip[Beyond 5th Level]{icon="information"}
-A commoner without a trade rarely passes 5th level. If one has lived a life that would take it further, it has probably become something else: build it as a classed character instead. Journeymen can reach 10th level.
-:::
-
-## The Journeyman
-
-A journeyman is a commoner with a trade.
 
 <GameplayCard
   colorSet="fixedfeature"
@@ -51,7 +53,28 @@ A journeyman is a commoner with a trade.
   headerOrder={['title', 'subeyebrow']}
   toc
 >
-Choose one trade or profession, such as smith, mason, scribe, herbalist, sailor, or carpenter. You are Fully Eligible for the tasks of your trade, and you have a Skill Floor of 10 for them, though you are not an Adept (see Skill Floors in Chapter 01: Core Rules of the Player's Guide). This Skill Floor never increases.
+Choose one trade or profession, such as smith, mason, scribe, herbalist, sailor, or carpenter. You are Fully Eligible for the tasks of your trade, and you have a Skill Floor of 10 for them, though you are not an Adept (see Skill Floors in Chapter 01: Core Rules of the Player's Guide).
 
 A journeyman has only one trade.
+
+  <FeatureSection title="Feature Improvements">
+      <FeatureSubsection title="When you Reach 3rd Level">
+        * Your Skill Floor for your trade increases to 11.
+      </FeatureSubsection>
+      <FeatureSubsection title="When you Reach 5th Level">
+        * Your Skill Floor for your trade increases to 12.
+      </FeatureSubsection>
+      <FeatureSubsection title="When you Reach 7th Level">
+        * Your Skill Floor for your trade increases to 13.
+      </FeatureSubsection>
+      <FeatureSubsection title="When you Reach 9th Level">
+        * Your Skill Floor for your trade increases to 14.
+      </FeatureSubsection>
+      <FeatureSubsection title="When you Reach 11th Level">
+        * Your Skill Floor for your trade increases to 15.
+      </FeatureSubsection>
+      <FeatureSubsection title="When you Reach 13th Level">
+        * Your Skill Floor for your trade increases to 16.
+      </FeatureSubsection>
+  </FeatureSection>
 </GameplayCard>

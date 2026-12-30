@@ -3,12 +3,19 @@
 /** Base creature XP by level (approved 2026-12-09; lives in claude/gm-guide-drafts.md until the GM's Guide page exists). */
 export const BASE_XP: Record<number, number> = {
   1: 5, 2: 10, 3: 20, 4: 30, 5: 60, 6: 110, 7: 210, 8: 400, 9: 450, 10: 500, 11: 550, 12: 800, 13: 1200,
+  14: 1600, 15: 2000, 16: 2500, 17: 3000, 18: 4000, 19: 5000, 20: 6000,
 };
 
-/** Final XP: base × (1 + percentages), capped at ×3, rounded to the nearest 5 below 100 and the nearest 50 from 100. */
-export function creatureXp(level: number, percent: number): number {
-  const base = BASE_XP[level];
+/** Base XP for a creature: its level for Commoners and Journeymen, the table above for everything else. */
+export function baseXp(level: number, cls: string): number {
+  const base = ["commoner", "journeyman"].includes(cls) ? level : BASE_XP[level];
   if (base === undefined) throw new Error(`No base XP for level ${level}`);
+  return base;
+}
+
+/** Final XP: base × (1 + percentages), capped at ×3, rounded to the nearest 5 below 100 and the nearest 50 from 100. */
+export function creatureXp(level: number, percent: number, cls: string): number {
+  const base = baseXp(level, cls);
   const mult = Math.min(3, Math.max(0, 1 + percent / 100));
   const raw = base * mult;
   const step = raw < 100 ? 5 : 50;
@@ -52,10 +59,9 @@ export function expandDamageType(t: string): string {
 export const signed = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
 export const plusFlat = (n: number) => (n === 0 ? "" : n > 0 ? ` + ${n}` : ` − ${Math.abs(n)}`);
 
-/** A creature's total XP percentage: traits, +5% per resistance or immunity, -5% per vulnerability, xpMod, and -90% for Commoners and Journeymen. */
+/** A creature's total XP percentage: traits, +5% per resistance or immunity, -5% per vulnerability, and xpMod. */
 export function creatureXpPercent(d: { class: string; resist: string[]; immune: string[]; vulnerable: string[]; xpMod: number }, traitXp: number[], sizeXp = 0): number {
-  const classXp = ["commoner", "journeyman"].includes(d.class) ? -90 : 0;
-  return traitXp.reduce((a, b) => a + b, 0) + 5 * (d.resist.length + d.immune.length) - 5 * d.vulnerable.length + d.xpMod + classXp + sizeXp;
+  return traitXp.reduce((a, b) => a + b, 0) + 5 * (d.resist.length + d.immune.length) - 5 * d.vulnerable.length + d.xpMod + sizeXp;
 }
 
 /** Moves a die along the damage dice steps (Chapter 08, Damage). Steps past either end are lost. "1" means a flat 1 per die. */

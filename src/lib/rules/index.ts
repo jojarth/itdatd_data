@@ -51,6 +51,7 @@ export function getProgression(name: string): ProgressionRow[] {
 }
 
 export function getLevelRow(classId: string, level: number): ProgressionRow {
+  if (classId === "commoner" && level !== 1) throw new Error(`Commoners are 1st level only (asked for level ${level}). Use journeyman, or a class.`);
   const row = getProgression(classId).find((r) => r.level === level);
   if (!row) throw new Error(`${classId} has no level ${level}${LESSER.includes(classId) ? " (lesser classes are 1st level only)" : ""}`);
   return row;
