@@ -5,6 +5,7 @@ sidebar:
 ---
 import GameplayCard from '../../../../components/GameplayCard.astro';
 import FeatureSection from '../../../../components/FeatureSection.astro';
+import ConditionLink from '../../../../components/conditions/ConditionLink.astro';
 
 There are 8 Attributes in ITD&TD: Brawn, Heartiness, Agility, Precision, Logic, Reason, Savvy, and Presence.
 
@@ -108,6 +109,10 @@ Heartiness has the following gameplay effects.
 
   <FeatureSection title="Healing Rate">
   Your heartiness score sets how quickly your wounds heal. Your Healing Rate determines how many marks you add to your Healing Track when you rest, and how many hit points you recover from Convalescence. See [Rest and Recovery](/playersguide/07-adventuring/03-rest-and-recovery/) in Chapter 07: Adventuring. For example, if you had 13 heartiness, your Healing Rate is 2.
+  </FeatureSection>
+
+  <FeatureSection title="Exhaustion Limit">
+  Your heartiness score sets how much exhaustion your body can take. The highest <ConditionLink id="exhausted" /> value you can survive is your Healing Rate + 3, and you die if you ever go above it. For example, if you had 13 heartiness, your Healing Rate is 2, so you can survive Exhausted (5), but Exhausted (6) kills you.
   </FeatureSection>
 </GameplayCard>
 
@@ -245,6 +250,10 @@ Logic has the following gameplay effects.
   <FeatureSection title="Illusion Immunity">
   Creatures of extraordinary logic can simply see through low-level illusions. These include spells that cause illusions, and effects that mimic spells, or low-level tricks. Creatures with abysmal logic automatically fail saving throws against magical illusions, regardless of their roll. If you have a 12 Logic, you gain no benefit from this.
    </FeatureSection>
+
+  <FeatureSection title="Weapon Training">
+  When you make a [Weapon Training Check](/playersguide/11-character_advancement/#weapon-training-checks), you gain +2% for each point of your Logic or Reason above 10, using whichever score is higher. For example, if you had 14 Logic and 11 Reason, you would use your Logic, and gain +8%.
+  </FeatureSection>
 </GameplayCard>
 
 ### Reason
@@ -277,6 +286,10 @@ Reason has the following gameplay effects.
 
   <FeatureSection title="Mind Mending Rate">
   Your reason score sets how quickly your mind recovers from mental Attribute Drain. Your Mind Mending Rate determines how many marks you add to your Mind Mending Track when you rest, and how much mental drain you recover from Convalescence. See *Recovering from Attribute Drain* in [Rest and Recovery](/playersguide/07-adventuring/03-rest-and-recovery/#recovering-from-attribute-drain) in Chapter 07: Adventuring. For example, if you had 17 reason, your Mind Mending Rate is 3.
+  </FeatureSection>
+
+  <FeatureSection title="Weapon Training">
+  When you make a [Weapon Training Check](/playersguide/11-character_advancement/#weapon-training-checks), you gain +2% for each point of your Logic or Reason above 10, using whichever score is higher. For example, if you had 14 Logic and 11 Reason, you would use your Logic, and gain +8%.
   </FeatureSection>
    
 </GameplayCard>

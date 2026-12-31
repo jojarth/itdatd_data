@@ -87,6 +87,6 @@ Both shields and items use the same encumbrance system, and it's the one field o
 | `states` | Different values depending on how it's carried (e.g. worn vs. packed) | `{ type: states, values: { equipped: 3, packed: 5 } }` |
 | `assumed` | Not tracked numerically — assumed to always be on hand | `{ type: assumed }` |
 
-Shields almost always use `states` (equipped vs. packed), since that's how the shield table displays them (`EP Equipped/Packed`). Pick whichever `type` actually matches how the object behaves — don't force everything into `fixed` if it genuinely has two different carry weights.
+Shields almost always use `states` (equipped vs. packed), since that's how the shield table displays them (`EP Equipped/Stowed`). Pick whichever `type` actually matches how the object behaves — don't force everything into `fixed` if it genuinely has two different carry weights.
 
 You write this as one line of YAML using curly braces, exactly like the example above — note there are no quotes needed around `states`, `equipped`, etc.

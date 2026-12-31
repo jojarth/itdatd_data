@@ -101,7 +101,7 @@ const detailFields = isWeapon
           ...(entry.data.grade ? [{ key: "grade", label: "Grade", value: entry.data.grade }] : []),
           { key: "ac", label: "AC", value: `${entry.data.ac}` },
           { key: "epEquipped", label: "EP Equipped", value: `${entry.data.epEquipped}` },
-          { key: "epPacked", label: "EP Packed", value: `${entry.data.epPacked}` },
+          { key: "epPacked", label: "EP Stowed", value: `${entry.data.epPacked}` },
           { key: "cost", label: "Cost", value: entry.data.cost },
         ]
     : isShield
@@ -109,7 +109,7 @@ const detailFields = isWeapon
           { key: "category", label: "Type", value: entry.data.category },
           { key: "material", label: "Material", value: entry.data.material },
           { key: "cost", label: "Cost", value: entry.data.cost },
-          { key: "ep", label: "EP Equipped/Packed", value: formatStatePair(entry.data.encumbrance) },
+          { key: "ep", label: "EP Equipped/Stowed", value: formatStatePair(entry.data.encumbrance) },
           { key: "ac", label: "AC Bonus", value: `${entry.data.acBonus}` },
           { key: "block", label: "Block Value", value: `${entry.data.blockValue}` },
           { key: "breakDie", label: "Break Die", value: entry.data.breakDie },

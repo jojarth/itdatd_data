@@ -1,0 +1,19 @@
+---
+datatype: action
+title: Shed Your Pack
+shortDescription: You drop your pack in your space, so only what you have Carried counts toward your encumbrance.
+type: Activity
+cost: 1 Action
+requirements: You are wearing a pack.
+sortOrder: 30
+tags:
+- equipment
+---
+
+import ActionLink from '../../../components/actions/ActionLink.astro';
+
+You slip off your pack and drop it in your space. It stays there when you move. Your encumbrance is now based only on what you have Carried, and the change takes effect at once. See [Carried and Packed](/playersguide/06-equipment/02-encumbrance/#carried-and-packed).
+
+**Your Own Pack.** While you're in the same space as your shed pack, you can use <ActionLink id="draw-or-stow" /> to take something out or put something in. Putting the pack back on costs 2 Actions.
+
+**Someone Else's Pack.** A character in the same space as an unattended pack can use <ActionLink id="draw-or-stow" /> on it, but it costs 1 more Action, because they don't know how it's organized. A foe can't search or take a pack while you or one of your allies who is able to act is in its space or adjacent to it.

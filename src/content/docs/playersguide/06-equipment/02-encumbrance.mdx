@@ -5,6 +5,7 @@ sidebar:
 ---
 
 import ConditionLink from '../../../../components/conditions/ConditionLink.astro';
+import ActionLink from '../../../../components/actions/ActionLink.astro';
 
 Adventurers need weapons, protection, light, food, water, and tools, but every additional precaution becomes another burden. Encumbrance asks players to balance preparation against mobility.
 
@@ -32,21 +33,29 @@ With limited exceptions, you can hold or wield one object in each hand.
 
 A **free hand** is neither holding nor wielding anything. Many interactions, Combat Maneuvers, and spells require a free hand. Spellcasters should also consult the Casting Hand rules in Chapter 09: Spellcasting.
 
-## Equipped and Packed EP
+## Equipped and Stowed EP
 
-Some equipment is easier to carry while used as intended. These entries list two values in their stated order. Armor and shields normally use **Equipped/Packed**, so armor listed as **EP 2/3** contributes 2 EP while donned and 3 EP while packed.
+Some equipment is easier to carry while used as intended. These entries list two values in their stated order. Armor and shields normally use **Equipped/Stowed**, so armor listed as **EP 2/3** contributes 2 EP while donned and 3 EP while stowed.
 
 Only one suit of armor can use its Equipped EP. A shield uses its Equipped EP only while wielded and ready for use.
 
-Other items may use states such as Full/Empty or Worn/Packed. The entry names the states whenever they differ from Equipped/Packed.
+Other items may use states such as Full/Empty or Worn/Stowed. The entry names the states whenever they differ from Equipped/Stowed.
 
-An object receives its Equipped EP only while it is properly worn or wielded and ready to provide its normal benefits. Otherwise, it uses its Packed EP. You cannot claim an object's Equipped EP merely by tying it loosely to your body or holding it in a way that prevents its intended use.
+An object receives its Equipped EP only while it is properly worn or wielded and ready to provide its normal benefits. Otherwise, it uses its Stowed EP. You cannot claim an object's Equipped EP merely by tying it loosely to your body or holding it in a way that prevents its intended use.
 
 ## Like-Items
 
 Closely related bundled objects are combined when calculating EP. Different denominations of coins form one bundle, as do similar pieces of jewelry. The GM decides when objects are sufficiently alike.
 
 The GM may also rule that an object is too inconsequential to track. EP should create meaningful choices, not demand an inventory line for every scrap of cloth.
+
+## Carried and Packed
+
+Keep two lists of what you have on you. **Carried** is what you wear, wield, or keep where you can draw it, such as a sheath, belt, or bandolier. **Packed** is everything in your backpack.
+
+While you wear your pack, add both lists together to find your encumbrance. If you <ActionLink id="shed-your-pack" text="shed your pack" />, only what you have Carried counts.
+
+Coins are normally Packed. If you keep some within reach, count those as Carried instead.
 
 ## Encumbrance Thresholds
 
@@ -56,15 +65,15 @@ Begin with the following thresholds, then add the **Encumbrance adjustment from 
 
 | Encumbrance | Base EP Threshold |
 | --- | ---: |
-| Lightly Encumbered | 6 |
-| Moderately Encumbered | 12 |
-| Heavily Encumbered | 18 |
-| Over Encumbered | 24 |
-| Maximum | 30 |
+| Lightly Encumbered | 5 |
+| Moderately Encumbered | 10 |
+| Heavily Encumbered | 15 |
+| Over Encumbered | 20 |
+| Maximum | 25 |
 
 </div>
 
-You are in the highest encumbrance category whose threshold your carried EP equals or exceeds. You are **Unencumbered** while carrying less than your Lightly Encumbered threshold. Maximum is a carrying limit rather than an encumbrance category; a creature carrying EP equal to its Maximum is Over Encumbered. You cannot intentionally carry more than your Maximum without a rule allowing it.
+You are in the highest encumbrance category whose threshold your EP equals or exceeds. You are **Unencumbered** while carrying less than your Lightly Encumbered threshold. Maximum is a carrying limit rather than an encumbrance category; a creature carrying EP equal to its Maximum is Over Encumbered. You cannot intentionally carry more than your Maximum without a rule allowing it.
 
 ### Encumbrance Effects
 
